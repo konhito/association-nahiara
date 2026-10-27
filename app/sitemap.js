@@ -1,4 +1,5 @@
 import { ATLAS_SOURCES } from "../lib/pollinatorAtlas";
+import { communityEvents } from "../lib/communityEvents.mjs";
 
 const LAUNCH_SLUGS = [
   'spain', 'germany', 'peru', 'scotland',
@@ -35,7 +36,7 @@ export default function sitemap() {
   }));
 
   const atlasSources = ATLAS_SOURCES.map(({ id }) => ({ path: `/sources/${id}`, freq: 'monthly', priority: 0.65 }));
-  const allRoutes = [...staticRoutes, ...archiveProfiles, ...atlasSources];
+  const allRoutes = [...staticRoutes, { path: '/events', freq: 'weekly', priority: 0.95 }, ...communityEvents.map(({slug}) => ({path: `/events/${slug}`, freq: 'monthly', priority: 0.8})), ...archiveProfiles, ...atlasSources];
 
   return allRoutes.map(({ path, freq, priority }) => ({
     url: `${baseUrl}${path}`,

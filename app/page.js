@@ -29,6 +29,7 @@ import {
   changeLanguage,
 } from "../lib/useTranslation";
 import { detectLocationFromIP } from "../lib/geolocation";
+import { communityEvents, eventsLabels } from "../lib/communityEvents.mjs";
 
 const GLSLHills = dynamic(() => import("./components/GLSLHills"), {
   ssr: false,
@@ -432,6 +433,7 @@ function Navbar({ scrolled, onContactClick, locale, t }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navLinks = [
+    { id: "events", label: eventsLabels[locale] || eventsLabels.en, type: "route", href: "/events" },
     {
       id: "story",
       label: t("landing.navStory"),
@@ -507,12 +509,12 @@ function Navbar({ scrolled, onContactClick, locale, t }) {
           </a>
 
           {/* Desktop Nav Links */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden xl:flex items-center gap-5">
             {navLinks.map((link) => (
               <a
                 key={link.id}
                 href={link.type === "route" ? link.href : `#${link.id}`}
-                className="text-[0.9375rem] font-medium text-[var(--muted-foreground)] transition-colors duration-200 hover:text-[var(--foreground)] py-1"
+                className={link.id === "events" ? "rounded-lg bg-[#10392d] px-4 py-3 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2" : "text-[0.9375rem] font-medium text-[var(--muted-foreground)] transition-colors duration-200 hover:text-[var(--foreground)] py-1"}
                 style={{ letterSpacing: "-0.01em" }}
               >
                 {link.label}
@@ -522,10 +524,13 @@ function Navbar({ scrolled, onContactClick, locale, t }) {
 
           {/* CTA + mobile toggle */}
           <div className="flex items-center gap-2">
+            <Link href="/events" className="xl:hidden rounded-lg bg-[#10392d] px-4 py-3 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2">{eventsLabels[locale] || eventsLabels.en}</Link>
             {/* Mobile toggle */}
             <button
               onClick={() => setMobileOpen((o) => !o)}
-              className="md:hidden inline-flex h-11 w-11 items-center justify-center rounded-lg transition-colors hover:bg-[var(--muted)]"
+              className="xl:hidden inline-flex h-11 w-11 items-center justify-center rounded-lg transition-colors hover:bg-[var(--muted)]"
+              aria-expanded={mobileOpen}
+              aria-controls="main-mobile-menu"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
             >
               {mobileOpen ? (
@@ -549,7 +554,7 @@ function Navbar({ scrolled, onContactClick, locale, t }) {
 
             <button
               onClick={onContactClick}
-              className="hidden md:inline-flex btn-primary"
+              className="!hidden xl:!inline-flex btn-primary"
             >
               {t("landing.contactUs")}
             </button>
@@ -559,7 +564,7 @@ function Navbar({ scrolled, onContactClick, locale, t }) {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="md:hidden navbar-glass border-t border-[var(--border)]">
+        <div id="main-mobile-menu" className="xl:hidden navbar-glass border-t border-[var(--border)]">
           <div className="max-w-7xl mx-auto px-4 py-3 sm:px-6">
             <div className="flex flex-col gap-0.5">
               {navLinks.map((link) => (
@@ -907,6 +912,18 @@ ${t("landing.visionText")}
             <ChevronDown className="w-6 h-6 text-[var(--muted-foreground)]" />
           </div>
         </header>
+
+        <section aria-labelledby="community-events-title" className="bg-[#10392d] px-6 py-12 text-white">
+          <div className="mx-auto max-w-7xl">
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-6">
+              <div><h2 id="community-events-title" className="font-serif text-3xl md:text-4xl">{locale === 'es' ? 'Actividades recientes / Eventos' : 'Recent Activities / Events'}</h2><p className="mt-3 max-w-2xl leading-7">{locale === 'es' ? 'Seis encuentros comunitarios: arte, flores, polinizadores y solidaridad en Gran Canaria.' : 'Six community activities bringing art, flowers, pollinators and solidarity to Gran Canaria.'}</p></div>
+              <Link href="/events" className="rounded-lg bg-[#f4d485] px-5 py-3 font-semibold text-[#10392d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{locale === 'es' ? 'Ver los 6 eventos y galerías' : 'View all 6 events & galleries'} →</Link>
+            </div>
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-6">
+              {communityEvents.slice(-3).reverse().map(event => <Link key={event.slug} href={`/events/${event.slug}`} className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"><img src={event.cover} alt={locale === 'es' ? event.es : event.title} className="h-56 w-full bg-[#f5f1e8] object-contain" loading="lazy"/><p className="mt-4 text-sm text-[#f4d485]"><time dateTime={event.date}>{event.date.slice(8)} / {event.date.slice(5,7)} / 2026</time> · {locale === 'es' ? 'Cartel del evento' : 'Event poster'}</p><h3 className="mt-2 font-serif text-2xl group-hover:underline">{locale === 'es' ? event.es : event.title}</h3><p className="mt-2 text-sm leading-6">{event.location}</p></Link>)}
+            </div>
+          </div>
+        </section>
 
         <section
           id="story"
