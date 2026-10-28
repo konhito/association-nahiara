@@ -837,7 +837,9 @@ h1, h2, h3, h4, h5, h6 {
 
 @media (max-width: 767px) {
   .site-navigation { position: fixed; top: var(--header-banner-offset); background: #f8f5f0; }
-  :root[data-announcements-hidden="true"] .wildfire-banner,
-  :root[data-announcements-hidden="true"] .pollinator-report-banner { visibility: hidden; pointer-events: none; }
-  :root[data-announcements-hidden="true"] .site-navigation { top: 0; }
 }
+
+:root[data-announcements-hidden="true"] .wildfire-banner,
+:root[data-announcements-hidden="true"] .pollinator-report-banner { visibility: hidden; pointer-events: none; }
+
+:root[data-announcements-hidden="true"] .site-navigation { top: 0; }
