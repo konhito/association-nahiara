@@ -1,10 +1,26 @@
 "use client";
 
 import Image from "next/image";
+import { useEffect } from "react";
 import { useTranslation } from "../lib/useTranslation";
 import copy from "../messages/wildfireBanner.json";
 
 export default function WildfirePollinatorBanner() {
+  useEffect(() => {
+    let previous = window.scrollY;
+    const update = () => {
+      const current = Math.max(0, window.scrollY);
+      if (current < 40) document.documentElement.dataset.announcementsHidden = 'false';
+      else if (Math.abs(current - previous) < 8) return;
+      else document.documentElement.dataset.announcementsHidden = String(current > previous);
+      previous = current;
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', update);
+      delete document.documentElement.dataset.announcementsHidden;
+    };
+  }, []);
   const { locale } = useTranslation();
   const content = copy[locale] ?? copy.en;
   const message = locale === "es"
