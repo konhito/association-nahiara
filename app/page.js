@@ -752,27 +752,6 @@ ${t("landing.visionText")}
     URL.revokeObjectURL(url);
   };
 
-  const recentEvents = [
-    {
-      href: "/eventos/fin-de-semana-vegueta-2026#flower-market",
-      poster: "/events/vegueta-weekend-2026/flower-market.jpeg",
-      posterAlt: t("landing.recentEvents.event2.posterAlt"),
-      label: t("landing.recentEvents.event2.label"),
-      title: t("landing.recentEvents.event2.title"),
-      location: t("landing.recentEvents.event2.location"),
-      description: t("landing.recentEvents.event2.description"),
-    },
-    {
-      href: "/eventos/fin-de-semana-vegueta-2026#de-patas",
-      poster: "/events/vegueta-weekend-2026/de-patas-vegueta.png",
-      posterAlt: t("landing.recentEvents.event1.posterAlt"),
-      label: t("landing.recentEvents.event1.label"),
-      title: t("landing.recentEvents.event1.title"),
-      location: t("landing.recentEvents.event1.location"),
-      description: t("landing.recentEvents.event1.description"),
-    },
-  ];
-
   // Entrance animation helper
   const entrance = (index = 0) => ({
     opacity: mounted ? 1 : 0,
@@ -913,7 +892,7 @@ ${t("landing.visionText")}
           </div>
         </header>
 
-        <section aria-labelledby="community-events-title" className="bg-[#10392d] px-6 py-12 text-white">
+        <section id="recent-events" aria-labelledby="community-events-title" className="bg-[#10392d] px-6 py-12 text-white">
           <div className="mx-auto max-w-7xl">
             <div className="mb-8 flex flex-wrap items-end justify-between gap-6">
               <div><h2 id="community-events-title" className="font-serif text-3xl md:text-4xl">{locale === 'es' ? 'Actividades recientes / Eventos' : 'Recent Activities / Events'}</h2><p className="mt-3 max-w-2xl leading-7">{locale === 'es' ? 'Seis encuentros comunitarios: arte, flores, polinizadores y solidaridad en Gran Canaria.' : 'Six community activities bringing art, flowers, pollinators and solidarity to Gran Canaria.'}</p></div>
@@ -1029,72 +1008,6 @@ ${t("landing.visionText")}
                 <p className="mt-4 text-lg font-semibold">Tú también eres un guardián. <span className="block text-sm font-normal">(You too are a guardian.)</span></p>
                 <p className="mt-5 text-sm leading-6">{locale === "es" ? "Taller para niños a partir de 5 años. Inscripción hasta el 28 de octubre." : "Workshop for children aged 5 and over. Registration open until 28 October."} <a href="https://oficinasverdes.es/foro-canario-de-cambio-climatico/" target="_blank" rel="noreferrer" className="underline underline-offset-4">{locale === "es" ? "Fuente oficial" : "Official source"}</a></p>
                 <Link href="/alianzas-academicas-e-institucionales/foro-canario-cambio-climatico-2026" className="mt-6 inline-flex bg-[#f4d485] px-5 py-3 text-sm font-bold text-[#10392d] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">{locale === "es" ? "Información e inscripción" : "Information and registration"}</Link>
-              </div>
-            </div>
-
-            <div
-              id="recent-events"
-              className="mb-14 grid gap-6 border-y border-[#1a3a2f]/15 py-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start"
-            >
-              <div className="max-w-xl">
-                <h3
-                  className="text-2xl leading-tight text-[#1a3a2f] md:text-3xl"
-                  style={{
-                    fontFamily:
-                      'Georgia, Cambria, "Times New Roman", Times, serif',
-                  }}
-                >
-                  {t("landing.recentEvents.heading")}
-                </h3>
-                <p className="mt-3 text-sm leading-6 text-[#3b5e4d] md:text-base">
-                  {t("landing.recentEvents.intro")}
-                </p>
-              </div>
-
-              <div className="grid gap-4 sm:grid-cols-2">
-                {recentEvents.map((event) => (
-                  <Link
-                    key={event.href}
-                    href={event.href}
-                    className="group flex min-h-[32rem] flex-col border border-[#1a3a2f]/15 bg-[#f8f5f0] text-[#123a31] transition-colors hover:border-[#9b7b3d]/70 hover:bg-[#fffaf0]"
-                  >
-                    <div className="relative h-72 w-full overflow-hidden bg-[#ece8de]">
-                      <Image
-                        src={event.poster}
-                        alt={event.posterAlt}
-                        fill
-                        sizes="(min-width: 1024px) 28vw, (min-width: 640px) 42vw, 100vw"
-                        className="object-contain"
-                      />
-                    </div>
-                    <article className="flex flex-1 flex-col justify-between p-5 md:p-6">
-                      <div>
-                        <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#9b7b3d]">
-                          {event.label}
-                        </p>
-                        <h4
-                          className="mt-3 text-xl leading-tight text-[#1a3a2f] md:text-2xl"
-                          style={{
-                            fontFamily:
-                              'Georgia, Cambria, "Times New Roman", Times, serif',
-                          }}
-                        >
-                          {event.title}
-                        </h4>
-                        <p className="mt-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#b24f45]">
-                          {event.location}
-                        </p>
-                        <p className="mt-4 text-sm leading-6 text-[#3b5e4d]">
-                          {event.description}
-                        </p>
-                      </div>
-                      <span className="mt-6 inline-flex items-center text-xs font-bold uppercase tracking-[0.14em] text-[#1a3a2f]">
-                        {t("landing.recentEvents.cta")}
-                        <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                      </span>
-                    </article>
-                  </Link>
-                ))}
               </div>
             </div>
 
