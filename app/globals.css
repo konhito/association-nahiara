@@ -2,6 +2,8 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+
+
 body:has([data-atlas]) .wildfire-banner,
 body:has([data-atlas]) .pollinator-report-banner {
   display: none;
@@ -831,4 +833,10 @@ h1, h2, h3, h4, h5, h6 {
   html {
     @apply font-sans;
   }
+}
+
+@media (max-width: 767px) {
+  .wildfire-banner,
+  .pollinator-report-banner { position: relative; top: auto; }
+  .site-navigation { position: sticky; top: 0; background: #f8f5f0; }
 }
