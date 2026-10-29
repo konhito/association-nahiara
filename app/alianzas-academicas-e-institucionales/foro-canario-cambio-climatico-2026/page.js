@@ -7,6 +7,7 @@ import esMessages from "../../../messages/es.json";
 import enMessages from "../../../messages/en.json";
 
 const displayFont = Baskervville({ subsets: ["latin"], weight: ["400"] });
+const venueMap = "https://maps.google.com/?q=Finca+La+Suerte+Grande+Telde";
 const source = "https://oficinasverdes.es/foro-canario-de-cambio-climatico/";
 const teideSource = "https://www.hellocanaryislands.com/nature-spaces/tenerife/teide-national-park/";
 const nubloSource = "https://www.hellocanaryislands.com/hiking/gran-canaria/roque-nublo/";
@@ -57,6 +58,8 @@ export default async function ForoCanarioPage() {
               <p className="mt-2 text-sm text-[#e8e0cf]">{copy.organizerCredit} <a href={source} target="_blank" rel="noreferrer" className="font-semibold text-[#efc85f] underline underline-offset-4">{copy.sourceShort}</a></p>
               <h2 className={displayFont.className + " mt-4 max-w-2xl text-balance text-[clamp(1.8rem,3vw,2.9rem)] italic leading-[1.08] tracking-[-0.02em] text-[#f4baa9]"}>{copy.subtitle}</h2>
               <p className="mt-7 max-w-2xl text-base leading-8 text-[#d7ded8]">{copy.eventDetails} <a href={source} target="_blank" rel="noreferrer" className="font-semibold text-[#efc85f] underline underline-offset-4">{copy.sourceShort}</a></p>
+
+              <a href={venueMap} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center gap-2 rounded-full border border-[#efc85f]/45 px-5 py-3 font-semibold text-[#fff3cf] hover:bg-white/8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#efc85f]"><MapPin aria-hidden="true" className="h-4 w-4 shrink-0" /> {copy.openVenueMap} <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0" /></a>
 
               <div className="mt-8 grid gap-3 sm:grid-cols-3">
                 <a href={source} target="_blank" rel="noreferrer" className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 hover:border-[#efc85f]/45"><span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#efc85f]"><CalendarDays aria-hidden="true" className="h-4 w-4" /> {copy.scheduleLabel}</span><strong className="mt-4 block text-base font-medium">{copy.dates}</strong><span className="mt-1 block text-sm text-[#d8d3c7]">{copy.venue}</span></a>
