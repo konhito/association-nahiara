@@ -29,7 +29,7 @@ import {
   changeLanguage,
 } from "../lib/useTranslation";
 import { detectLocationFromIP } from "../lib/geolocation";
-import { communityEvents, eventsLabels } from "../lib/communityEvents.mjs";
+import { communityEvents } from "../lib/communityEvents.mjs";
 
 const GLSLHills = dynamic(() => import("./components/GLSLHills"), {
   ssr: false,
@@ -433,7 +433,6 @@ function Navbar({ scrolled, onContactClick, locale, t }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navLinks = [
-    { id: "events", label: eventsLabels[locale] || eventsLabels.en, type: "route", href: "/events" },
     {
       id: "story",
       label: t("landing.navStory"),
@@ -445,10 +444,10 @@ function Navbar({ scrolled, onContactClick, locale, t }) {
       type: "anchor",
     },
     {
-      id: "community",
-      label: t("landing.navCommunity"),
+      id: "events",
+      label: t("landing.navEvents"),
       type: "route",
-      href: "/galeria-dibujos",
+      href: "/events",
     },
     {
       id: "academic-alliances",
@@ -464,19 +463,16 @@ function Navbar({ scrolled, onContactClick, locale, t }) {
     },
     {
       id: "pollinator-atlas",
-      label: "Atlas",
+      label: t("landing.navAtlas"),
       type: "route",
       href: "/pollinator-corridor",
-    },
-    {
-      id: "contact",
-      label: t("landing.navContact"),
-      type: "anchor",
     },
   ];
 
   return (
     <nav
+      aria-label={t("landing.navigation")}
+      onKeyDown={(event) => { if (event.key === "Escape") setMobileOpen(false); }}
       className={`site-navigation fixed top-[var(--header-banner-offset)] left-0 right-0 z-40 transition-all duration-500 ${
         scrolled
           ? "navbar-glass shadow-[0_1px_0_rgba(15,29,21,0.05)]"
@@ -486,9 +482,9 @@ function Navbar({ scrolled, onContactClick, locale, t }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5">
         <div className="flex items-center justify-between gap-3">
           {/* Logo / Brand */}
-          <a
-            href="#"
-            className="flex items-center gap-2.5 min-h-[44px] rounded-lg focus:outline-none"
+          <Link
+            href="/"
+            className="flex items-center gap-2.5 min-h-[44px] rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4"
           >
             <img
               src="/NahiaraLogo.svg"
@@ -504,9 +500,9 @@ function Navbar({ scrolled, onContactClick, locale, t }) {
                 color: "var(--foreground)",
               }}
             >
-              IADF
+              Nahiara
             </span>
-          </a>
+          </Link>
 
           {/* Desktop Nav Links */}
           <div className="hidden xl:flex items-center gap-5">
@@ -514,7 +510,7 @@ function Navbar({ scrolled, onContactClick, locale, t }) {
               <a
                 key={link.id}
                 href={link.type === "route" ? link.href : `#${link.id}`}
-                className={link.id === "events" ? "rounded-lg bg-[#10392d] px-4 py-3 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2" : "text-[0.9375rem] font-medium text-[var(--muted-foreground)] transition-colors duration-200 hover:text-[var(--foreground)] py-1"}
+                className="text-[0.9375rem] font-medium text-[var(--muted-foreground)] transition-colors duration-200 hover:text-[var(--foreground)] py-1"
                 style={{ letterSpacing: "-0.01em" }}
               >
                 {link.label}
@@ -524,14 +520,13 @@ function Navbar({ scrolled, onContactClick, locale, t }) {
 
           {/* CTA + mobile toggle */}
           <div className="flex items-center gap-2">
-            <Link href="/events" className="xl:hidden rounded-lg bg-[#10392d] px-4 py-3 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2">{eventsLabels[locale] || eventsLabels.en}</Link>
             {/* Mobile toggle */}
             <button
               onClick={() => setMobileOpen((o) => !o)}
               className="xl:hidden inline-flex h-11 w-11 items-center justify-center rounded-lg transition-colors hover:bg-[var(--muted)]"
+              aria-label={mobileOpen ? t("landing.closeMenu") : t("landing.openMenu")}
               aria-expanded={mobileOpen}
-              aria-controls="main-mobile-menu"
-              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-controls="primary-mobile-menu"
             >
               {mobileOpen ? (
                 <X className="h-5 w-5" />
@@ -552,19 +547,18 @@ function Navbar({ scrolled, onContactClick, locale, t }) {
               )}
             </button>
 
-            <button
-              onClick={onContactClick}
-              className="!hidden xl:!inline-flex btn-primary"
-            >
-              {t("landing.contactUs")}
-            </button>
+            <div className="hidden xl:block">
+              <button onClick={onContactClick} className="btn-primary">
+                {t("landing.contactUs")}
+              </button>
+            </div>
           </div>
         </div>
       </div>
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div id="main-mobile-menu" className="xl:hidden navbar-glass border-t border-[var(--border)]">
+        <div id="primary-mobile-menu" className="xl:hidden bg-[#fafdf9] border-t border-[var(--border)] max-h-[calc(100dvh-var(--header-banner-offset)-5rem)] overflow-y-auto">
           <div className="max-w-7xl mx-auto px-4 py-3 sm:px-6">
             <div className="flex flex-col gap-0.5">
               {navLinks.map((link) => (

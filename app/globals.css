@@ -843,3 +843,8 @@ h1, h2, h3, h4, h5, h6 {
 :root[data-announcements-hidden="true"] .pollinator-report-banner { visibility: hidden; pointer-events: none; }
 
 :root[data-announcements-hidden="true"] .site-navigation { top: 0; }
+
+/* Keep homepage destinations below the fixed banners and navigation. */
+#story, #journey, #recent-events, #community, #contact {
+  scroll-margin-top: calc(var(--header-banner-offset) + 6rem);
+}
