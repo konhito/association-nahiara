@@ -1002,6 +1002,25 @@ ${t("landing.visionText")}
         </section>
 
         <section
+          id="climate-forum"
+          className="relative overflow-hidden bg-[#163e33] px-6 py-16 text-[#fffaf0] md:py-24"
+          aria-labelledby="climate-forum-heading"
+        >
+          <div className="relative mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1fr)] lg:gap-16">
+            <figure className="mx-auto w-full max-w-md overflow-hidden border border-[#d6b56d]/45 bg-[#0f2d25]">
+              <Image src="/climate-forum-beth-lord-testimonial.jpeg" alt={climateForumTestimonial.imageAlt} width={1122} height={1402} className="block h-auto w-full" priority />
+            </figure>
+            <article className="max-w-2xl">
+              <p className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-[#f5dfa4]">{climateForumTestimonial.label}</p>
+              <h2 id="climate-forum-heading" className="text-balance text-4xl leading-[1.05] md:text-5xl" style={{ fontFamily: 'Georgia, Cambria, "Times New Roman", Times, serif' }}>{climateForumTestimonial.title}</h2>
+              <Quote className="my-8 h-8 w-8 text-[#d6b56d]" strokeWidth={1.35} aria-hidden="true" />
+              <blockquote className="text-pretty font-serif text-xl leading-9 md:text-2xl md:leading-10">{climateForumTestimonial.quote}</blockquote>
+              <p className="mt-8 border-t border-[#fffaf0]/20 pt-6 text-sm leading-6 text-[#d4e3d8]">— Beth Lord<br />{climateForumTestimonial.role}</p>
+            </article>
+          </div>
+        </section>
+
+        <section
           id="journey"
           className="relative py-24 md:py-32 px-6 bg-[#f4ebd9] border-b border-[#1a3a2f]/10"
           aria-labelledby="journey-heading"
@@ -1023,25 +1042,10 @@ ${t("landing.visionText")}
               </h2>
             </header>
 
-            <div className="mb-8 grid items-center overflow-hidden bg-[#10392d] text-white md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.15fr)]">
-              <div className="mx-auto w-full max-w-[26rem] p-5 md:p-8">
-                <div className="rounded-xl ring-2 ring-[#d6b56d] ring-offset-4 ring-offset-[#10392d]">
-                  <Image src="/climate-forum-beth-lord-testimonial.jpeg" alt={climateForumTestimonial.imageAlt} width={1122} height={1402} className="block h-auto w-full rounded-xl" priority />
-                </div>
-              </div>
-              <div className="p-6 md:p-9">
-                <p className="text-sm font-semibold text-[#f4d485]">{climateForumTestimonial.label}</p>
-                <h3 className="mt-4 font-serif text-3xl leading-tight md:text-4xl">{climateForumTestimonial.title}</h3>
-                <Quote className="my-6 h-8 w-8 text-[#d6b56d]" strokeWidth={1.35} aria-hidden="true" />
-                <blockquote className="font-serif text-xl leading-9 text-white/95 md:text-2xl md:leading-10">{climateForumTestimonial.quote}</blockquote>
-                <p className="mt-6 border-t border-white/20 pt-5 text-sm leading-6 text-[#d4e3d8]">— Beth Lord<br />{climateForumTestimonial.role}</p>
-              </div>
-            </div>
-
         <section id="recent-events" aria-labelledby="community-events-title" className="mb-14 rounded-xl bg-[#10392d] px-6 py-8 text-white">
           <div className="mx-auto max-w-7xl">
             <div className="mb-8 flex flex-wrap items-end justify-between gap-6">
-              <div><h2 id="community-events-title" className="font-serif text-3xl md:text-4xl">{homepage.recentEventsTitle}</h2><p className="mt-3 max-w-2xl leading-7">{homepage.recentEventsDescription}</p></div>
+              <div><p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-[#f4d485]">{locale === "es" ? "Últimas 3 actividades" : "Latest 3 activities"}</p><h2 id="community-events-title" className="font-serif text-3xl md:text-4xl">{homepage.recentEventsTitle}</h2><p className="mt-3 max-w-2xl leading-7">{homepage.recentEventsDescription}</p></div>
               <Link href="/events" className="rounded-lg bg-[#f4d485] px-5 py-3 font-semibold text-[#10392d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{homepage.recentEventsCta} →</Link>
             </div>
             <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-6">
