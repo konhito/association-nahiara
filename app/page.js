@@ -852,7 +852,7 @@ ${t("landing.visionText")}
                 <ArrowRight className="ml-2 w-4 h-4" />
               </Link>
               <Link
-                href="/reloj-dia-de-todos-los-polinizadores"
+                href="/pollinator-corridor"
                 className="btn-secondary hero-event-cta"
                 aria-label={homepage.pollinatorsClockAria}
               >
