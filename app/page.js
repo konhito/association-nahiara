@@ -977,14 +977,6 @@ ${t("landing.visionText")}
               </h2>
               <p className="mt-5 text-lg leading-8 text-[#2d4f40]">{readerPerspectives.description}</p>
             </header>
-            <div className="grid gap-5 md:grid-cols-2">
-              {readerPerspectives.cards.map((review) => (
-                <figure key={review.role} className="border border-[#1a3a2f]/15 bg-white p-6 md:p-8">
-                  <blockquote className="font-serif text-xl leading-8 text-[#1a3a2f]">“{review.quote}”</blockquote>
-                  <figcaption className="mt-5 text-sm font-semibold uppercase tracking-[0.08em] text-[#9b7b3d]">{review.role}</figcaption>
-                </figure>
-              ))}
-            </div>
             <article className="mt-10 grid items-center gap-8 overflow-hidden border border-[#1a3a2f]/15 bg-white p-6 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:p-8">
               <Image src="/beth-lord-frankfurt-2026.jpeg" alt={bethLordTestimonial.imageAlt} width={1600} height={1067} className="h-auto w-full object-contain" />
               <div>
@@ -998,6 +990,14 @@ ${t("landing.visionText")}
                 </div>
               </div>
             </article>
+            <div className="mt-10 grid gap-5 md:grid-cols-2">
+              {readerPerspectives.cards.map((review) => (
+                <figure key={review.role} className="border border-[#1a3a2f]/15 bg-white p-6 md:p-8">
+                  <blockquote className="font-serif text-xl leading-8 text-[#1a3a2f]">“{review.quote}”</blockquote>
+                  <figcaption className="mt-5 text-sm font-semibold uppercase tracking-[0.08em] text-[#9b7b3d]">{review.role}</figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
         </section>
 
