@@ -489,7 +489,7 @@ function Navbar({ scrolled, onContactClick, locale, t }) {
           >
             <img
               src="/NahiaraLogo.svg"
-              alt="Nahiara Logo"
+              alt={t("landing.homepage.logoAlt")}
               className="w-7 h-7 object-contain"
             />
             <span
@@ -593,6 +593,7 @@ function Navbar({ scrolled, onContactClick, locale, t }) {
 function LandingContent() {
   const { t, locale, isLoading } = useTranslation();
   const readerPerspectives = t("landing.readerPerspectives");
+  const homepage = t("landing.homepage");
   const [showContactModal, setShowContactModal] = useState(false);
   const [contactForm, setContactForm] = useState({
     name: "",
@@ -717,7 +718,7 @@ function LandingContent() {
 
   // Show loading state
   if (isLoading || !localeReady) {
-    return <LandingLoading />;
+    return <LandingLoading loading={t("landing.loading")} wait={t("landing.pleaseWait")} />;
   }
 
   const handlePressKitDownload = () => {
@@ -804,16 +805,14 @@ ${t("landing.visionText")}
             <figure
               className="mb-2 flex justify-center"
               style={entrance(0)}
-              aria-label="Association Logo"
+              aria-label={homepage.associationLogo}
             >
               <Logo3D key="main-logo" />
             </figure>
 
             {/* Eyebrow */}
             <p className="type-eyebrow" style={entrance(1)}>
-              {locale === "es"
-                ? "Defensa Internacional de las Flores"
-                : "International Flower Defense"}
+              {homepage.heroEyebrow}
             </p>
 
             {/* Main Heading */}
@@ -852,13 +851,13 @@ ${t("landing.visionText")}
               <Link
                 href="/reloj-dia-de-todos-los-polinizadores"
                 className="btn-secondary hero-event-cta"
-                aria-label="Open Dia de Todos los Polinizadores clock"
+                aria-label={homepage.pollinatorsClockAria}
               >
                 <span className="hero-event-cta__icon" aria-hidden="true">
                   <Flower2 className="w-4 h-4" />
                 </span>
                 <span className="hero-event-cta__text">
-                  Dia de Todos los Polinizadores
+                  {homepage.pollinatorsClock}
                 </span>
               </Link>
               <button
@@ -1016,26 +1015,26 @@ ${t("landing.visionText")}
             <div className="mb-8 grid items-center overflow-hidden bg-[#10392d] text-white md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.15fr)]">
               <div className="mx-auto w-full max-w-[26rem] p-5 md:p-8">
                 <div className="rounded-xl ring-2 ring-[#d6b56d] ring-offset-4 ring-offset-[#10392d]">
-                  <Image src={locale === "es" ? "/events/foro-canario-2026/poster-v9.png" : "/events/foro-canario-2026/poster-en-v1.png"} alt={locale === "es" ? "Cartel del taller de cambio climático de Asociación Nahiara" : "Asociación Nahiara climate change workshop poster"} width={1122} height={1402} className="block h-auto w-full rounded-xl" />
+                  <Image src={locale === "es" ? "/events/foro-canario-2026/poster-v9.png" : "/events/foro-canario-2026/poster-en-v1.png"} alt={homepage.forumPosterAlt || homepage.logoAlt} width={1122} height={1402} className="block h-auto w-full rounded-xl" />
                 </div>
               </div>
               <div className="p-6 md:p-9">
-                <p className="text-sm font-semibold text-[#f4d485]">I Foro Canario de Cambio Climático · 4 y 5 de noviembre · Telde</p>
-                <h3 className="mt-4 font-serif text-3xl leading-tight md:text-4xl">El Cambio Climático no juega solo. <span className="block mt-2 text-base font-normal">(Climate Change doesn&apos;t play alone.)</span></h3>
-                <p className="mt-4 text-lg font-semibold">Tú también eres un guardián. <span className="block text-sm font-normal">(You too are a guardian.)</span></p>
-                <p className="mt-5 text-sm leading-6">{locale === "es" ? "Inscripciones cerradas. ¡Nos vemos el 4 y 5 de noviembre en Finca La Suerte Grande (Telde)!" : "Registration closed. See you on 4 and 5 November at Finca La Suerte Grande (Telde)!"} <a href="https://oficinasverdes.es/foro-canario-de-cambio-climatico/" target="_blank" rel="noreferrer" className="underline underline-offset-4">{locale === "es" ? "Fuente oficial" : "Official source"}</a></p>
-                <Link href="/alianzas-academicas-e-institucionales/foro-canario-cambio-climatico-2026" className="mt-6 inline-flex bg-[#f4d485] px-5 py-3 text-sm font-bold text-[#10392d] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">{locale === "es" ? "Ver información del foro" : "View forum information"}</Link>
+                <p className="text-sm font-semibold text-[#f4d485]">{homepage.forumEyebrow}</p>
+                <h3 className="mt-4 font-serif text-3xl leading-tight md:text-4xl">{homepage.forumTitle} <span className="block mt-2 text-base font-normal">{homepage.forumTitleEn}</span></h3>
+                <p className="mt-4 text-lg font-semibold">{homepage.forumSubtitle} <span className="block text-sm font-normal">{homepage.forumSubtitleEn}</span></p>
+                <p className="mt-5 text-sm leading-6">{homepage.forumRegistration} <a href="https://oficinasverdes.es/foro-canario-de-cambio-climatico/" target="_blank" rel="noreferrer" className="underline underline-offset-4">{homepage.officialSource}</a></p>
+                <Link href="/alianzas-academicas-e-institucionales/foro-canario-cambio-climatico-2026" className="mt-6 inline-flex bg-[#f4d485] px-5 py-3 text-sm font-bold text-[#10392d] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">{homepage.forumCta}</Link>
               </div>
             </div>
 
         <section id="recent-events" aria-labelledby="community-events-title" className="mb-14 rounded-xl bg-[#10392d] px-6 py-8 text-white">
           <div className="mx-auto max-w-7xl">
             <div className="mb-8 flex flex-wrap items-end justify-between gap-6">
-              <div><h2 id="community-events-title" className="font-serif text-3xl md:text-4xl">{locale === 'es' ? 'Actividades recientes / Eventos' : 'Recent Activities / Events'}</h2><p className="mt-3 max-w-2xl leading-7">{locale === 'es' ? 'Seis encuentros comunitarios: arte, flores, polinizadores y solidaridad en Gran Canaria.' : 'Six community activities bringing art, flowers, pollinators and solidarity to Gran Canaria.'}</p></div>
-              <Link href="/events" className="rounded-lg bg-[#f4d485] px-5 py-3 font-semibold text-[#10392d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{locale === 'es' ? 'Ver los 6 eventos y galerías' : 'View all 6 events & galleries'} →</Link>
+              <div><h2 id="community-events-title" className="font-serif text-3xl md:text-4xl">{homepage.recentEventsTitle}</h2><p className="mt-3 max-w-2xl leading-7">{homepage.recentEventsDescription}</p></div>
+              <Link href="/events" className="rounded-lg bg-[#f4d485] px-5 py-3 font-semibold text-[#10392d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{homepage.recentEventsCta} →</Link>
             </div>
             <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-6">
-              {communityEvents.slice(-3).reverse().map(event => <Link key={event.slug} href={`/events/${event.slug}`} className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"><img src={event.cover} alt={locale === 'es' ? event.es : event.title} className="h-56 w-full bg-[#f5f1e8] object-contain" loading="lazy"/><p className="mt-4 text-sm text-[#f4d485]"><time dateTime={event.date}>{event.date.slice(8)} / {event.date.slice(5,7)} / 2026</time> · {locale === 'es' ? 'Cartel del evento' : 'Event poster'}</p><h3 className="mt-2 font-serif text-2xl group-hover:underline">{locale === 'es' ? event.es : event.title}</h3><p className="mt-2 text-sm leading-6">{event.location}</p></Link>)}
+              {communityEvents.slice(-3).reverse().map(event => <Link key={event.slug} href={`/events/${event.slug}`} className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"><img src={event.cover} alt={locale === 'es' ? event.es : event.title} className="h-56 w-full bg-[#f5f1e8] object-contain" loading="lazy"/><p className="mt-4 text-sm text-[#f4d485]"><time dateTime={event.date}>{event.date.slice(8)} / {event.date.slice(5,7)} / 2026</time> · {homepage.eventPosterLabel || homepage.eventLabel}</p><h3 className="mt-2 font-serif text-2xl group-hover:underline">{locale === 'es' ? event.es : event.title}</h3><p className="mt-2 text-sm leading-6">{event.location}</p></Link>)}
             </div>
           </div>
         </section>
@@ -1078,14 +1077,10 @@ ${t("landing.visionText")}
                   href: "/galeria-dibujos",
                 },
                 {
-                  label:
-                    locale === "es" ? "EVENTO CULTURAL" : "CULTURAL EVENT",
-                  title: "Sant Jordi 2026",
-                  description:
-                    locale === "es"
-                      ? "Encuentro de literatura, rosas y comunidad en Barcelona, con galeria del evento y espacio de prensa de la Asociacion Nahiara."
-                      : "A Barcelona gathering for literature, roses, and community, with event photography and a press area from Nahiara Association.",
-                  cta: locale === "es" ? "Ver Sant Jordi ->" : "View Sant Jordi ->",
+                  label: homepage.santJordiLabel,
+                  title: homepage.santJordiTitle,
+                  description: homepage.santJordiDescription,
+                  cta: homepage.santJordiCta,
                   href: "/sant-jordi-2026",
                 },
               ].map((project) => (
@@ -1139,7 +1134,7 @@ ${t("landing.visionText")}
                 className="block p-8 hover:bg-[#1a3a2f]/5 transition-colors group"
               >
                 <span className="block text-xs uppercase tracking-widest text-[#9b7b3d] mb-4">
-                  {locale === "es" ? "Prensa" : "Press"}
+                  {homepage.pressLabel}
                 </span>
                 <h3
                   className="text-2xl text-[#1a3a2f] mb-6"
@@ -1151,7 +1146,7 @@ ${t("landing.visionText")}
                   {t("landing.pressRoom")}
                 </h3>
                 <span className="inline-flex items-center text-xs uppercase tracking-widest font-bold text-[#3b5e4d] group-hover:text-[#1a3a2f]">
-                  {locale === "es" ? "Abrir" : "Open"}{" "}
+                  {homepage.openLabel}{" "}
                   <ArrowRight className="ml-1 w-3 h-3 transition-transform group-hover:translate-x-1" />
                 </span>
               </Link>
@@ -1161,12 +1156,7 @@ ${t("landing.visionText")}
                 className="block p-8 hover:bg-[#1a3a2f]/5 transition-colors group"
               >
                 <span className="block text-xs uppercase tracking-widest text-[#9b7b3d] mb-4">
-                  {{
-                    es: "Evento",
-                    en: "Event",
-                    de: "Ereignis",
-                    fr: "Événement",
-                  }[locale] || "Event"}
+                  {homepage.eventLabel}
                 </span>
                 <h3
                   className="text-2xl text-[#1a3a2f] mb-6"
@@ -1175,10 +1165,10 @@ ${t("landing.visionText")}
                       'Georgia, Cambria, "Times New Roman", Times, serif',
                   }}
                 >
-                  Frankfurter Buchmesse
+                  {homepage.frankfurtTitle}
                 </h3>
                 <span className="inline-flex items-center text-xs uppercase tracking-widest font-bold text-[#3b5e4d] group-hover:text-[#1a3a2f]">
-                  {{ es: "Oct 2025", en: "Oct 2025" }[locale] || "Oct 2025"}{" "}
+                  {homepage.frankfurtDate}{" "}
                   <ArrowRight className="ml-1 w-3 h-3 transition-transform group-hover:translate-x-1" />
                 </span>
               </Link>
@@ -1188,12 +1178,7 @@ ${t("landing.visionText")}
                 className="block p-8 hover:bg-[#1a3a2f]/5 transition-colors group"
               >
                 <span className="block text-xs uppercase tracking-widest text-[#9b7b3d] mb-4">
-                  {{
-                    es: "Evento",
-                    en: "Event",
-                    de: "Ereignis",
-                    fr: "Événement",
-                  }[locale] || "Event"}
+                  {homepage.eventLabel}
                 </span>
                 <h3
                   className="text-2xl text-[#1a3a2f] mb-6"
@@ -1202,10 +1187,10 @@ ${t("landing.visionText")}
                       'Georgia, Cambria, "Times New Roman", Times, serif',
                   }}
                 >
-                  Feria de Estambul
+                  {homepage.istanbulTitle}
                 </h3>
                 <span className="inline-flex items-center text-xs uppercase tracking-widest font-bold text-[#3b5e4d] group-hover:text-[#1a3a2f]">
-                  {{ es: "Dec 2025", en: "Dec 2025" }[locale] || "Dec 2025"}{" "}
+                  {homepage.istanbulDate}{" "}
                   <ArrowRight className="ml-1 w-3 h-3 transition-transform group-hover:translate-x-1" />
                 </span>
               </Link>
@@ -1215,7 +1200,7 @@ ${t("landing.visionText")}
                 className="block p-8 hover:bg-[#1a3a2f]/5 transition-colors group"
               >
                 <span className="block text-xs uppercase tracking-widest text-[#9b7b3d] mb-4">
-                  {locale === "es" ? "Territorios" : "ITC"}
+                  {homepage.territoriesLabel}
                 </span>
                 <h3
                   className="text-2xl text-[#1a3a2f] mb-6"
@@ -1227,7 +1212,7 @@ ${t("landing.visionText")}
                   {t("landing.territoriesTitle")}
                 </h3>
                 <span className="inline-flex items-center text-xs uppercase tracking-widest font-bold text-[#3b5e4d] group-hover:text-[#1a3a2f]">
-                  {locale === "es" ? "Explorar" : "Explore"}{" "}
+                  {homepage.exploreLabel}{" "}
                   <ArrowRight className="ml-1 w-3 h-3 transition-transform group-hover:translate-x-1" />
                 </span>
               </Link>
@@ -1279,7 +1264,7 @@ ${t("landing.visionText")}
             <div className="grid md:grid-cols-3 gap-12 text-left border-t border-[#1a3a2f]/20 pt-16">
               <div>
                 <h4 className="text-[#9b7b3d] text-xs uppercase tracking-[0.2em] font-bold mb-4">
-                  Email
+                  {homepage.emailLabel}
                 </h4>
                 <a
                   href={`mailto:${contactInfo.email}`}
@@ -1290,7 +1275,7 @@ ${t("landing.visionText")}
               </div>
               <div>
                 <h4 className="text-[#9b7b3d] text-xs uppercase tracking-[0.2em] font-bold mb-4">
-                  WhatsApp
+                  {homepage.whatsappLabel}
                 </h4>
                 <a
                   href={`https://wa.me/${contactInfo.phone.replace(/\s+/g, "")}`}
@@ -1334,7 +1319,7 @@ ${t("landing.visionText")}
                 <div className="flex items-center gap-2.5">
                   <img
                     src="/NahiaraLogo.svg"
-                    alt="Nahiara Logo"
+                    alt={homepage.logoAlt}
                     className="w-6 h-6 object-contain"
                   />
                   <span
@@ -1345,9 +1330,7 @@ ${t("landing.visionText")}
                   </span>
                 </div>
                 <p className="text-white/50 text-sm max-w-xs text-center md:text-left">
-                  {locale === "es"
-                    ? "Asociación Internacional para la Defensa de las Flores. Donde la humanidad florece, la naturaleza renace."
-                    : "International Association for the Defense of Flowers. Where humanity blooms, nature is reborn."}
+                  {homepage.footerDescription}
                 </p>
               </div>
 
@@ -1411,7 +1394,7 @@ ${t("landing.visionText")}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-white/40 hover:text-white/80 transition-colors"
-                      aria-label="YouTube"
+                      aria-label={homepage.youtubeLabel}
                     >
                       <Youtube className="h-5 w-5" />
                     </a>
@@ -1437,7 +1420,7 @@ ${t("landing.visionText")}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-white/40 hover:text-white/80 transition-colors"
-                      title="URL pendiente - confirmar"
+                      title={homepage.instagramPending}
                     >
                       <svg
                         width="20"
@@ -1463,36 +1446,35 @@ ${t("landing.visionText")}
                     </a>
                   </div>
                   <span className="text-xs text-white/30 italic">
-                    Próximamente contenido / Content coming soon
+                    {homepage.contentComingSoon}
                   </span>
                 </div>
 
                 <div className="flex gap-6 text-sm text-white/40 mt-1">
-                  <Link href="/legal-notice" className="hover:text-white/80 transition-colors">{locale === "es" ? "Aviso legal" : "Legal Notice"}</Link>
-                  <Link href="/privacy" className="hover:text-white/80 transition-colors">{locale === "es" ? "Privacidad" : "Privacy Policy"}</Link>
-                  <button type="button" onClick={() => window.dispatchEvent(new Event("cookie-settings"))} className="hover:text-white/80 transition-colors">{locale === "es" ? "Cookies" : "Cookie settings"}</button>
+                  <Link href="/legal-notice" className="hover:text-white/80 transition-colors">{homepage.legalNotice}</Link>
+                  <Link href="/privacy" className="hover:text-white/80 transition-colors">{homepage.privacyPolicy}</Link>
+                  <button type="button" onClick={() => window.dispatchEvent(new Event("cookie-settings"))} className="hover:text-white/80 transition-colors">{homepage.cookieSettings}</button>
                   <Link
                     href="/press"
                     className="hover:text-white/80 transition-colors"
                   >
-                    {locale === "es" ? "Prensa" : "Press"}
+                    {homepage.pressLabel}
                   </Link>
                   <Link
                     href="/territories"
                     className="hover:text-white/80 transition-colors"
                   >
-                    {locale === "es" ? "Territorios" : "Territories"}
+                    {homepage.territoriesLabel}
                   </Link>
                   <a
                     href={`mailto:${contactInfo.email}`}
                     className="hover:text-white/80 transition-colors"
                   >
-                    {locale === "es" ? "Contacto" : "Contact"}
+                    {homepage.contactLabel}
                   </a>
                 </div>
                 <p className="text-white/30 text-xs">
-                  © {new Date().getFullYear()} International Association for the
-                  Defense of Flowers
+                  © {new Date().getFullYear()} {homepage.copyright}
                 </p>
               </div>
             </div>
@@ -1629,7 +1611,7 @@ ${t("landing.visionText")}
 
                   <label className="flex items-start gap-2 text-sm text-[var(--muted-foreground)]">
                     <input type="checkbox" required checked={contactForm.privacyAccepted} onChange={(e) => setContactForm({ ...contactForm, privacyAccepted: e.target.checked })} className="mt-1 h-4 w-4" />
-                    <span>I have read and accept the <Link href="/privacy" className="underline">Privacy Policy</Link>. *</span>
+                  <span>{homepage.privacyAcceptance} <Link href="/privacy" className="underline">{homepage.privacyPolicy}</Link>. *</span>
                   </label>
 
                   <button
@@ -1899,7 +1881,7 @@ function PressCard({ locale }) {
 }
 
 // Loading fallback component
-function LandingLoading() {
+function LandingLoading({ loading = "Loading...", wait = "Please wait while we prepare your experience." }) {
   return (
     <div
       className="min-h-screen flex items-center justify-center"
@@ -1914,10 +1896,10 @@ function LandingLoading() {
           className="text-lg font-semibold text-[var(--foreground)] mb-1"
           style={{ fontFamily: "Outfit, Inter, sans-serif" }}
         >
-          Loading...
+          {loading}
         </h2>
         <p className="text-sm text-[var(--muted-foreground)]">
-          Please wait while we prepare your experience.
+          {wait}
         </p>
       </div>
     </div>
