@@ -5,6 +5,7 @@ const displayFont = Baskervville({ subsets: ["latin"], weight: ["400"] });
 const pageUrl = "https://asociacionnahiara.org/eventos/fin-de-semana-vegueta-2026";
 const marketPoster = "/events/vegueta-weekend-2026/flower-market.jpeg";
 const animalsPoster = "/events/vegueta-weekend-2026/de-patas-vegueta.png";
+const usedPoster = "/events/vegueta-weekend-2026/poster-used.jpeg";
 const location = {
   "@type": "Place",
   name: "Plaza de Santo Domingo, Vegueta",
@@ -40,6 +41,12 @@ export const metadata = {
         height: 1408,
         alt: "De patas por Vegueta family day poster",
       },
+      {
+        url: usedPoster,
+        width: 1080,
+        height: 1920,
+        alt: "Nahiara creative collaborative workshop poster used at the Vegueta weekend",
+      },
     ],
   },
 };
@@ -55,7 +62,7 @@ const eventStructuredData = {
       eventStatus: "https://schema.org/EventScheduled",
       eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
       isAccessibleForFree: true,
-      image: [marketPoster],
+      image: [marketPoster, usedPoster],
       location,
     },
     {
@@ -66,7 +73,7 @@ const eventStructuredData = {
       eventStatus: "https://schema.org/EventScheduled",
       eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
       isAccessibleForFree: true,
-      image: [animalsPoster],
+      image: [animalsPoster, usedPoster],
       location,
     },
   ],

@@ -14,6 +14,7 @@ import { changeLanguage, locales, useTranslation } from "../../../lib/useTransla
 
 const marketPoster = "/events/vegueta-weekend-2026/flower-market.jpeg";
 const animalsPoster = "/events/vegueta-weekend-2026/de-patas-vegueta.png";
+const usedPoster = "/events/vegueta-weekend-2026/poster-used.jpeg";
 const officialNoticeUrl =
   "https://www.laspalmasgc.es/es/ayuntamiento/prensa-y-comunicacion/notas-de-prensa/nota-de-prensa/Vegueta-celebra-De-patas-por-Vegueta-una-jornada-familiar-dedicada-a-las-mascotas/";
 const festivalProgrammeUrl =
@@ -237,6 +238,16 @@ export default function VeguetaWeekendContent({ displayFontClassName }) {
                     sizes="(max-width: 1024px) 42vw, 260px"
                     className="h-auto w-full"
                     priority
+                  />
+                </div>
+                <div className="col-span-2 overflow-hidden rounded-2xl border border-[#e8d3a3]/25 bg-[#08251f] shadow-[0_28px_70px_-35px_rgba(0,0,0,0.85)] sm:col-span-1 sm:col-start-1 sm:col-end-3 sm:mx-auto sm:max-w-[18rem] sm:rounded-[22px]">
+                  <Image
+                    src={usedPoster}
+                    alt={t(key("usedPosterAlt"))}
+                    width={1080}
+                    height={1920}
+                    sizes="(max-width: 640px) 88vw, 280px"
+                    className="h-auto w-full"
                   />
                 </div>
               </div>
