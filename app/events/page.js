@@ -8,6 +8,7 @@ const dedicatedEventPages = [
   { href: '/eventos/leo-xiv-gran-canaria', es: 'Encuentro con León XIV', en: 'Meeting with Leo XIV', location: 'Gran Canaria', image: '/leo-xiv-thumbnail.jpg' },
   { href: '/sant-jordi-2026', es: 'Sant Jordi 2026', en: 'Sant Jordi 2026', location: 'Barcelona · 2026', image: '/santjordi-pics/WhatsApp Image 2026-04-24 at 12.00.21 AM.jpeg' },
   { href: '/galeria-dibujos', es: 'Galería global de dibujos', en: 'Global drawing gallery', location: 'Comunidad internacional', image: '/Dibujos Evento 11 de Abril, Drawings April 11/Dibujo 3.jpeg' },
+  { href: '/alianzas-academicas-e-institucionales/foro-canario-cambio-climatico-2026', es: 'Foro Canario de Cambio Climático', en: 'Canary Islands Climate Change Forum', location: 'Telde · 4–5 noviembre 2026', image: '/events/foro-canario-2026/poster-v9.png' },
 ];
 
 export const metadata = { title: 'Eventos y talleres | Events & Workshops', description: 'Seis jornadas comunitarias de Asociación Nahiara: flores, polinizadores, arte y solidaridad en Gran Canaria.', alternates: { canonical: 'https://asociacionnahiara.org/events' } };
