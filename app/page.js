@@ -982,11 +982,6 @@ ${t("landing.visionText")}
                 </figure>
               ))}
             </div>
-            <p className="mt-8 text-center text-sm text-[#2d4f40]">
-              <a href="https://docs.google.com/document/d/1wtbCWjVZ4K4rZSusCtIKoz9pIkPnK9UpL6S65vOYhD4/edit?pli=1&tab=t.0" target="_blank" rel="noreferrer" className="font-semibold underline underline-offset-4">
-                {readerPerspectives.sourceLabel}
-              </a>
-            </p>
           </div>
         </section>
 
