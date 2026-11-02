@@ -501,7 +501,7 @@ function Navbar({ scrolled, onContactClick, locale, t }) {
                 color: "var(--foreground)",
               }}
             >
-              Nahiara
+              {t("landing.heroSubtitle")}
             </span>
           </Link>
 
