@@ -15,6 +15,7 @@ import { changeLanguage, locales, useTranslation } from "../../../lib/useTransla
 const marketPoster = "/events/vegueta-weekend-2026/flower-market.jpeg";
 const animalsPoster = "/events/vegueta-weekend-2026/de-patas-vegueta.png";
 const usedPoster = "/events/vegueta-weekend-2026/poster-used.jpeg";
+const eventGallery = Array.from({ length: 13 }, (_, index) => `/events/vegueta-weekend-2026/gallery-${String(index + 1).padStart(2, "0")}.jpeg`);
 const officialNoticeUrl =
   "https://www.laspalmasgc.es/es/ayuntamiento/prensa-y-comunicacion/notas-de-prensa/nota-de-prensa/Vegueta-celebra-De-patas-por-Vegueta-una-jornada-familiar-dedicada-a-las-mascotas/";
 const festivalProgrammeUrl =
@@ -411,6 +412,36 @@ export default function VeguetaWeekendContent({ displayFontClassName }) {
               </div>
             </div>
           </article>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="weekend-gallery-heading"
+        className="mx-auto max-w-7xl px-4 pb-16 md:px-6 md:pb-24"
+      >
+        <h2
+          id="weekend-gallery-heading"
+          className={displayFontClassName + " max-w-4xl text-[clamp(2.3rem,4.2vw,4rem)] leading-[1.02] tracking-[-0.035em] text-[#13352d]"}
+          style={{ textWrap: "balance" }}
+        >
+          {t(key("galleryTitle"))}
+        </h2>
+        <p className="mt-3 max-w-3xl text-sm leading-6 text-[#50655d]">
+          {t(key("galleryIntro"))}
+        </p>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {eventGallery.map((src, index) => (
+            <figure key={src} className="overflow-hidden rounded-2xl border border-[#d6c7a1] bg-white">
+              <Image
+                src={src}
+                alt={`${t(key("galleryAlt"))} ${index + 1}`}
+                width={1080}
+                height={1920}
+                sizes="(max-width: 640px) 94vw, (max-width: 1024px) 46vw, 31vw"
+                className="h-auto w-full"
+              />
+            </figure>
+          ))}
         </div>
       </section>
     </main>
