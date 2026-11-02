@@ -14,6 +14,7 @@ const displayFont = Baskervville({ subsets: ["latin"], weight: ["400"] });
 const pageUrl = "https://asociacionnahiara.org/eventos/mercado-del-coleccionismo-2026";
 const poster = "/events/mercado-del-coleccionismo-2026/poster.jpeg";
 const programmePoster = "/events/mercado-del-coleccionismo-2026/program.jpeg";
+const eventGallery = Array.from({ length: 16 }, (_, index) => `/events/mercado-del-coleccionismo-2026/gallery-${String(index + 1).padStart(2, "0")}.jpeg`);
 const mapUrl =
   "https://www.google.com/maps/place//data=!4m2!3m1!1s0xc409f01efa5188d:0xa81b7061662fa300?entry=gemini&utm_source=gemini&utm_campaign=gem-default";
 
@@ -396,6 +397,37 @@ export default function MercadoDelColeccionismoPage() {
               Official programme · Programa oficial
             </figcaption>
           </figure>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 pb-14 md:px-6 md:pb-20">
+        <div className="border-t border-[#d6c7a1] pt-10">
+          <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#9a7330]">
+            Event photography
+          </p>
+          <h2
+            className={displayFont.className + " mt-4 max-w-3xl text-[clamp(2.4rem,4.5vw,4.5rem)] leading-[0.98] tracking-[-0.035em] text-[#13352d]"}
+            style={{ textWrap: "balance" }}
+          >
+            Mercado del Coleccionismo · 4 October 2026
+          </h2>
+          <p className="mt-3 max-w-3xl text-sm leading-6 text-[#50655d]">
+            Photographs from the Nahiara stand, creative activities and the people who joined the shared cause at La Karpa, Vecindario.
+          </p>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {eventGallery.map((src, index) => (
+              <figure key={src} className="overflow-hidden rounded-2xl border border-[#d6c7a1] bg-white">
+                <Image
+                  src={src}
+                  alt={`Mercado del Coleccionismo event photograph ${index + 1}`}
+                  width={1080}
+                  height={1920}
+                  sizes="(max-width: 640px) 94vw, (max-width: 1024px) 46vw, 31vw"
+                  className="h-auto w-full"
+                />
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
 
