@@ -3,8 +3,8 @@ import { communityEvents } from '../../lib/communityEvents.mjs';
 import styles from './events.module.css';
 
 const dedicatedEventPages = [
-  { href: '/eventos/frankfurt-buchmesse-2025', es: 'Feria del Libro de Frankfurt', en: 'Frankfurt Book Fair', location: 'Frankfurt · 2025', image: '/Frankfurt 2025/Sr. Juan Unsain.jpeg' },
-  { href: '/eventos/estambul-istanbul-book-fair-2025', es: 'Feria del Libro de Estambul', en: 'Istanbul Book Fair', location: 'Estambul · 2025', image: '/Estambul 2025/Estambul 2025.jpeg' },
+  { href: '/eventos/frankfurt-buchmesse-2025', es: 'Feria del Libro de Frankfurt', en: 'Frankfurt Book Fair', location: 'Frankfurt · 2025', image: '/Frankfurt 2025/WhatsApp Image 2026-04-26 at 14.52.38 (3).jpeg' },
+  { href: '/eventos/estambul-istanbul-book-fair-2025', es: 'Feria del Libro de Estambul', en: 'Istanbul Book Fair', location: 'Estambul · 2025', image: '/Estambul 2025/WhatsApp Image 2026-04-26 at 16.36.51 10.jpeg' },
   { href: '/eventos/leo-xiv-gran-canaria', es: 'Encuentro con León XIV', en: 'Meeting with Leo XIV', location: 'Gran Canaria', image: '/leo-xiv-thumbnail.jpg' },
   { href: '/sant-jordi-2026', es: 'Sant Jordi 2026', en: 'Sant Jordi 2026', location: 'Barcelona · 2026', image: '/santjordi-pics/WhatsApp Image 2026-04-24 at 12.00.21 AM.jpeg' },
   { href: '/galeria-dibujos', es: 'Galería global de dibujos', en: 'Global drawing gallery', location: 'Comunidad internacional', image: '/Dibujos Evento 11 de Abril, Drawings April 11/Dibujo 3.jpeg' },
