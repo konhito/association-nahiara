@@ -70,6 +70,18 @@
     "plateII": "Lámina II.",
     "featureEvent": "Evento Destacado",
     "scientixListingLink": "Este evento aparece en el calendario de eventos de Scientix (European Schoolnet)",
+    "readerPerspectives": {
+      "label": "Voces lectoras",
+      "title": "Una historia universal leída desde cuatro continentes",
+      "description": "Los primeros capítulos en borrador del Universo Nahiara se compartieron con lectores independientes de distintos orígenes culturales, profesiones y generaciones. Sus impresiones sinceras confirman la resonancia de la historia más allá de las fronteras.",
+      "sourceLabel": "Leer el documento bilingüe completo",
+      "cards": [
+        { "role": "Lectora Beta · Profesora universitaria jubilada (Suiza)", "quote": "Leí todos los capítulos sin parar. Me hizo pensar profundamente: es intrigante y muy real. Lo que la humanidad le está haciendo a la tierra es desgarrador, y esta historia despierta esa reflexión necesaria. La estructura de los capítulos concisos funciona a las mil maravillas." },
+        { "role": "Lectora Beta · Especialista en sonido e iluminación teatral (Origen asiático / Residente en Europa)", "quote": "Tiene un gran potencial y un mensaje poderoso. La forma en que Nahiara adapta su presencia en cada tierra es fascinante. La aparición de la Sombra transforma por completo el ritmo y te sumerge directamente en la trama: lo leí todo de una sentada." },
+        { "role": "Lectora Beta · Profesional de la cocina (Cultura occidental)", "quote": "Estos capítulos son preciosos, llenos de emoción y sabiduría. Las palabras tienen una capacidad maravillosa de transportarte y hacer que cada paisaje se sienta completamente vivo. Te deja un fuerte deseo de seguir explorando y aprendiendo más." },
+        { "role": "Lector · Residente en Asia", "quote": "Nahiara representa una esencia antigua que protege las flores del mundo junto a los guardianes de la esperanza. El ritmo es constante, manteniendo viva la curiosidad tras cada capítulo. Sin duda, es una historia que recomendaría." }
+      ]
+    },
     "recentEvents": {
       "heading": "Eventos recientes",
       "intro": "Un acceso breve a los ultimos encuentros publicos, talleres y paginas comunitarias de Universo Nahiara.",

@@ -592,6 +592,7 @@ function Navbar({ scrolled, onContactClick, locale, t }) {
 // ─── Landing Content Component ───
 function LandingContent() {
   const { t, locale, isLoading } = useTranslation();
+  const readerPerspectives = t("landing.readerPerspectives");
   const [showContactModal, setShowContactModal] = useState(false);
   const [contactForm, setContactForm] = useState({
     name: "",
@@ -968,50 +969,23 @@ ${t("landing.visionText")}
         >
           <div className="mx-auto max-w-6xl">
             <header className="mx-auto mb-14 max-w-3xl text-center">
-              <span className="mb-4 block text-sm font-medium uppercase tracking-[0.2em] text-[#9b7b3d]">
-                {locale === "es" ? "Voces lectoras" : "Reader perspectives"}
-              </span>
+              <span className="mb-4 block text-sm font-medium uppercase tracking-[0.2em] text-[#9b7b3d]">{readerPerspectives.label}</span>
               <h2 id="reader-perspectives-heading" className="font-serif text-4xl leading-tight text-[#1a3a2f] md:text-5xl">
-                {locale === "es" ? "Una historia universal, leída desde cuatro continentes" : "A universal story, read across four continents"}
+                {readerPerspectives.title}
               </h2>
-              <p className="mt-5 text-lg leading-8 text-[#2d4f40]">
-                {locale === "es"
-                  ? "Los primeros capítulos del Universo Nahiara fueron compartidos con lectores independientes de distintos orígenes, profesiones y generaciones."
-                  : "Early chapters from the Nahiara Universe were shared with independent readers from diverse cultural backgrounds, professions, and generations."}
-              </p>
+              <p className="mt-5 text-lg leading-8 text-[#2d4f40]">{readerPerspectives.description}</p>
             </header>
             <div className="grid gap-5 md:grid-cols-2">
-              {[
-                {
-                  role: locale === "es" ? "Lectora beta · Profesora universitaria jubilada (Suiza)" : "Beta reader · Retired university professor (Switzerland)",
-                  en: "I read all the chapters without stopping. It made me think deeply: intriguing and very real. What humanity is doing to the earth is heartbreaking, and this story awakens that necessary reflection. The concise chapter structure works wonderfully.",
-                  es: "Leí todos los capítulos sin parar. Me hizo pensar profundamente: es intrigante y muy real. Lo que la humanidad le está haciendo a la tierra es desgarrador, y esta historia despierta esa reflexión necesaria. La estructura de los capítulos concisos funciona a las mil maravillas.",
-                },
-                {
-                  role: locale === "es" ? "Lectora beta · Especialista en sonido e iluminación teatral" : "Beta reader · Theatre sound & lighting specialist",
-                  en: "It has strong potential and a powerful message. The way Nahiara adapts her presence in each land is fascinating. The emergence of the Shadow transforms the whole momentum and pulls you straight in: I read it all in one sitting.",
-                  es: "Tiene un gran potencial y un mensaje poderoso. La forma en que Nahiara adapta su presencia en cada tierra es fascinante. La aparición de la Sombra transforma por completo el ritmo y te sumerge directamente en la trama: lo leí todo de una sentada.",
-                },
-                {
-                  role: locale === "es" ? "Lectora beta · Profesional de la cocina" : "Beta reader · Culinary professional",
-                  en: "These chapters are beautiful, filled with emotion and wisdom. The words have a wonderful ability to transport you and make each landscape feel completely alive. It leaves you with a strong urge to keep exploring and learning more.",
-                  es: "Estos capítulos son preciosos, llenos de emoción y sabiduría. Las palabras tienen una capacidad maravillosa de transportarte y hacer que cada paisaje se sienta completamente vivo. Te deja un fuerte deseo de seguir explorando y aprendiendo más.",
-                },
-                {
-                  role: locale === "es" ? "Lector · Residente en Asia" : "Beta reader · Resident in Asia",
-                  en: "Nahiara stands as an ancient essence protecting the world's flowers alongside the guardians of hope. The pace is steady, keeping the curiosity alive after every single chapter. A story I would definitely recommend.",
-                  es: "Nahiara representa una esencia antigua que protege las flores del mundo junto a los guardianes de la esperanza. El ritmo es constante, manteniendo viva la curiosidad tras cada capítulo. Sin duda, es una historia que recomendaría.",
-                },
-              ].map((review) => (
+              {readerPerspectives.cards.map((review) => (
                 <figure key={review.role} className="border border-[#1a3a2f]/15 bg-white p-6 md:p-8">
-                  <blockquote className="font-serif text-xl leading-8 text-[#1a3a2f]">“{locale === "es" ? review.es : review.en}”</blockquote>
+                  <blockquote className="font-serif text-xl leading-8 text-[#1a3a2f]">“{review.quote}”</blockquote>
                   <figcaption className="mt-5 text-sm font-semibold uppercase tracking-[0.08em] text-[#9b7b3d]">{review.role}</figcaption>
                 </figure>
               ))}
             </div>
             <p className="mt-8 text-center text-sm text-[#2d4f40]">
               <a href="https://docs.google.com/document/d/1wtbCWjVZ4K4rZSusCtIKoz9pIkPnK9UpL6S65vOYhD4/edit?pli=1&tab=t.0" target="_blank" rel="noreferrer" className="font-semibold underline underline-offset-4">
-                {locale === "es" ? "Leer el documento bilingüe completo" : "Read the full bilingual reader dossier"}
+                {readerPerspectives.sourceLabel}
               </a>
             </p>
           </div>
