@@ -81,6 +81,15 @@
         { "role": "Lector · Residente en Asia", "quote": "Nahiara representa una esencia antigua que protege las flores del mundo junto a los guardianes de la esperanza. El ritmo es constante, manteniendo viva la curiosidad tras cada capítulo. Sin duda, es una historia que recomendaría." }
       ]
     },
+    "bethLordTestimonial": {
+      "label": "Voces de la comunidad",
+      "title": "Una recomendación desde Frankfurt",
+      "quote": "«Es absolutamente maravilloso y hermoso. Comienza como un poema sencillo, pero va construyendo tantas capas que apenas te das cuenta de que te estás sumergiendo en temas planetarios y universales. Es una de las pocas obras que, al terminar, me ha dejado la sensación de que el mundo necesitaba este libro antes de que existiera — y que ahora que existe, ya no puede prescindir de él.»",
+      "role": "Escritora y revisora literaria (Estados Unidos)",
+      "website": "Visitar bethlord.com",
+      "instagram": "Instagram de Beth Lord",
+      "imageAlt": "Beth Lord firmando libros en su puesto oficial durante la Feria del Libro de Frankfurt, con el libro y materiales promocionales de Nahiara sobre la mesa."
+    },
     "homepage": {
       "associationLogo": "Logotipo de la Asociación",
       "heroEyebrow": "Defensa Internacional de las Flores",

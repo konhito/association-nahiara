@@ -594,6 +594,7 @@ function Navbar({ scrolled, onContactClick, locale, t }) {
 function LandingContent() {
   const { t, locale, isLoading } = useTranslation();
   const readerPerspectives = t("landing.readerPerspectives");
+  const bethLordTestimonial = t("landing.bethLordTestimonial");
   const homepage = t("landing.homepage");
   const climateForumTestimonial = t("landing.climateForumTestimonial");
   const [showContactModal, setShowContactModal] = useState(false);
@@ -984,6 +985,19 @@ ${t("landing.visionText")}
                 </figure>
               ))}
             </div>
+            <article className="mt-10 grid items-center gap-8 overflow-hidden border border-[#1a3a2f]/15 bg-white p-6 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:p-8">
+              <Image src="/beth-lord-frankfurt-2026.jpeg" alt={bethLordTestimonial.imageAlt} width={1600} height={1067} className="h-auto w-full object-contain" />
+              <div>
+                <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#9b7b3d]">{bethLordTestimonial.label}</p>
+                <h3 className="mt-3 font-serif text-3xl leading-tight text-[#1a3a2f] md:text-4xl">{bethLordTestimonial.title}</h3>
+                <blockquote className="mt-5 font-serif text-xl leading-8 text-[#1a3a2f]">{bethLordTestimonial.quote}</blockquote>
+                <p className="mt-5 text-sm leading-6 text-[#3b5e4d]">— Beth Lord<br />{bethLordTestimonial.role}</p>
+                <div className="mt-5 flex flex-wrap gap-4 text-sm font-semibold">
+                  <a href="https://bethlord.com" target="_blank" rel="noreferrer" className="text-[#9b7b3d] underline underline-offset-4">{bethLordTestimonial.website}</a>
+                  <a href="https://www.instagram.com/bethlordwrites?psln=MXU0NTRyM3Jpdmxkcg==" target="_blank" rel="noreferrer" className="text-[#9b7b3d] underline underline-offset-4">{bethLordTestimonial.instagram}</a>
+                </div>
+              </div>
+            </article>
           </div>
         </section>
 
