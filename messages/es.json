@@ -95,6 +95,13 @@
       "officialSource": "Fuente oficial",
       "forumCta": "Ver información del foro",
       "forumPosterAlt": "Cartel del taller de cambio climático de Asociación Nahiara",
+      "climateForumTestimonial": {
+        "label": "Foro Canario de Cambio Climático",
+        "title": "Ciencia que inspira a proteger",
+        "quote": "«Une la ciencia con la emoción. No explica el cambio climático: lo hace sentir. No pide al lector que se preocupe: lo hace querer proteger.»",
+        "role": "Escritora, revisora literaria y educadora (EE. UU.)",
+        "imageAlt": "Testimonio de Beth Lord para el I Foro Canario de Cambio Climático."
+      },
       "eventPosterLabel": "Cartel del evento",
       "recentEventsTitle": "Actividades recientes / Eventos",
       "recentEventsDescription": "Seis encuentros comunitarios: arte, flores, polinizadores y solidaridad en Gran Canaria.",

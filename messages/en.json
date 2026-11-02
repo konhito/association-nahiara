@@ -95,6 +95,13 @@
       "officialSource": "Official source",
       "forumCta": "View forum information",
       "forumPosterAlt": "Asociación Nahiara climate change workshop poster",
+      "climateForumTestimonial": {
+        "label": "Canary Islands Climate Change Forum",
+        "title": "Science that inspires protection",
+        "quote": "“It bridges science and emotion. It does not simply explain climate change; it makes one feel it. It does not ask readers to worry; it inspires them to protect.”",
+        "role": "Writer, Literary Reviewer & Educator (USA)",
+        "imageAlt": "Beth Lord testimonial graphic for the I Canary Islands Climate Change Forum."
+      },
       "eventPosterLabel": "Event poster",
       "recentEventsTitle": "Recent Activities / Events",
       "recentEventsDescription": "Six community activities bringing art, flowers, pollinators and solidarity to Gran Canaria.",

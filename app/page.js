@@ -20,6 +20,7 @@ import {
   ChevronDown,
   Flower2,
   Leaf,
+  Quote,
   Youtube,
 } from "lucide-react";
 import {
@@ -594,6 +595,7 @@ function LandingContent() {
   const { t, locale, isLoading } = useTranslation();
   const readerPerspectives = t("landing.readerPerspectives");
   const homepage = t("landing.homepage");
+  const climateForumTestimonial = t("landing.climateForumTestimonial");
   const [showContactModal, setShowContactModal] = useState(false);
   const [contactForm, setContactForm] = useState({
     name: "",
@@ -1010,15 +1012,15 @@ ${t("landing.visionText")}
             <div className="mb-8 grid items-center overflow-hidden bg-[#10392d] text-white md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.15fr)]">
               <div className="mx-auto w-full max-w-[26rem] p-5 md:p-8">
                 <div className="rounded-xl ring-2 ring-[#d6b56d] ring-offset-4 ring-offset-[#10392d]">
-                  <Image src={locale === "es" ? "/events/foro-canario-2026/poster-v9.png" : "/events/foro-canario-2026/poster-en-v1.png"} alt={homepage.forumPosterAlt || homepage.logoAlt} width={1122} height={1402} className="block h-auto w-full rounded-xl" />
+                  <Image src="/climate-forum-beth-lord-testimonial.jpeg" alt={climateForumTestimonial.imageAlt} width={1122} height={1402} className="block h-auto w-full rounded-xl" priority />
                 </div>
               </div>
               <div className="p-6 md:p-9">
-                <p className="text-sm font-semibold text-[#f4d485]">{homepage.forumEyebrow}</p>
-                <h3 className="mt-4 font-serif text-3xl leading-tight md:text-4xl">{homepage.forumTitle} <span className="block mt-2 text-base font-normal">{homepage.forumTitleEn}</span></h3>
-                <p className="mt-4 text-lg font-semibold">{homepage.forumSubtitle} <span className="block text-sm font-normal">{homepage.forumSubtitleEn}</span></p>
-                <p className="mt-5 text-sm leading-6">{homepage.forumRegistration} <a href="https://oficinasverdes.es/foro-canario-de-cambio-climatico/" target="_blank" rel="noreferrer" className="underline underline-offset-4">{homepage.officialSource}</a></p>
-                <Link href="/alianzas-academicas-e-institucionales/foro-canario-cambio-climatico-2026" className="mt-6 inline-flex bg-[#f4d485] px-5 py-3 text-sm font-bold text-[#10392d] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">{homepage.forumCta}</Link>
+                <p className="text-sm font-semibold text-[#f4d485]">{climateForumTestimonial.label}</p>
+                <h3 className="mt-4 font-serif text-3xl leading-tight md:text-4xl">{climateForumTestimonial.title}</h3>
+                <Quote className="my-6 h-8 w-8 text-[#d6b56d]" strokeWidth={1.35} aria-hidden="true" />
+                <blockquote className="font-serif text-xl leading-9 text-white/95 md:text-2xl md:leading-10">{climateForumTestimonial.quote}</blockquote>
+                <p className="mt-6 border-t border-white/20 pt-5 text-sm leading-6 text-[#d4e3d8]">— Beth Lord<br />{climateForumTestimonial.role}</p>
               </div>
             </div>
 
