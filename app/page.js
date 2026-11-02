@@ -596,7 +596,7 @@ function LandingContent() {
   const readerPerspectives = t("landing.readerPerspectives");
   const bethLordTestimonial = t("landing.bethLordTestimonial");
   const homepage = t("landing.homepage");
-  const climateForumTestimonial = t("landing.climateForumTestimonial");
+  const climateForumTestimonial = t("landing.homepage.climateForumTestimonial");
   const [showContactModal, setShowContactModal] = useState(false);
   const [contactForm, setContactForm] = useState({
     name: "",
