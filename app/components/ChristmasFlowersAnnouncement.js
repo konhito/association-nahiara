@@ -5,7 +5,7 @@ export default function ChristmasFlowersAnnouncement() {
     <section
       lang="es"
       aria-labelledby="flores-de-navidad-heading"
-      className="bg-[#1a3a2f] px-5 pt-[calc(var(--header-banner-offset)+6rem)] pb-12 text-[#fff9eb] sm:px-8 lg:pb-16"
+      className="mt-[4.5rem] bg-[#1a3a2f] px-5 pt-7 pb-12 text-[#fff9eb] sm:px-8 lg:pt-10 lg:pb-16"
     >
       <div className="mx-auto grid max-w-6xl items-start gap-x-12 gap-y-7 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <div className="lg:col-start-2 lg:row-start-1">
