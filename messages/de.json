@@ -521,5 +521,22 @@
       "context": "Teil der Fiestas del Rosario 2026 in Vegueta.",
       "festivalSourceLabel": "Zum Programm der Fiestas del Rosario"
     }
+  },
+  "pollinatorConference": {
+    "date": "5.–6. November 2026 · FAO, Rom",
+    "title": "Globale Bestäuberkonferenz der FAO",
+    "description": "Unser Verein hat die Tagung live im Internet verfolgt. Hier finden Sie die vier von der FAO übertragenen Sitzungen.",
+    "timezone": "Die Startzeiten gelten für Rom (MEZ, UTC+1).",
+    "sessions": [
+      "5. Nov. · Vormittag",
+      "5. Nov. · Nachmittag",
+      "6. Nov. · Vormittag",
+      "6. Nov. · Nachmittag"
+    ],
+    "more": "Offizielle Informationen zur Konferenz",
+    "photos": [
+      "Ein Redner spricht im Konferenzsaal der FAO.",
+      "Die Versammlung junger Bürgerinnen und Bürger zu Bestäubern stellt ihre Vorschläge für die globale Bestäuberplattform vor."
+    ]
   }
 }

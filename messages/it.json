@@ -491,5 +491,22 @@
       "context": "Nel programma delle Fiestas del Rosario 2026 a Vegueta.",
       "festivalSourceLabel": "Leggi il programma delle Fiestas del Rosario"
     }
+  },
+  "pollinatorConference": {
+    "date": "5–6 novembre 2026 · FAO, Roma",
+    "title": "Conferenza mondiale della FAO sugli impollinatori",
+    "description": "La nostra associazione ha seguito le sessioni in diretta online. Di seguito sono disponibili le quattro sessioni trasmesse dalla FAO.",
+    "timezone": "Gli orari di inizio sono espressi nell’ora di Roma (CET, UTC+1).",
+    "sessions": [
+      "5 nov · Mattina",
+      "5 nov · Pomeriggio",
+      "6 nov · Mattina",
+      "6 nov · Pomeriggio"
+    ],
+    "more": "Informazioni ufficiali sulla conferenza",
+    "photos": [
+      "Un relatore interviene nella sala conferenze della FAO.",
+      "L’Assemblea dei giovani cittadini sugli impollinatori presenta le sue proposte per la piattaforma mondiale per gli impollinatori."
+    ]
   }
 }

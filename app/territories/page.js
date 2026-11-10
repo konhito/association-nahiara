@@ -3,6 +3,7 @@ import React, { Suspense } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useTranslation } from '../../lib/useTranslation';
+import PollinatorConference from '../../components/PollinatorConference';
 
 // Territories Section Component
 function TerritoriesSection({ locale }) {
@@ -95,7 +96,7 @@ function TerritoriesSection({ locale }) {
 }
 
 function TerritoriesPageContent() {
-  const { locale, isLoading } = useTranslation();
+  const { locale, isLoading, messages } = useTranslation();
 
   if (isLoading) {
     return (
@@ -120,6 +121,7 @@ function TerritoriesPageContent() {
 
       {/* Main Section */}
       <TerritoriesSection locale={locale} />
+      <PollinatorConference locale={locale} content={messages.pollinatorConference} />
     </main>
   );
 }

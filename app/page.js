@@ -31,7 +31,6 @@ import {
 } from "../lib/useTranslation";
 import { detectLocationFromIP } from "../lib/geolocation";
 import { communityEvents } from "../lib/communityEvents.mjs";
-import PollinatorConference from "../components/PollinatorConference";
 import ChristmasFlowersAnnouncement from "./components/ChristmasFlowersAnnouncement";
 
 const GLSLHills = dynamic(() => import("./components/GLSLHills"), {
@@ -893,8 +892,6 @@ ${t("landing.visionText")}
         </header>
 
 
-
-        <PollinatorConference />
 
         <section
           id="story"

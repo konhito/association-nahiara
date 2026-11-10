@@ -491,5 +491,22 @@
       "context": "Dans le cadre des Fiestas del Rosario 2026 à Vegueta.",
       "festivalSourceLabel": "Lire le programme des Fiestas del Rosario"
     }
+  },
+  "pollinatorConference": {
+    "date": "5–6 novembre 2026 · FAO, Rome",
+    "title": "Conférence mondiale de la FAO sur les pollinisateurs",
+    "description": "Notre association a suivi les sessions en direct sur Internet. Retrouvez ci-dessous les quatre sessions diffusées par la FAO.",
+    "timezone": "Les horaires de début sont indiqués à l’heure de Rome (CET, UTC+1).",
+    "sessions": [
+      "5 nov. · Matin",
+      "5 nov. · Après-midi",
+      "6 nov. · Matin",
+      "6 nov. · Après-midi"
+    ],
+    "more": "Informations officielles sur la conférence",
+    "photos": [
+      "Un intervenant prend la parole dans la salle de conférence de la FAO.",
+      "L’Assemblée des jeunes citoyens sur les pollinisateurs présente ses propositions pour la Plateforme mondiale pour les pollinisateurs."
+    ]
   }
 }

@@ -843,5 +843,22 @@
       "officialFormLink":  "Enlace al formulario oficial en nuestra web",
       "footer":  "Asociación Nahiara · El Cambio Climático no juega solo.",
       "backToCollaborations":  "Volver a colaboraciones"
+  },
+  "pollinatorConference": {
+    "date": "5–6 de noviembre de 2026 · FAO, Roma",
+    "title": "Conferencia Mundial sobre los Polinizadores de la FAO",
+    "description": "Nuestra asociación siguió las jornadas en directo por internet. Consulta a continuación las cuatro sesiones de la FAO.",
+    "timezone": "Las horas de inicio corresponden a Roma (CET, UTC+1).",
+    "sessions": [
+      "5 nov · Mañana",
+      "5 nov · Tarde",
+      "6 nov · Mañana",
+      "6 nov · Tarde"
+    ],
+    "more": "Información oficial de la conferencia",
+    "photos": [
+      "Un ponente interviene en la sala de conferencias de la FAO.",
+      "La Asamblea de Jóvenes Ciudadanos sobre los Polinizadores presenta sus propuestas para la Plataforma Mundial de Polinizadores."
+    ]
   }
 }

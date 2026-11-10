@@ -843,5 +843,22 @@
       "officialFormLink":  "Link to the official form on our website",
       "footer":  "Asociación Nahiara · Climate Change doesn\u0027t play alone.",
       "backToCollaborations":  "Back to collaborations"
+  },
+  "pollinatorConference": {
+    "date": "5–6 November 2026 · FAO, Rome",
+    "title": "FAO Global Pollinator Conference",
+    "description": "Our association followed the sessions live online. Explore the four FAO webcast sessions below.",
+    "timezone": "Start times are in Rome time (CET, UTC+1).",
+    "sessions": [
+      "5 Nov · Morning",
+      "5 Nov · Afternoon",
+      "6 Nov · Morning",
+      "6 Nov · Afternoon"
+    ],
+    "more": "Official conference information",
+    "photos": [
+      "A speaker addresses the conference in the FAO meeting room.",
+      "The Young Citizens’ Assembly on Pollinators presents its proposals for the Global Pollinator Platform."
+    ]
   }
 }
