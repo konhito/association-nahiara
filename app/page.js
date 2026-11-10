@@ -32,6 +32,7 @@ import {
 import { detectLocationFromIP } from "../lib/geolocation";
 import { communityEvents } from "../lib/communityEvents.mjs";
 import PollinatorConference from "../components/PollinatorConference";
+import ChristmasFlowersAnnouncement from "./components/ChristmasFlowersAnnouncement";
 
 const GLSLHills = dynamic(() => import("./components/GLSLHills"), {
   ssr: false,
@@ -777,6 +778,7 @@ ${t("landing.visionText")}
           t={t}
         />
 
+        <ChristmasFlowersAnnouncement />
 
         {/* ═══════════════════════════════════════════════════════════════
             HERO SECTION — Full-screen, DrCode-style with 3D logo
