@@ -81,6 +81,8 @@ export default async function ForoCanarioPage() {
         <div className="relative h-14 w-full overflow-hidden md:h-20"><svg viewBox="0 0 1440 120" className="absolute inset-0 h-full w-full" preserveAspectRatio="none" aria-hidden="true"><path d="M0,28 C170,88 290,114 450,90 C620,64 706,8 880,20 C1088,34 1192,108 1440,72 L1440,120 L0,120 Z" fill="#f5f1e8" /></svg></div>
       </section>
 
+      <section className="mx-auto max-w-7xl px-4 pt-12 md:px-6"><Link href="/alianzas-academicas-e-institucionales/foro-canario-cambio-climatico-2026/cronica" className="inline-flex rounded-full bg-[#0f5b48] px-6 py-3 font-semibold text-white underline-offset-4 hover:underline">{locale === "es" ? "Leer la crónica y ver la galería completa →" : "Read the Spanish chronicle and view the full gallery →"}</Link></section>
+
       <section className="mx-auto max-w-7xl px-4 py-16 md:px-6" aria-labelledby="forum-gallery">
         <h2 id="forum-gallery" className={displayFont.className + " text-balance text-4xl text-[#13352d] md:text-5xl"}>{locale === "es" ? "El foro en imágenes" : "The forum in pictures"}</h2>
         <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
