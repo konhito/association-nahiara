@@ -31,6 +31,7 @@ export default function CronicaPage() {
         })}</ul>
         {paragraphs.slice(7).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
       </div>
+      <p className="mt-10"><a href="https://www.instagram.com/reel/DffczlptNAl/" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#0f5b48] underline underline-offset-4">Ver el reel del foro en Instagram ↗</a></p>
       <Gallery />
     </article>
   </main>;
