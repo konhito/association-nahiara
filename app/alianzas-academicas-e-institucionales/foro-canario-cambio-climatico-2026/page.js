@@ -81,6 +81,31 @@ export default async function ForoCanarioPage() {
         <div className="relative h-14 w-full overflow-hidden md:h-20"><svg viewBox="0 0 1440 120" className="absolute inset-0 h-full w-full" preserveAspectRatio="none" aria-hidden="true"><path d="M0,28 C170,88 290,114 450,90 C620,64 706,8 880,20 C1088,34 1192,108 1440,72 L1440,120 L0,120 Z" fill="#f5f1e8" /></svg></div>
       </section>
 
+      <section className="mx-auto max-w-7xl px-4 py-16 md:px-6" aria-labelledby="forum-gallery">
+        <h2 id="forum-gallery" className={displayFont.className + " text-balance text-4xl text-[#13352d] md:text-5xl"}>{locale === "es" ? "El foro en imágenes" : "The forum in pictures"}</h2>
+        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            ["stage", "Presentación en el escenario", "Stage and official presentation"],
+            ["team", "Equipo técnico y de producción", "Technical and production team"],
+            ["compost", "Compostar en comunidad", "Community composting"],
+            ["poster-tour", "Recorrido por los proyectos", "Project posters tour"],
+            ["suelo-fest", "Suelo Fest", "Suelo Fest"],
+            ["marine", "Proyecto de biodiversidad marina", "Marine biodiversity project"],
+            ["green-tech", "Green Tech ULPGC", "Green Tech ULPGC"],
+            ["project", "Proyecto presentado en el foro", "Project presented at the forum"],
+            ["climate-project", "Proyecto presentado en el foro", "Project presented at the forum"],
+            ["venue-flower", "Flores junto al espacio del foro", "Flowers beside the forum venue"],
+            ["pollinator", "Un polinizador visita una flor", "A pollinator visits a flower"],
+          ].map(([file, es, en]) => <figure key={file}>
+            <a href={`/events/foro-canario-2026/gallery/${file}.jpg`}><img src={`/events/foro-canario-2026/gallery/${file}.jpg`} alt={locale === "es" ? es : en} loading="lazy" className="h-80 w-full rounded-xl object-cover" /></a>
+            <figcaption className="mt-2 text-sm font-medium text-[#355148]">{locale === "es" ? es : en}</figcaption>
+          </figure>)}
+        </div>
+        <blockquote className={displayFont.className + " mt-12 max-w-4xl text-2xl leading-relaxed text-[#13352d] md:text-3xl"} lang={locale === "es" ? "es" : "en"}>
+          {locale === "es" ? "Aquí reside la verdadera paradoja de la vida: mientras los seres humanos organizamos cumbres y conferencias para debatir cómo mitigar los efectos del cambio climático, los polinizadores siguen trabajando las 24 horas del día, los 365 días del año, sosteniendo silenciosamente nuestros ecosistemas." : "Herein lies the true paradox of life: while we humans organise summits and conferences to debate how to mitigate the effects of climate change, pollinators continue working 24 hours a day, 365 days a year, silently sustaining our ecosystems."}
+        </blockquote>
+      </section>
+
       <section className="mx-auto grid max-w-7xl gap-10 px-4 pb-16 pt-10 md:px-6 md:pt-14 lg:grid-cols-[1.05fr_0.95fr]">
         <div><p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#9a7330]">{copy.participationLabel}</p><h2 className={displayFont.className + " mt-4 text-balance text-[clamp(2.7rem,4.8vw,5rem)] leading-[0.98] tracking-[-0.035em] text-[#13352d]"}>{copy.participationHeading}</h2><p className="mt-6 max-w-2xl text-base leading-8 text-[#355148]">{copy.participationText}<Source label={copy.sourceFull} /></p></div>
         <div className="border-t border-[#d6c7a1] pt-8 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0"><p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#0f5b48]">{copy.familiesLabel}</p><h2 className={displayFont.className + " mt-4 text-balance text-[clamp(2.1rem,3.8vw,3.5rem)] leading-[1] tracking-[-0.03em] text-[#13352d]"}>{copy.workshopName}</h2><p className="mt-5 text-base leading-8 text-[#355148]">{copy.familiesText}<Source label={copy.sourceFull} /></p></div>
