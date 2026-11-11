@@ -592,7 +592,7 @@ function Navbar({ scrolled, onContactClick, locale, t }) {
 
 // ─── Landing Content Component ───
 function LandingContent() {
-  const { t, locale, isLoading } = useTranslation();
+  const { t, locale, isLoading, messages } = useTranslation();
   const readerPerspectives = t("landing.readerPerspectives");
   const bethLordTestimonial = t("landing.bethLordTestimonial");
   const homepage = t("landing.homepage");
@@ -777,7 +777,6 @@ ${t("landing.visionText")}
           t={t}
         />
 
-        <ChristmasFlowersAnnouncement />
 
         {/* ═══════════════════════════════════════════════════════════════
             HERO SECTION — Full-screen, DrCode-style with 3D logo
@@ -962,6 +961,8 @@ ${t("landing.visionText")}
             </div>
           </div>
         </section>
+
+        <ChristmasFlowersAnnouncement locale={locale} content={messages.christmasFlowers} />
 
         <section
           id="reader-perspectives"

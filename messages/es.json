@@ -860,5 +860,24 @@
       "Un ponente interviene en la sala de conferencias de la FAO.",
       "La Asamblea de Jóvenes Ciudadanos sobre los Polinizadores presenta sus propuestas para la Plataforma Mundial de Polinizadores."
     ]
+  },
+  "christmasFlowers": {
+    "status": "Próximamente",
+    "title": "Las flores de la Navidad en el mundo y el Árbol Botánico Iluminado",
+    "subtitle": "Una experiencia cultural, botánica y comunitaria para celebrar el solsticio y la biodiversidad del planeta.",
+    "posterAlt": "Cartel oficial de Las flores de la Navidad en el mundo y sus guardianes polinizadores. Flores, aves e insectos rodean un globo terráqueo.",
+    "intro": "La Asociación Internacional en Defensa de las Flores (Proveneya & Nahiara) ha creado una iniciativa cultural participativa que reúne el arte, la tradición botánica y la conciencia ambiental durante el invierno.",
+    "exhibition": "Bajo el título «Las flores de la Navidad en el mundo y sus guardianes polinizadores», presentaremos 25 láminas de los cinco continentes, inspiradas en el naturalismo clásico. El recorrido muestra cómo la vida vegetal florece y perdura en todo el planeta, incluso mientras el hemisferio norte descansa bajo el frío. La exposición destaca el papel esencial de las aves, las abejas, las mariposas y las polillas en la continuidad de la vida.",
+    "tree": "En el centro de la exposición estará el «Árbol Botánico Iluminado», una instalación escultórica realizada con luz cálida y materiales de alta calidad. Como punto de encuentro, invita a escolares y familias a llenar sus ramas de color y naturaleza mediante actividades comunitarias de dibujo botánico.",
+    "notice": "Anunciaremos pronto las entidades colaboradoras, el calendario de apertura y el programa de talleres para familias.",
+    "summaryTitle": "Datos de la exposición",
+    "activityLabel": "Tipo de actividad",
+    "activity": "Exposición cultural e iniciativa de participación comunitaria.",
+    "organizerLabel": "Organización",
+    "organizer": "Asociación Internacional en Defensa de las Flores (Proveneya & Nahiara).",
+    "themesLabel": "Temas",
+    "themes": "Botánica del solsticio, coevolución y polinizadores, arte clásico y participación ciudadana.",
+    "accessLabel": "Acceso y programa",
+    "access": "Entrada gratuita y actividades para familias. Fechas y lugar por confirmar."
   }
 }

@@ -860,5 +860,24 @@
       "A speaker addresses the conference in the FAO meeting room.",
       "The Young Citizens’ Assembly on Pollinators presents its proposals for the Global Pollinator Platform."
     ]
+  },
+  "christmasFlowers": {
+    "status": "Coming soon",
+    "title": "Christmas Flowers Around the World and the Illuminated Botanical Tree",
+    "subtitle": "A cultural, botanical and community experience to celebrate the solstice and the planet’s biodiversity.",
+    "posterAlt": "Official poster for Christmas Flowers Around the World and Their Pollinator Guardians. Flowers, birds and insects surround a globe.",
+    "intro": "The International Association for the Defense of Flowers (Proveneya & Nahiara) has created a participatory cultural initiative connecting art, botanical tradition and environmental awareness during winter.",
+    "exhibition": "Under the theme “Christmas Flowers Around the World and Their Pollinator Guardians”, we will present 25 graphic prints from five continents, inspired by classical naturalism. The exhibition explores how plant life flourishes and persists across the planet, even as the Northern Hemisphere rests in the cold. It highlights the essential role of birds, bees, butterflies and moths in the continuity of life.",
+    "tree": "At the heart of the exhibition will be the “Illuminated Botanical Tree”, a sculptural installation crafted from warm light and high-quality materials. As a community gathering point, it invites schoolchildren and families to fill its branches with colour and nature through community botanical drawing activities.",
+    "notice": "We will soon announce our institutional partners, the opening schedule and the programme of family workshops.",
+    "summaryTitle": "Exhibition overview",
+    "activityLabel": "Activity",
+    "activity": "Cultural exhibition and community engagement initiative.",
+    "organizerLabel": "Organiser",
+    "organizer": "International Association for the Defense of Flowers (Proveneya & Nahiara).",
+    "themesLabel": "Themes",
+    "themes": "Solstice botany, coevolution and pollinators, classical art and civic participation.",
+    "accessLabel": "Admission and programme",
+    "access": "Free admission and family activities. Dates and location to be confirmed."
   }
 }

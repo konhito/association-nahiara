@@ -538,5 +538,24 @@
       "Ein Redner spricht im Konferenzsaal der FAO.",
       "Die Versammlung junger Bürgerinnen und Bürger zu Bestäubern stellt ihre Vorschläge für die globale Bestäuberplattform vor."
     ]
+  },
+  "christmasFlowers": {
+    "status": "Demnächst",
+    "title": "Weihnachtsblumen aus aller Welt und der beleuchtete botanische Baum",
+    "subtitle": "Ein kulturelles, botanisches Gemeinschaftserlebnis zur Feier der Sonnenwende und der Artenvielfalt unseres Planeten.",
+    "posterAlt": "Offizielles Plakat zu Weihnachtsblumen aus aller Welt und ihren bestäubenden Beschützern. Blumen, Vögel und Insekten umgeben einen Globus.",
+    "intro": "Die Internationale Vereinigung zum Schutz der Blumen (Proveneya & Nahiara) hat eine kulturelle Mitmachinitiative entwickelt, die im Winter Kunst, botanische Tradition und Umweltbewusstsein verbindet.",
+    "exhibition": "Unter dem Motto „Weihnachtsblumen aus aller Welt und ihre bestäubenden Beschützer“ zeigen wir 25 Bildtafeln aus fünf Kontinenten, inspiriert vom klassischen Naturalismus. Der Rundgang zeigt, wie Pflanzen auf der ganzen Erde blühen und fortbestehen, während die Nordhalbkugel in der Kälte ruht. Die Ausstellung betont die entscheidende Rolle von Vögeln, Bienen, Schmetterlingen und Nachtfaltern für den Fortbestand des Lebens.",
+    "tree": "Im Mittelpunkt steht der „Beleuchtete botanische Baum“, eine skulpturale Installation aus warmem Licht und hochwertigen Materialien. Als gemeinschaftlicher Treffpunkt lädt er Schulkinder und Familien ein, seine Zweige durch gemeinsame botanische Zeichenaktivitäten mit Farbe und Natur zu füllen.",
+    "notice": "Institutionelle Partner, Öffnungstermine und das Programm der Familienworkshops geben wir in Kürze bekannt.",
+    "summaryTitle": "Die Ausstellung im Überblick",
+    "activityLabel": "Veranstaltungsart",
+    "activity": "Kulturausstellung und Initiative zur gemeinschaftlichen Beteiligung.",
+    "organizerLabel": "Organisation",
+    "organizer": "Internationale Vereinigung zum Schutz der Blumen (Proveneya & Nahiara).",
+    "themesLabel": "Themen",
+    "themes": "Botanik der Sonnenwende, Koevolution und Bestäuber, klassische Kunst und bürgerschaftliche Beteiligung.",
+    "accessLabel": "Eintritt und Programm",
+    "access": "Freier Eintritt und Aktivitäten für Familien. Termine und Ort werden noch bekannt gegeben."
   }
 }

@@ -508,5 +508,24 @@
       "Un intervenant prend la parole dans la salle de conférence de la FAO.",
       "L’Assemblée des jeunes citoyens sur les pollinisateurs présente ses propositions pour la Plateforme mondiale pour les pollinisateurs."
     ]
+  },
+  "christmasFlowers": {
+    "status": "Prochainement",
+    "title": "Les fleurs de Noël dans le monde et l’Arbre botanique illuminé",
+    "subtitle": "Une expérience culturelle, botanique et collective pour célébrer le solstice et la biodiversité de la planète.",
+    "posterAlt": "Affiche officielle des Fleurs de Noël dans le monde et de leurs gardiens pollinisateurs. Des fleurs, des oiseaux et des insectes entourent un globe.",
+    "intro": "L’Association internationale pour la défense des fleurs (Proveneya & Nahiara) a créé une initiative culturelle participative qui réunit l’art, les traditions botaniques et la sensibilisation à l’environnement pendant l’hiver.",
+    "exhibition": "Sous le thème « Les fleurs de Noël dans le monde et leurs gardiens pollinisateurs », nous présenterons 25 planches des cinq continents, inspirées du naturalisme classique. Ce parcours montre comment la vie végétale fleurit et perdure sur toute la planète, même lorsque l’hémisphère Nord se repose dans le froid. L’exposition souligne le rôle essentiel des oiseaux, des abeilles, des papillons et des papillons de nuit dans la continuité de la vie.",
+    "tree": "Au cœur de l’exposition se trouvera l’« Arbre botanique illuminé », une installation sculpturale réalisée avec une lumière chaleureuse et des matériaux de qualité. Ce lieu de rencontre invite les écoliers et les familles à remplir ses branches de couleurs et de nature grâce à des activités collectives de dessin botanique.",
+    "notice": "Nous annoncerons prochainement les partenaires institutionnels, le calendrier d’ouverture et le programme des ateliers pour les familles.",
+    "summaryTitle": "L’exposition en bref",
+    "activityLabel": "Type d’activité",
+    "activity": "Exposition culturelle et initiative de participation collective.",
+    "organizerLabel": "Organisation",
+    "organizer": "Association internationale pour la défense des fleurs (Proveneya & Nahiara).",
+    "themesLabel": "Thèmes",
+    "themes": "Botanique du solstice, coévolution et pollinisateurs, art classique et participation citoyenne.",
+    "accessLabel": "Accès et programme",
+    "access": "Entrée gratuite et activités pour les familles. Dates et lieu à confirmer."
   }
 }

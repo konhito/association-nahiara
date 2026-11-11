@@ -508,5 +508,24 @@
       "Un relatore interviene nella sala conferenze della FAO.",
       "L’Assemblea dei giovani cittadini sugli impollinatori presenta le sue proposte per la piattaforma mondiale per gli impollinatori."
     ]
+  },
+  "christmasFlowers": {
+    "status": "Prossimamente",
+    "title": "I fiori di Natale nel mondo e l’Albero botanico illuminato",
+    "subtitle": "Un’esperienza culturale, botanica e comunitaria per celebrare il solstizio e la biodiversità del pianeta.",
+    "posterAlt": "Manifesto ufficiale dei Fiori di Natale nel mondo e dei loro guardiani impollinatori. Fiori, uccelli e insetti circondano un globo.",
+    "intro": "L’Associazione internazionale per la difesa dei fiori (Proveneya & Nahiara) ha creato un’iniziativa culturale partecipativa che unisce arte, tradizione botanica e consapevolezza ambientale durante l’inverno.",
+    "exhibition": "Con il tema «I fiori di Natale nel mondo e i loro guardiani impollinatori», presenteremo 25 tavole dei cinque continenti, ispirate al naturalismo classico. Il percorso mostra come la vita vegetale fiorisca e persista in ogni angolo della Terra, anche mentre l’emisfero settentrionale riposa al freddo. La mostra evidenzia il ruolo essenziale di uccelli, api, farfalle e falene nella continuità della vita.",
+    "tree": "Al centro della mostra si troverà l’«Albero botanico illuminato», un’installazione scultorea realizzata con luce calda e materiali di alta qualità. Come luogo d’incontro della comunità, invita scolari e famiglie a riempire i suoi rami di colore e natura attraverso attività collettive di disegno botanico.",
+    "notice": "Annunceremo presto i partner istituzionali, il calendario di apertura e il programma dei laboratori per le famiglie.",
+    "summaryTitle": "La mostra in breve",
+    "activityLabel": "Tipo di attività",
+    "activity": "Mostra culturale e iniziativa di partecipazione comunitaria.",
+    "organizerLabel": "Organizzazione",
+    "organizer": "Associazione internazionale per la difesa dei fiori (Proveneya & Nahiara).",
+    "themesLabel": "Temi",
+    "themes": "Botanica del solstizio, coevoluzione e impollinatori, arte classica e partecipazione civica.",
+    "accessLabel": "Accesso e programma",
+    "access": "Ingresso gratuito e attività per le famiglie. Date e luogo da confermare."
   }
 }
