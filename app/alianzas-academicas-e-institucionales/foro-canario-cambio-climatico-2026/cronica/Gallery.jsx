@@ -14,7 +14,24 @@ export default function Gallery() {
   function open(photo) { setSelected(photo); dialog.current.showModal(); }
   return <section className="mt-20" aria-labelledby="gallery-title">
     <h2 id="gallery-title" className="font-serif text-4xl">Galería del foro</h2>
-    {groups.map(([title, photos]) => <section key={title} className="mt-12"><h3 className="text-2xl font-semibold">{title}</h3><div className="mt-5 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">{photos.map(([file, alt]) => <figure key={file}><button type="button" onClick={() => open([file, alt])} aria-label={`Ampliar: ${alt}`} className="block w-full overflow-hidden rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0f5b48]"><picture><source srcSet={`${base}${file}.webp`} type="image/webp" /><img src={`${base}${file}.jpg`} alt={alt} loading="lazy" className={`h-72 w-full ${file.startsWith("educational-poster-") ? "bg-[#102a23] object-contain" : "object-cover"} transition-transform hover:scale-105 motion-reduce:transition-none`} /></picture></button><figcaption className="mt-2 text-sm text-[#355148]">{alt}</figcaption></figure>)}</div></section>)}
+    <p className="mt-3 max-w-2xl text-base leading-7 text-[#355148]">Un recorrido por las jornadas, los proyectos y las actividades de la asociación. Selecciona una imagen para ampliarla.</p>
+    {groups.map(([title, photos]) => {
+      const eventPhotos = photos.filter(([file]) => !file.startsWith("educational-poster-"));
+      const posters = photos.filter(([file]) => file.startsWith("educational-poster-"));
+      const grid = (items, poster = false) => <div className={`mt-6 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3`}>
+        {items.map(([file, alt]) => <figure key={file}>
+          <button type="button" onClick={() => open([file, alt])} aria-label={`Ampliar: ${alt}`} className="block w-full overflow-hidden rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0f5b48]">
+            <picture><source srcSet={`${base}${file}.webp`} type="image/webp" /><img src={`${base}${file}.jpg`} alt={alt} loading="lazy" className={poster ? "aspect-[3/4] w-full bg-[#eae4d7] object-contain" : "aspect-[4/3] w-full object-cover"} /></picture>
+          </button>
+          <figcaption className="mt-3 text-sm leading-6 text-[#355148]">{alt}</figcaption>
+        </figure>)}
+      </div>;
+      return <section key={title} className="mt-14 border-t border-[#d6c7a1] pt-8">
+        <h3 className="font-serif text-3xl">{title}</h3>
+        {grid(eventPhotos)}
+        {posters.length > 0 && <div className="mt-12"><h4 className="text-xl font-semibold">Carteles educativos de la asociación</h4><p className="mt-2 text-sm leading-6 text-[#355148]">Abre cada cartel para verlo completo.</p>{grid(posters, true)}</div>}
+      </section>;
+    })}
     <dialog ref={dialog} onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }} className="m-auto max-h-[95vh] max-w-[95vw] rounded-xl bg-[#102a23] p-4 text-white backdrop:bg-black/80"><div className="flex justify-end"><button type="button" onClick={() => dialog.current.close()} className="px-3 py-2 font-semibold underline focus-visible:outline-2 focus-visible:outline-white">Cerrar ×</button></div>{selected && <figure><picture><source srcSet={`${base}${selected[0]}.webp`} type="image/webp" /><img src={`${base}${selected[0]}.jpg`} alt={selected[1]} className="max-h-[75vh] max-w-full object-contain" /></picture><figcaption className="mt-3">{selected[1]} · <a href={`${base}${selected[0]}.jpg`} target="_blank" rel="noreferrer" className="underline">Abrir imagen completa</a></figcaption></figure>}</dialog>
   </section>;
 }

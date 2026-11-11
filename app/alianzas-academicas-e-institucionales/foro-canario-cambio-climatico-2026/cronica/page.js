@@ -23,7 +23,14 @@ export default function CronicaPage() {
     <article className="mx-auto max-w-7xl px-4 py-12 md:px-6 md:py-20">
       <Link href="/alianzas-academicas-e-institucionales/foro-canario-cambio-climatico-2026" className="font-semibold underline underline-offset-4">← Volver al foro</Link>
       <header className="mt-10 max-w-4xl"><p className="font-semibold text-[#0f5b48]">4 y 5 de noviembre de 2026 · Finca La Suerte Grande</p><h1 className="mt-4 text-balance font-serif text-4xl leading-tight md:text-6xl">Crónica: I Foro Canario de Cambio Climático</h1></header>
-      <div className="mt-10 max-w-3xl space-y-6 text-lg leading-8 text-[#244038]">{paragraphs.map((paragraph, i) => paragraph.startsWith("- ") ? <p key={i}>{paragraph}</p> : <p key={i}>{paragraph}</p>)}</div>
+      <div className="mt-10 max-w-3xl space-y-6 text-lg leading-8 text-[#244038]">
+        {paragraphs.slice(0, 3).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        <ul className="space-y-6 pl-6 marker:text-[#0f5b48] list-disc">{paragraphs.slice(3, 7).map((paragraph) => {
+          const [heading, ...rest] = paragraph.slice(2).split(": ");
+          return <li key={heading}><strong className="text-[#13352d]">{heading}:</strong> {rest.join(": ")}</li>;
+        })}</ul>
+        {paragraphs.slice(7).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+      </div>
       <Gallery />
     </article>
   </main>;
