@@ -31,6 +31,6 @@ export default function EventsPage() {
         <span className={styles.cta}>Abrir página / Open page →</span>
       </Link>)}</div>
     </section>
-    <p className={styles.note}>Próxima participación / Coming next: <Link href="/alianzas-academicas-e-institucionales/foro-canario-cambio-climatico-2026">I Foro Canario de Cambio Climático · 4 noviembre 2026</Link></p>
+    <p className={styles.note}>Crónica del foro / Forum report: <Link href="/alianzas-academicas-e-institucionales/foro-canario-cambio-climatico-2026">I Foro Canario de Cambio Climático · 4–5 noviembre 2026</Link></p>
   </div></main>;
 }

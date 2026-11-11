@@ -43,7 +43,7 @@ export default async function ForoCanarioPage() {
         <div className="relative mx-auto flex max-w-7xl flex-col px-4 pb-18 pt-6 md:px-6 md:pb-24 md:pt-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <Link href="/alianzas-academicas-e-institucionales" className="inline-flex items-center gap-2 text-sm font-medium text-[#e8e0cf] hover:text-white"><ArrowLeft aria-hidden="true" className="h-4 w-4" /> {copy.back}</Link>
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#efc85f]/45 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#fff3cf]">{locale === "es" ? "Inscripciones cerradas" : "Registration closed"}</span>
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#efc85f]/45 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#fff3cf]">{locale === "es" ? "4 y 5 de noviembre de 2026" : "4 and 5 November 2026"}</span>
           </div>
 
           <div className="relative mt-6 grid items-end gap-12 sm:mt-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(320px,0.85fr)]">
@@ -61,10 +61,10 @@ export default async function ForoCanarioPage() {
 
               <a href={venueMap} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center gap-2 rounded-full border border-[#efc85f]/45 px-5 py-3 font-semibold text-[#fff3cf] hover:bg-white/8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#efc85f]"><MapPin aria-hidden="true" className="h-4 w-4 shrink-0" /> {copy.openVenueMap} <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0" /></a>
 
-              <div className="mt-8 grid gap-3 sm:grid-cols-3">
+              <div className="mt-8 grid gap-3 sm:grid-cols-2">
                 <a href={source} target="_blank" rel="noreferrer" className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 hover:border-[#efc85f]/45"><span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#efc85f]"><CalendarDays aria-hidden="true" className="h-4 w-4" /> {copy.scheduleLabel}</span><strong className="mt-4 block text-base font-medium">{copy.dates}</strong><span className="mt-1 block text-sm text-[#d8d3c7]">{copy.venue}</span></a>
                 <a href={source} target="_blank" rel="noreferrer" className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 hover:border-[#efc85f]/45"><span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#efc85f]"><Users aria-hidden="true" className="h-4 w-4" /> {copy.workshopLabel}</span><strong className="mt-4 block text-base font-medium">{copy.workshopName}</strong><span className="mt-1 block text-sm text-[#d8d3c7]">{copy.age}</span></a>
-                <a href={source} target="_blank" rel="noreferrer" className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 hover:border-[#efc85f]/45"><span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#efc85f]"><CalendarDays aria-hidden="true" className="h-4 w-4" /> {copy.registrationLabel}</span><strong className="mt-4 block text-base font-medium">{copy.registrationDeadline}</strong><span className="mt-1 block text-sm text-[#d8d3c7]">{copy.officialForm}</span></a>
+
               </div>
             </div>
 
@@ -112,11 +112,6 @@ export default async function ForoCanarioPage() {
         <div><p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#9a7330]">{copy.participationLabel}</p><h2 className={displayFont.className + " mt-4 text-balance text-[clamp(2.7rem,4.8vw,5rem)] leading-[0.98] tracking-[-0.035em] text-[#13352d]"}>{copy.participationHeading}</h2><p className="mt-6 max-w-2xl text-base leading-8 text-[#355148]">{copy.participationText}<Source label={copy.sourceFull} /></p></div>
         <div className="border-t border-[#d6c7a1] pt-8 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0"><p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#0f5b48]">{copy.familiesLabel}</p><h2 className={displayFont.className + " mt-4 text-balance text-[clamp(2.1rem,3.8vw,3.5rem)] leading-[1] tracking-[-0.03em] text-[#13352d]"}>{copy.workshopName}</h2><p className="mt-5 text-base leading-8 text-[#355148]">{copy.familiesText}<Source label={copy.sourceFull} /></p></div>
       </section>
-
-      <section className="mx-auto max-w-7xl px-4 pb-16 md:px-6" id="inscripcion"><div className="grid gap-10 border-y border-[#d6c7a1] py-10 lg:grid-cols-[1.05fr_0.95fr]">
-        <div><p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#9a7330]">{copy.howToLabel}</p><h2 className={displayFont.className + " mt-4 text-balance text-[clamp(2.7rem,4.8vw,5rem)] leading-[0.98] tracking-[-0.035em] text-[#13352d]"}>{copy.howToHeading}</h2><p className="mt-6 max-w-2xl text-base leading-8 text-[#355148]">{copy.registrationInstruction}<Source label={copy.sourceFull} /></p></div>
-        <div className="self-center"><p className="border-y border-[#d6c7a1] py-6 text-base leading-7 text-[#355148]">{locale === "es" ? "Inscripciones cerradas. ¡Nos vemos el 4 y 5 de noviembre en Finca La Suerte Grande (Telde)!" : "Registration closed. See you on 4 and 5 November at Finca La Suerte Grande (Telde)!"} <Source label={copy.sourceFull} /></p><a href={venueMap} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#0f5b48] px-6 py-3 font-semibold text-white hover:bg-[#13352d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f5b48]">{copy.openVenueMap} <ArrowUpRight aria-hidden="true" className="h-4 w-4" /></a></div>
-      </div></section>
 
       <footer className="bg-[#eae4d7] px-4 py-12 text-[#244038] md:px-6"><div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6"><p className="font-medium">{copy.footer}</p><Link href="/alianzas-academicas-e-institucionales" className="font-semibold underline decoration-[#d6b56d] underline-offset-4">{copy.backToCollaborations}</Link></div></footer>
     </main>
