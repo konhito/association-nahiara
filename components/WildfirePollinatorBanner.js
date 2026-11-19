@@ -24,13 +24,12 @@ export default function WildfirePollinatorBanner() {
   const { locale } = useTranslation();
   const content = copy[locale] ?? copy.en;
   const message = locale === "es"
-    ? "Incendios forestales 2026 — actualización diaria. Los polinizadores también son víctimas — y merecen ser contados. Son la gran incógnita de estos incendios, ausentes de la cobertura informativa."
-    : "Wildfires 2026 — daily update. Pollinators are victims too — and they deserve to be counted. They are the great unknown of these fires, absent from the reporting.";
+    ? "Incendios y polinizadores en el mundo · Actualización de noviembre de 2026."
+    : "Wildfires and pollinators worldwide · November 2026 update.";
 
   return (
     <section className="wildfire-banner" aria-label={message}>
       <div className="wildfire-banner__copy">
-        {/* Daily refresh: update only the date and figures in wildfireBanner.json. */}
         <p className="wildfire-banner__meta">Proveneya &amp; Nahiara · {content.date}</p>
         <p>{message} <span className="wildfire-banner__report-links"><a href="/reports/wildfires-and-pollinators-worldwide-2026.pdf" target="_blank" rel="noreferrer">{locale === "es" ? "Informe PDF" : "PDF report"}</a> · <a href="/reports/wildfires-and-pollinators-worldwide-2026.docx" download>Word</a></span></p>
         <details className="wildfire-banner__details">
