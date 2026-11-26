@@ -1,0 +1,346 @@
+body:has(.botanical-exhibit) :is(.wildfire-banner, .pollinator-report-banner) {
+  display: none;
+}
+
+.botanical-exhibit {
+  --night: #071318;
+  --ink: #fff1d9;
+  --gold: #efc486;
+  --muted: #ddcdb9;
+  --line: #e8bf8338;
+  color-scheme: dark;
+  isolation: isolate;
+  position: relative;
+  min-height: max(740px, 100svh);
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--night);
+  font: 16px/1.6 system-ui, sans-serif;
+}
+
+.botanical-exhibit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(90deg, #07111cdd, transparent 46%),
+    linear-gradient(0deg, #071318 0%, transparent 21%),
+    url("/botanical-tree/night.webp") center / cover no-repeat;
+}
+.botanical-exhibit:has([data-webgl])::before {
+  background-image: linear-gradient(90deg, #07111cdd, transparent 46%), linear-gradient(0deg, #071318 0%, transparent 21%), url("/botanical-tree/sky.webp");
+}
+
+.botanical-exhibit[data-scene="loading"]::before { background-image: none; }
+.botanical-exhibit[data-scene="loading"] > :not(.botanical-loader) { visibility: hidden; }
+.botanical-loader {
+  position: fixed;
+  z-index: 3;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: .65rem;
+  background: radial-gradient(ellipse at center, #182220, #071318 56%);
+  color: var(--ink);
+  font: 1.12rem Georgia, serif;
+}
+.botanical-loader[hidden] { display: none; }
+.botanical-loader-mark {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  aspect-ratio: 1;
+  color: var(--gold);
+  font-size: 2rem;
+  text-shadow: 0 0 16px #efc4869c;
+  animation: botanical-loading 1.8s ease-in-out infinite alternate;
+}
+@keyframes botanical-loading {
+  from { opacity: .55; transform: scale(.85); }
+  to { opacity: 1; transform: scale(1.1); }
+}
+
+.botanical-scene {
+  position: absolute;
+  inset: 4% 19% 10%;
+  z-index: -1;
+  pointer-events: none;
+}
+.botanical-scene canvas { display: none; width: 100%; height: 100%; }
+.botanical-scene[data-webgl] canvas { display: block; }
+
+.botanical-starlight { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.botanical-starlight i {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  color: #ffdfad;
+  background: #fff4df;
+  box-shadow: 0 0 5px 1px currentColor, 0 0 13px 2px #ffc88380;
+  opacity: .25;
+  animation: botanical-twinkle var(--period) var(--delay) ease-in-out infinite;
+}
+@keyframes botanical-twinkle {
+  0%, 57%, 100% { opacity: .2; transform: scale(.65); }
+  75% { opacity: .95; transform: scale(1.25); }
+}
+.botanical-meteor {
+  position: absolute;
+  top: 14%;
+  left: 89%;
+  width: 75px;
+  height: 1px;
+  background: linear-gradient(90deg, #fff0ce, #f6b87955 40%, transparent);
+  opacity: 0;
+  animation: botanical-meteor 24s 4s linear infinite;
+}
+@keyframes botanical-meteor {
+  0%, 89% { transform: translate(0, 0) rotate(-24deg); opacity: 0; }
+  92% { opacity: .72; }
+  97%, 100% { transform: translate(-190px, 85px) rotate(-24deg); opacity: 0; }
+}
+.botanical-exhibit[data-paused="true"] .botanical-starlight > * { animation-play-state: paused; }
+
+.botanical-header {
+  position: absolute;
+  z-index: 2;
+  inset: 0 4.5% auto;
+  min-height: 74px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.botanical-back {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  color: var(--ink);
+  font-size: .79rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.botanical-back svg { color: var(--gold); }
+.botanical-exhibit :focus-visible { outline: 2px solid var(--gold); outline-offset: 5px; }
+.botanical-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  cursor: pointer;
+  padding: .48rem .85rem;
+  color: var(--ink);
+  background: #0d191dda;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  font-size: .76rem;
+}
+.botanical-control:hover { background: #362a20; border-color: #a98356; }
+
+.botanical-intro {
+  position: absolute;
+  left: 5.5%;
+  top: 22%;
+  width: 33%;
+}
+.botanical-rule { display: flex; align-items: center; gap: .6rem; color: var(--gold); margin-bottom: .65rem; }
+.botanical-rule::after { content: ""; width: 42px; height: 1px; background: var(--line); }
+.botanical-exhibit h1, .botanical-exhibit h2 {
+  font-family: "Baskerville", "Palatino Linotype", Georgia, serif;
+  line-height: 1.01;
+  letter-spacing: -.035em;
+  font-weight: 400;
+}
+.botanical-exhibit h1 { font-size: clamp(2.5rem, 5vw, 5.9rem); }
+.botanical-exhibit h1 em { display: block; color: var(--gold); }
+.botanical-intro p { color: var(--muted); max-width: 28ch; margin-top: 1.2rem; }
+.botanical-tap-hint { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .botanical-tap-hint { display: inline; }
+  .botanical-select-hint { display: none; }
+}
+
+.botanical-orbit { position: absolute; inset: 0; pointer-events: none; perspective: 880px; }
+.botanical-constellation {
+  touch-action: manipulation;
+  --size: clamp(106px, 16vw, 220px);
+  position: absolute;
+  left: var(--left);
+  top: var(--top);
+  width: var(--size);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  pointer-events: auto;
+}
+.botanical-constellation:nth-child(1) { --left: 30%; --top: 69%; --tilt: -9deg; --delay: -2s; }
+.botanical-constellation:nth-child(2) { --left: 72%; --top: 37%; --tilt: 8deg; --delay: -7s; }
+.botanical-constellation:nth-child(3) { --left: 84%; --top: 65%; --tilt: -6deg; --delay: -11s; --size: clamp(104px, 14vw, 192px); }
+.botanical-drift {
+  display: grid;
+  position: absolute;
+  inset: 0;
+  place-items: center;
+  animation: botanical-drift 18s var(--delay) ease-in-out infinite alternate;
+  transform: rotate(var(--tilt));
+}
+.botanical-exhibit[data-paused="true"] .botanical-drift { animation-play-state: paused; }
+@keyframes botanical-drift {
+  from { transform: translate3d(-10px, -6px, -16px) rotateY(-8deg) rotate(var(--tilt)); }
+  to { transform: translate3d(13px, 9px, 22px) rotateY(10deg) rotate(var(--tilt)); }
+}
+.botanical-drift img {
+  width: 43%;
+  height: auto;
+  filter: drop-shadow(0 0 10px #f6c77560);
+  transition: transform .35s ease-out, filter .35s ease-out;
+}
+.botanical-drift svg {
+  fill: #ffe7ad;
+  filter: drop-shadow(0 0 4px #ffe4a0);
+  position: absolute;
+  inset: 0;
+  transition: filter .35s ease-out;
+}
+.botanical-drift polygon {
+  fill: none;
+  stroke: #ffce8a;
+  stroke-width: .39;
+  filter: drop-shadow(0 0 1.4px #ff9a4d) drop-shadow(0 0 3px #ef8b42);
+}
+.botanical-constellation:is(:active, :focus-visible) { z-index: 1; }
+.botanical-constellation:is(:active, :focus-visible) img { transform: scale(1.12); filter: drop-shadow(0 0 16px #ffd293ac) brightness(1.13); }
+.botanical-constellation:is(:active, :focus-visible) svg { filter: drop-shadow(0 0 7px #ffd68a) brightness(1.55); }
+@media (hover: hover) {
+  .botanical-constellation:hover { z-index: 1; }
+  .botanical-constellation:hover img { transform: scale(1.12); filter: drop-shadow(0 0 16px #ffd293ac) brightness(1.13); }
+  .botanical-constellation:hover svg { filter: drop-shadow(0 0 7px #ffd68a) brightness(1.55); }
+}
+.botanical-discovery {
+  display: none;
+  position: absolute;
+  top: 17%;
+  right: 21%;
+  color: #ffe3a9;
+  text-shadow: 0 0 7px #ffbf66;
+}
+.botanical-constellation[data-discovered="true"] .botanical-discovery { display: block; }
+.botanical-name {
+  position: absolute;
+  top: 90%;
+  padding: .05rem .28rem;
+  white-space: nowrap;
+  color: var(--ink);
+  background: #091419b5;
+  border-radius: 3px;
+  font: italic 1.03rem/1.2 Georgia, serif;
+  transform: rotate(calc(-1 * var(--tilt)));
+}
+
+.botanical-grab {
+  position: absolute;
+  inset: 23% 40% 21%;
+  cursor: grab;
+  touch-action: pan-y;
+  border-radius: 40% 40% 20% 20%;
+}
+.botanical-grab:active { cursor: grabbing; }
+
+.botanical-catalogue {
+  position: absolute;
+  inset: auto 4.5% 0;
+  min-height: 78px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .55rem;
+  border-top: 1px solid var(--line);
+}
+.botanical-catalogue > span { font: italic 1rem Georgia, serif; color: var(--muted); }
+.botanical-catalogue nav { display: flex; flex-wrap: wrap; gap: .45rem; }
+
+.botanical-dialog {
+  color: var(--ink);
+  background: #10201f;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(900px, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.botanical-dialog::backdrop { background: #01090be6; backdrop-filter: blur(8px); transition: background .35s, backdrop-filter .35s; }
+.botanical-dialog[open]:not([data-flight]) { animation: botanical-arrive .2s ease-out; }
+@keyframes botanical-arrive { from { opacity: .88; } }
+.botanical-flight {
+  position: fixed;
+  z-index: 2;
+  pointer-events: none;
+  object-fit: contain;
+  visibility: hidden;
+}
+.botanical-dialog[data-flight] .botanical-flight { visibility: visible; }
+.botanical-dialog[data-flight] figure img { visibility: hidden; }
+.botanical-dialog[data-flight="open"] .botanical-reader { animation: botanical-reader-arrive .52s ease-out; }
+@keyframes botanical-reader-arrive { from { opacity: .2; } }
+.botanical-dialog[data-flight="return"] { background: transparent; border-color: transparent; }
+.botanical-dialog[data-flight="return"]::backdrop { background: #01090b20; backdrop-filter: blur(0); }
+.botanical-dialog[data-flight="return"] .botanical-reader { opacity: 0; transition: opacity .2s; }
+.botanical-reader { display: grid; grid-template-columns: 1fr 1fr; position: relative; }
+.botanical-reader-controls { position: absolute; inset: 0 0 auto; z-index: 1; }
+.botanical-reader figure { margin: 0; padding: 1.35rem; background: #091311; text-align: center; }
+.botanical-reader figure img { width: 100%; height: min(67vh, 580px); object-fit: contain; }
+.botanical-reader figcaption, .botanical-sheet small { display: block; color: var(--muted); margin-top: 1rem; font-size: .77rem; }
+.botanical-sheet { position: relative; padding: 3rem clamp(1.2rem, 5vw, 3.45rem); }
+.botanical-close { position: absolute; top: .65rem; right: .65rem; width: 40px; height: 40px; padding: 0; }
+.botanical-sheet label { display: block; color: var(--muted); font-size: .83rem; }
+.botanical-sheet select { margin: .4rem 0 1.5rem; padding: .45rem .7rem; background: #1d302c; border: 1px solid var(--line); border-radius: 5px; }
+.botanical-exhibit h2 { font-size: clamp(1.95rem, 4vw, 3.3rem); overflow-wrap: anywhere; }
+.botanical-sheet article p { margin-top: .85rem; }
+.botanical-latin { color: var(--gold); font: italic 1.06rem Georgia, serif; }
+
+@media (max-width: 760px) {
+  .botanical-exhibit { min-height: max(680px, 100svh); }
+  .botanical-exhibit::before { background-image: linear-gradient(180deg, #071318 25%, transparent 42%, transparent 72%, #071318 91%), url("/botanical-tree/night.webp"); background-size: cover, auto 70%; background-position: center, center 92%; }
+  .botanical-exhibit:has([data-webgl])::before { background-image: linear-gradient(180deg, #071318 25%, transparent 42%, transparent 72%, #071318 91%), url("/botanical-tree/sky.webp"); }
+  .botanical-scene { inset: max(242px, 30%) 0 11%; }
+  .botanical-starlight { top: 29%; bottom: 17%; }
+  .botanical-meteor { width: 48px; }
+  .botanical-intro { left: 5%; top: 80px; width: 90%; text-align: center; }
+  .botanical-rule { justify-content: center; margin-bottom: .25rem; }
+  .botanical-rule::before { content: ""; width: 42px; height: 1px; background: var(--line); }
+  .botanical-intro p { margin: .6rem auto 0; max-width: 35ch; font-size: .86rem; }
+  .botanical-constellation:nth-child(1) { --left: 18%; --top: 55%; }
+  .botanical-constellation:nth-child(2) { --left: 80%; --top: 45%; }
+  .botanical-constellation:nth-child(3) { --left: 81%; --top: 68%; }
+  .botanical-name { font-size: .88rem; }
+  .botanical-grab { inset: 40% 37% 23%; }
+  .botanical-catalogue { min-height: 72px; padding-block: .35rem; justify-content: center; flex-direction: column; }
+  .botanical-catalogue nav { justify-content: center; gap: .3rem; }
+  .botanical-catalogue .botanical-control { white-space: nowrap; padding-inline: .65rem; font-size: .72rem; }
+  .botanical-catalogue .botanical-control svg { display: none; }
+}
+@media (max-width: 620px) {
+  .botanical-reader { grid-template-columns: 1fr; }
+  .botanical-reader-controls { position: sticky; top: 0; height: 0; }
+  .botanical-close { width: 44px; height: 44px; }
+  .botanical-reader figure { padding: 1rem 3rem; }
+  .botanical-reader figure img { height: min(36svh, 305px); }
+  .botanical-sheet { position: static; padding: 1rem 1.2rem 1.6rem; }
+  .botanical-sheet select { min-height: 44px; }
+  .botanical-catalogue .botanical-control { min-height: 44px; }
+}
+@media (max-width: 360px) {
+  .botanical-catalogue .botanical-control { padding-inline: .48rem; font-size: .68rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .botanical-loader-mark { animation: none; }
+  .botanical-exhibit[data-paused="true"] :is(.botanical-drift, .botanical-starlight > *), .botanical-dialog[open] { animation: none; }
+  .botanical-drift img, .botanical-drift svg { transition: none; }
+}
