@@ -21,7 +21,7 @@ export default function DayOfAllFlowersPage() {
   return (
     <main lang="es" className="bg-[#f5f1e8] text-[#13352d]">
       <Countdown />
-      <section id="manifiesto" aria-labelledby="manifesto-title" className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-14 sm:px-10 md:grid-cols-[1.15fr_0.85fr] lg:gap-20 lg:py-24">
+      <section id="manifiesto" aria-labelledby="manifesto-title" className="mx-auto grid max-w-6xl scroll-mt-56 items-center gap-10 px-6 py-14 sm:px-10 md:grid-cols-[1.15fr_0.85fr] md:scroll-mt-40 lg:gap-20 lg:py-24">
         <div>
           <h2 id="manifesto-title" className={`${display.className} text-balance text-5xl leading-none tracking-tight lg:text-6xl`}>Manifiesto fundacional</h2>
           <p lang="en" className="mt-3 text-lg text-[#355148]">Founding Manifesto</p>
