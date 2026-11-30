@@ -3,6 +3,7 @@ import { communityEvents } from '../../lib/communityEvents.mjs';
 import styles from './events.module.css';
 
 const dedicatedEventPages = [
+  { href: '/dia-de-todas-las-flores', es: 'Día de Todas las Flores', en: 'Day of All Flowers', location: '21 diciembre / December 2026', image: '/events/day-of-all-flowers/poster.webp', poster: true },
   { href: '/events/circular-monday-2026', es: 'Circular Monday en Gran Canaria', en: 'Circular Monday in Gran Canaria', location: 'Gran Canaria · 23 noviembre 2026', image: '/events/circular-monday-2026/01.webp' },
   { href: '/alianzas-academicas-e-institucionales/foro-canario-cambio-climatico-2026/cronica', es: 'Foro Canario de Cambio Climático', en: 'Canary Islands Climate Change Forum', location: 'Telde · 4–5 noviembre 2026', image: '/events/foro-canario-2026/gallery/panel.webp' },
   { href: '/eventos/frankfurt-buchmesse-2025', es: 'Feria del Libro de Frankfurt', en: 'Frankfurt Book Fair', location: 'Frankfurt · 2025', image: '/Frankfurt 2025/WhatsApp Image 2026-04-26 at 14.52.38 (3).jpeg' },
@@ -26,7 +27,7 @@ export default function EventsPage() {
     <section className="mt-16" aria-labelledby="dedicated-events-heading">
       <h2 id="dedicated-events-heading">Páginas de eventos / Dedicated event pages</h2>
       <div className={styles.grid}>{dedicatedEventPages.map(event=><Link className={styles.card} key={event.href} href={event.href}>
-        {event.image ? <img className={styles.image} src={event.image} alt={`${event.es} / ${event.en}`} loading="lazy"/> : <div className={styles.missing}>{event.es}<br/><span lang="en">{event.en}</span></div>}
+        {event.image ? <img className={`${styles.image} ${event.poster ? styles.poster : ''}`} src={event.image} alt={`${event.es} / ${event.en}`} loading="lazy"/> : <div className={styles.missing}>{event.es}<br/><span lang="en">{event.en}</span></div>}
         <h2>{event.es}<span lang="en">{event.en}</span></h2>
         <p>{event.location}</p>
         <span className={styles.cta}>Abrir página / Open page →</span>

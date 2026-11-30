@@ -67,6 +67,9 @@ export default function DiaDeTodosLosPolinizadoresPage() {
           </div>
 
           <footer className="mt-10 border-t border-slate-100 pt-6 text-sm text-slate-600">
+            <Link href="/dia-de-todas-las-flores" className="mb-3 block font-semibold text-emerald-700 underline underline-offset-4">
+              Día de Todas las Flores / Day of All Flowers →
+            </Link>
             Publicacion institucional preparada para integrar el texto
             fundacional final sin recortes ni adaptaciones.
           </footer>

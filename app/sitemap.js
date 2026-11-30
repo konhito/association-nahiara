@@ -13,6 +13,7 @@ export default function sitemap() {
     { path: '', freq: 'weekly', priority: 1 },
     { path: '/archive', freq: 'weekly', priority: 0.95 },
     { path: '/dia-de-todos-los-polinizadores', freq: 'weekly', priority: 0.92 },
+    { path: '/dia-de-todas-las-flores', freq: 'weekly', priority: 0.92 },
     { path: '/reloj-dia-de-todos-los-polinizadores', freq: 'daily', priority: 0.9 },
     { path: '/eventos/dia-de-los-polinizadores-2026', freq: 'weekly', priority: 0.9 },
     { path: '/eventos/mercado-del-coleccionismo-2026', freq: 'weekly', priority: 0.9 },
