@@ -3,6 +3,7 @@ import { communityEvents } from '../../lib/communityEvents.mjs';
 import styles from './events.module.css';
 
 const dedicatedEventPages = [
+  { href: '/events/circular-monday-2026', es: 'Circular Monday en Gran Canaria', en: 'Circular Monday in Gran Canaria', location: 'Gran Canaria · 23 noviembre 2026', image: '/events/circular-monday-2026/01.webp' },
   { href: '/alianzas-academicas-e-institucionales/foro-canario-cambio-climatico-2026/cronica', es: 'Foro Canario de Cambio Climático', en: 'Canary Islands Climate Change Forum', location: 'Telde · 4–5 noviembre 2026', image: '/events/foro-canario-2026/gallery/panel.webp' },
   { href: '/eventos/frankfurt-buchmesse-2025', es: 'Feria del Libro de Frankfurt', en: 'Frankfurt Book Fair', location: 'Frankfurt · 2025', image: '/Frankfurt 2025/WhatsApp Image 2026-04-26 at 14.52.38 (3).jpeg' },
   { href: '/eventos/estambul-istanbul-book-fair-2025', es: 'Feria del Libro de Estambul', en: 'Istanbul Book Fair', location: 'Estambul · 2025', image: '/Estambul 2025/WhatsApp Image 2026-04-26 at 16.36.51 10.jpeg' },

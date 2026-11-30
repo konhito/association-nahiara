@@ -37,6 +37,11 @@ function AlliancesPageContent() {
 
       <section className="py-16 px-6">
         <div className="max-w-5xl mx-auto mb-10 bg-[#e6efe5] p-8 md:p-10">
+          <p className="text-sm font-semibold text-[#23644b]">23 noviembre 2026 · Gran Canaria</p>
+          <h2 className="mt-3 text-2xl md:text-3xl font-serif text-[#1a3a2f]">Circular Monday en Gran Canaria</h2>
+          <Link href="/events/circular-monday-2026" className="mt-4 inline-flex font-semibold text-[#1a3a2f] underline underline-offset-4">Crónica y galería / Report &amp; gallery <ArrowRight className="ml-2 w-5 h-5" /></Link>
+        </div>
+        <div className="max-w-5xl mx-auto mb-10 bg-[#e6efe5] p-8 md:p-10">
           <p className="text-sm font-semibold text-[#23644b]">4 y 5 de noviembre · Telde</p>
           <h2 className="mt-3 text-2xl md:text-3xl text-[#1a3a2f]" style={{ fontFamily: 'Georgia, Cambria, "Times New Roman", Times, serif' }}>El Cambio Climático no juega solo.</h2>
           <p className="mt-2 text-[#2d4f40]">Tú también eres un guardián.</p>
