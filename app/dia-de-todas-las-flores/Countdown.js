@@ -1,44 +1,33 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import SolsticeClock from "../../components/SolsticeClock";
 
-const units = [
-  ["Días", "Days", 86400],
-  ["Horas", "Hours", 3600],
-  ["Minutos", "Minutes", 60],
-  ["Segundos", "Seconds", 1],
-];
+const proclamationTime = "2026-12-21T20:50:00Z";
+const initialCountdown = { arrived: false, days: "—", hours: "—", minutes: "—", seconds: "—" };
+const pad = (value) => String(Math.floor(value)).padStart(2, "0");
 
-export default function Countdown({ proclamationTime }) {
-  const [seconds, setSeconds] = useState(null);
+function getCountdownState() {
+  const seconds = Math.max(0, Math.ceil((Date.parse(proclamationTime) - Date.now()) / 1000));
+  return {
+    arrived: seconds === 0,
+    days: pad(seconds / 86400),
+    hours: pad((seconds % 86400) / 3600),
+    minutes: pad((seconds % 3600) / 60),
+    seconds: pad(seconds % 60),
+  };
+}
 
-  useEffect(() => {
-    const target = Date.parse(proclamationTime);
-    const timer = window.setInterval(() => {
-      const remaining = Math.max(0, Math.ceil((target - Date.now()) / 1000));
-      setSeconds(remaining);
-      if (remaining === 0) window.clearInterval(timer);
-    }, 250);
-    return () => window.clearInterval(timer);
-  }, [proclamationTime]);
-
-  if (seconds === 0) {
-    return <p role="status" className="mt-6 text-lg text-[#edcb86]">Día de Todas las Flores · <span lang="en">Day of All Flowers</span></p>;
-  }
-
+export default function Countdown() {
   return (
-    <dl className="mt-7 grid max-w-lg grid-cols-4 border-y border-[#d6b56d]/40 py-4" role="timer" aria-label="Cuenta regresiva / Countdown" aria-live="off">
-      {units.map(([es, en, size], index) => {
-        const value = index === 0 ? seconds : seconds % units[index - 1][2];
-        return (
-          <div key={es} className="flex min-w-0 flex-col items-center border-r border-[#d6b56d]/30 last:border-0">
-            <dt className="order-2 text-xs">{es}<br /><span lang="en">{en}</span></dt>
-            <dd className="order-1 mb-1 text-3xl tabular-nums text-[#edcb86] sm:text-5xl">
-              {seconds === null ? "—" : String(Math.floor(value / size)).padStart(2, "0")}
-            </dd>
-          </div>
-        );
-      })}
-    </dl>
+    <SolsticeClock
+      getCountdownState={getCountdownState}
+      initialCountdown={initialCountdown}
+      eyebrow="Asociación Nahiara · Proclamación fundacional"
+      title={<>Día de <em>Todas</em><br />las Flores</>}
+      date={<time dateTime={proclamationTime}>21 de diciembre de 2026 · 20:50 UTC</time>}
+      subtitle={() => <>Solsticio · Hora de Canarias / <span lang="en">Canary Islands time</span></>}
+      celebration={<>Día de Todas las Flores · <span lang="en">Day of All Flowers</span></>}
+      manifestoHref="#manifiesto"
+    />
   );
 }
