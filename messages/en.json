@@ -1,4 +1,52 @@
 {
+  "botanicalTree": {
+    "title": "The Illuminated Botanical Tree",
+    "titleLead": "The Illuminated",
+    "titleAccent": "Botanical Tree",
+    "description": "An interactive botanical installation from Universo Nahiara.",
+    "loading": "Illuminating the botanical tree",
+    "rotate": "Rotate the tree. Drag or use the left and right arrow keys.",
+    "pause": "Pause motion",
+    "resume": "Resume motion",
+    "intro": "Open the botanical plates to reveal a flower hidden in the stars.",
+    "constellations": "Botanical constellations",
+    "discovered": "Discovered",
+    "discoveredItem": "{name}, discovered",
+    "progress": "{count} of {total} discovered",
+    "bloom": "The flower is in bloom",
+    "guide": "Field guide",
+    "guideTitle": "Botanical field guide",
+    "closeGuide": "Close field guide",
+    "finish": "Wood finish",
+    "pine": "Amber pine",
+    "carved": "Engraved growth",
+    "smoked": "Smoked wood",
+    "save": "Save postcard",
+    "saving": "Creating postcard…",
+    "saveError": "Couldn’t save the postcard. Try again.",
+    "speciesLabel": "Species",
+    "closeReading": "Close reading panel",
+    "plateEnglish": "English botanical plate",
+    "plateSpanish": "Original botanical plate · Spanish",
+    "viewPlate": "View full-size plate",
+    "readingLanguage": "Reading language",
+    "sample": "Prototype reading text",
+    "plateAlt": "Botanical plate of {name}",
+    "species": {
+      "holly": {
+        "name": "Holly",
+        "summary": "Holly is an evergreen tree or shrub with glossy, often spiny leaves. Its red berries can stay on the branches through winter."
+      },
+      "rose": {
+        "name": "Christmas rose",
+        "summary": "The Christmas rose is a hellebore. Its pale flowers can open during the colder months, depending on the climate."
+      },
+      "cactus": {
+        "name": "Christmas cactus",
+        "summary": "Christmas cacti belong to Schlumbergera, a genus native to Brazil. Their stems are flat and segmented, with flowers appearing at the tips."
+      }
+    }
+  },
   "landing": {
     "heroTitle": "International Association for the Defense of Flowers",
     "heroSubtitle": "Proveneya & Nahiara",

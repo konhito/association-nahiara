@@ -17,7 +17,7 @@ const starlight = [
   [89, 43, -1, 8, 3], [21, 58, -7, 10, 2], [65, 60, -3, 8, 2],
 ];
 
-export default function Exhibit() {
+export default function Exhibit({ locale, copy, readings }) {
   const scene = useRef(null);
   const dialog = useRef(null);
   const guide = useRef(null);
@@ -30,7 +30,7 @@ export default function Exhibit() {
   const [paused, setPaused] = useState(false);
   const [entry, setEntry] = useState(null);
   const [discovered, setDiscovered] = useState([]);
-  const [language, setLanguage] = useState("en");
+  const [language, setLanguage] = useState(locale);
   const [sceneStatus, setSceneStatus] = useState("loading");
   const [finish, setFinish] = useState("carved");
   const [guideOpen, setGuideOpen] = useState(false);
@@ -130,25 +130,49 @@ export default function Exhibit() {
     opener.current?.focus();
   }
 
-  const reading = entry?.readings[language];
+  const nameFor = (item) => copy.species[item.id].name;
+  const artwork = (item, thumbnail = false, imageLocale = locale) => `${assets}/${imageLocale === "en" ? "en/" : ""}${item.id}${thumbnail ? "-small" : ""}.webp`;
+  const imageLocale = language === "en" || language === "es" ? language : locale;
+  const reading = entry && (readings[language]?.[entry.id] || {
+    name: entry.readings[language][0], summary: entry.readings[language][1],
+  });
   const featuredDiscovered = featuredSpecies.filter((item) => discovered.includes(item.id));
   const flowerComplete = featuredDiscovered.length === featuredSpecies.length;
 
   async function savePostcard() {
     setPostcardState("saving");
     try {
-      await downloadPostcard(featuredDiscovered, sceneStatus === "ready" ? motion.current?.drawPostcard : undefined);
+      await downloadPostcard(featuredDiscovered, copy, sceneStatus === "ready" ? motion.current?.drawPostcard : undefined);
       setPostcardState("idle");
     } catch {
       setPostcardState("error");
     }
   }
 
+  const collectionControls = (
+    <>
+      {sceneStatus === "ready" && <select className="botanical-control botanical-finish" aria-label={copy.finish} value={finish}
+        onChange={(event) => {
+          const selected = event.target.value;
+          setFinish(selected);
+          motion.current?.setFinish(selected);
+        }}>
+        <option value="pine">{copy.pine}</option>
+        <option value="carved">{copy.carved}</option>
+        <option value="smoked">{copy.smoked}</option>
+      </select>}
+      {flowerComplete && <button type="button" className="botanical-control" disabled={postcardState === "saving"} onClick={savePostcard}>
+        {postcardState === "saving" ? copy.saving : copy.save}
+      </button>}
+      {postcardState === "error" && <span role="status">{copy.saveError}</span>}
+    </>
+  );
+
   return (
-    <main className="botanical-exhibit" data-scene={sceneStatus} data-paused={motionPaused}>
+    <main lang={locale} className="botanical-exhibit" data-scene={sceneStatus} data-paused={motionPaused}>
       <div className="botanical-loader" role="status" hidden={sceneStatus !== "loading"}>
         <span className="botanical-loader-mark" aria-hidden="true">✧</span>
-        <span>Illuminating the botanical tree</span>
+        <span>{copy.loading}</span>
       </div>
       <div ref={scene} className="botanical-scene" aria-hidden="true" />
       <div className="botanical-starlight" aria-hidden="true">
@@ -170,7 +194,7 @@ export default function Exhibit() {
         <circle className="botanical-flower-heart" cx="80" cy="80" r="3" />
       </svg>
       {sceneStatus === "ready" && (
-        <button type="button" className="botanical-grab" aria-label="Rotate the tree. Drag or use the left and right arrow keys."
+        <button type="button" className="botanical-grab" aria-label={copy.rotate}
           onPointerDown={(event) => {
             drag.current = event.clientX;
             event.currentTarget.setPointerCapture(event.pointerId);
@@ -189,21 +213,21 @@ export default function Exhibit() {
         />
       )}
       <header className="botanical-header">
-        <Link href="/" className="botanical-back"><ArrowLeft size={16} /> Universo Nahiara</Link>
+        <Link href={`/?lang=${locale}`} className="botanical-back"><ArrowLeft size={16} /> Universo Nahiara</Link>
         <button className="botanical-control" onClick={() => setPaused(!paused)}>
           {paused ? <Play size={14} /> : <Pause size={14} />}
-          {paused ? "Resume motion" : "Pause motion"}
+          {paused ? copy.resume : copy.pause}
         </button>
       </header>
       <section className="botanical-intro" aria-labelledby="botanical-title">
         <div className="botanical-rule" aria-hidden="true">✦</div>
-        <h1 id="botanical-title">The Illuminated <em>Botanical Tree</em></h1>
-        <p>Open the botanical plates to reveal a flower hidden in the stars.</p>
+        <h1 id="botanical-title">{copy.titleLead} <em>{copy.titleAccent}</em></h1>
+        <p>{copy.intro}</p>
       </section>
-      <section className="botanical-orbit" aria-label="Botanical constellations">
+      <section className="botanical-orbit" aria-label={copy.constellations}>
         {featuredSpecies.map((item) => (
           <button key={item.id} data-species={item.id} data-discovered={discovered.includes(item.id)} className="botanical-constellation" aria-haspopup="dialog"
-            aria-label={item.readings.en[0] + (discovered.includes(item.id) ? ", discovered" : "")}
+            aria-label={discovered.includes(item.id) ? copy.discoveredItem.replace("{name}", nameFor(item)) : nameFor(item)}
             onPointerEnter={(event) => { if (event.pointerType !== "touch") motion.current?.signal(); }}
             onFocus={() => motion.current?.signal()}
             onClick={(event) => openReading(item, event.currentTarget)}>
@@ -212,8 +236,8 @@ export default function Exhibit() {
                 <path className="botanical-star-outline" d={item.outline} pathLength="1" />
                 {item.points.map(([x, y]) => <circle key={x + "," + y} cx={x} cy={y} r=".78" />)}
               </svg>
-              <Image unoptimized src={assets + "/" + item.id + "-small.webp"} alt="" width={240} height={340} />
-              <span className="botanical-name">{item.readings.en[0]}</span>
+              <Image unoptimized src={artwork(item, true)} alt="" width={240} height={340} />
+              <span className="botanical-name">{nameFor(item)}</span>
               <span className="botanical-discovery" aria-hidden="true">✦</span>
             </span>
           </button>
@@ -222,35 +246,22 @@ export default function Exhibit() {
       <footer className="botanical-catalogue">
         <div className="botanical-catalogue-meta">
           <span className="botanical-discovery-status" data-complete={flowerComplete} role="status">
-            {flowerComplete ? "The flower is in bloom" : `${featuredDiscovered.length} of ${featuredSpecies.length} discovered`}
+            {flowerComplete ? copy.bloom : copy.progress.replace("{count}", featuredDiscovered.length).replace("{total}", featuredSpecies.length)}
           </span>
           <button ref={guideTrigger} type="button" className="botanical-control" aria-haspopup="dialog"
-            onClick={() => { guide.current.showModal(); setGuideOpen(true); }}>Field guide</button>
-          {sceneStatus === "ready" && <select className="botanical-control botanical-finish" aria-label="Wood finish" value={finish}
-            onChange={(event) => {
-              const selected = event.target.value;
-              setFinish(selected);
-              motion.current?.setFinish(selected);
-            }}>
-            <option value="pine">Amber pine</option>
-            <option value="carved">Engraved growth</option>
-            <option value="smoked">Smoked wood</option>
-          </select>}
-          {flowerComplete && <button type="button" className="botanical-control" disabled={postcardState === "saving"} onClick={savePostcard}>
-            {postcardState === "saving" ? "Creating postcard…" : "Save postcard"}
-          </button>}
-          {postcardState === "error" && <span role="status">Couldn’t save the postcard. Try again.</span>}
+            onClick={() => { guide.current.showModal(); setGuideOpen(true); }}>{copy.guide}</button>
+          <div className="botanical-desktop-actions">{collectionControls}</div>
         </div>
-        <nav aria-label="Species">
+        <nav aria-label={copy.speciesLabel}>
           {featuredSpecies.map((item) => <button className="botanical-control" key={item.id} aria-haspopup="dialog"
             data-discovered={discovered.includes(item.id)} onClick={(event) => openReading(item, event.currentTarget)}>
-            {item.readings.en[0]} {discovered.includes(item.id) ? <span aria-hidden="true">✦</span> : <ArrowUpRight size={13} />}
+            {nameFor(item)} {discovered.includes(item.id) ? <span aria-hidden="true">✦</span> : <ArrowUpRight size={13} />}
           </button>)}
         </nav>
       </footer>
       <dialog ref={guide} className="botanical-dialog botanical-guide" aria-labelledby="botanical-guide-title" onClose={() => setGuideOpen(false)}>
-        <button type="button" className="botanical-control botanical-close" aria-label="Close field guide" onClick={() => guide.current.close()}><X size={20} /></button>
-        <h2 id="botanical-guide-title">Botanical field guide</h2>
+        <button type="button" className="botanical-control botanical-close" aria-label={copy.closeGuide} onClick={() => guide.current.close()}><X size={20} /></button>
+        <h2 id="botanical-guide-title">{copy.guideTitle}</h2>
         <ul>
           {species.map((item) => (
             <li key={item.id}>
@@ -258,46 +269,47 @@ export default function Exhibit() {
                 guide.current.close();
                 openReading(item, guideTrigger.current);
               }}>
-                <Image unoptimized src={assets + "/" + item.id + "-small.webp"} alt="" width={240} height={340} />
-                <span>{item.readings.en[0]}<em>{item.latin}</em></span>
-                {discovered.includes(item.id) ? <span aria-label="Discovered">✦</span> : <ArrowUpRight size={16} aria-hidden="true" />}
+                <Image unoptimized src={artwork(item, true)} alt="" width={240} height={340} />
+                <span>{nameFor(item)}<em>{item.latin}</em></span>
+                {discovered.includes(item.id) ? <span aria-label={copy.discovered}>✦</span> : <ArrowUpRight size={16} aria-hidden="true" />}
               </button>
             </li>
           ))}
         </ul>
+        <div className="botanical-guide-actions">{collectionControls}</div>
       </dialog>
       <dialog ref={dialog} className="botanical-dialog" aria-labelledby="botanical-species" onClose={closeReading}
         onCancel={(event) => { event.preventDefault(); dismissReading(); }}>
         {entry && (
           <div className="botanical-reader">
             <div className="botanical-reader-controls">
-              <button className="botanical-control botanical-close" aria-label="Close reading panel" onClick={dismissReading}><X size={20} /></button>
+              <button className="botanical-control botanical-close" aria-label={copy.closeReading} onClick={dismissReading}><X size={20} /></button>
             </div>
             <figure>
-              <Image ref={plate} unoptimized loading="eager" src={assets + "/" + entry.id + ".webp"} alt={"Lámina botánica de " + entry.readings.es[0]} lang="es" width={780} height={1100} />
+              <Image ref={plate} unoptimized loading="eager" src={artwork(entry, false, imageLocale)} alt={copy.plateAlt.replace("{name}", nameFor(entry))} width={780} height={1100} />
               <figcaption>
-                <span>Original botanical plate · Español</span>
-                <a href={assets + "/" + entry.id + ".webp"} target="_blank" rel="noreferrer">
-                  View full-size plate <ArrowUpRight size={13} aria-hidden="true" />
+                <span>{imageLocale === "en" ? copy.plateEnglish : copy.plateSpanish}</span>
+                <a href={artwork(entry, false, imageLocale)} target="_blank" rel="noreferrer">
+                  {copy.viewPlate} <ArrowUpRight size={13} aria-hidden="true" />
                 </a>
               </figcaption>
             </figure>
             <section className="botanical-sheet">
-              <label htmlFor="botanical-language">Reading language</label>
+              <label htmlFor="botanical-language">{copy.readingLanguage}</label>
               <select id="botanical-language" value={language} onChange={(event) => setLanguage(event.target.value)}>
                 {Object.entries(languages).map(([code, name]) => <option key={code} value={code} lang={code}>{name}</option>)}
               </select>
               <article lang={language} dir={language === "ar" ? "rtl" : "ltr"}>
-                <h2 id="botanical-species">{reading[0]}</h2>
+                <h2 id="botanical-species">{reading.name}</h2>
                 <p className="botanical-latin"><bdi>{entry.latin}</bdi></p>
-                <p>{reading[1]}</p>
+                <p>{reading.summary}</p>
               </article>
-              <small>Prototype reading text</small>
+              <small>{copy.sample}</small>
             </section>
           </div>
         )}
         {entry && <Image ref={flight} className="botanical-flight" unoptimized loading="eager"
-          src={assets + "/" + entry.id + "-small.webp"} width={240} height={340} alt="" aria-hidden="true" />}
+          src={artwork(entry, true)} width={240} height={340} alt="" aria-hidden="true" />}
       </dialog>
     </main>
   );

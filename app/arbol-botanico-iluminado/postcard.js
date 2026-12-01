@@ -1,6 +1,6 @@
 export const flowerPetals = "M80 80 C58 66 55 33 80 15 C105 33 102 66 80 80 C102 94 105 127 80 145 C55 127 58 94 80 80";
 
-export async function downloadPostcard(entries, drawTree) {
+export async function downloadPostcard(entries, copy, drawTree) {
   const canvas = document.createElement("canvas");
   canvas.width = 1200;
   canvas.height = 800;
@@ -27,9 +27,9 @@ export async function downloadPostcard(entries, drawTree) {
   ink.font = "19px Georgia";
   ink.fillText("U N I V E R S O   N A H I A R A", 600, 69);
   ink.font = "italic 48px Georgia";
-  ink.fillText("The Illuminated Botanical Tree", 600, 121);
+  ink.fillText(copy.title, 600, 121);
   ink.font = "18px Georgia";
-  ink.fillText(entries.map((entry) => entry.readings.en[0]).join("   /   "), 600, 739);
+  ink.fillText(entries.map((entry) => copy.species[entry.id].name).join("   /   "), 600, 739);
 
   const positions = [[235, 324], [965, 295], [948, 527]];
   entries.forEach((entry, index) => {

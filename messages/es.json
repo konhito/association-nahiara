@@ -1,4 +1,52 @@
 {
+  "botanicalTree": {
+    "title": "El Árbol Botánico Iluminado",
+    "titleLead": "El Árbol Botánico",
+    "titleAccent": "Iluminado",
+    "description": "Una instalación botánica interactiva de Universo Nahiara.",
+    "loading": "Iluminando el árbol botánico",
+    "rotate": "Gira el árbol. Arrástralo o usa las flechas izquierda y derecha.",
+    "pause": "Pausar animación",
+    "resume": "Reanudar animación",
+    "intro": "Abre las láminas y revela una flor entre las estrellas.",
+    "constellations": "Constelaciones botánicas",
+    "discovered": "Descubierta",
+    "discoveredItem": "{name}, constelación descubierta",
+    "progress": "{count}/{total} hallazgos",
+    "bloom": "La flor ha florecido",
+    "guide": "Guía botánica",
+    "guideTitle": "Guía de campo botánica",
+    "closeGuide": "Cerrar guía botánica",
+    "finish": "Acabado de la madera",
+    "pine": "Pino ámbar",
+    "carved": "Talla botánica",
+    "smoked": "Madera ahumada",
+    "save": "Guardar postal",
+    "saving": "Creando postal…",
+    "saveError": "No se pudo guardar la postal. Inténtalo de nuevo.",
+    "speciesLabel": "Especies",
+    "closeReading": "Cerrar panel de lectura",
+    "plateEnglish": "Lámina botánica · Inglés",
+    "plateSpanish": "Lámina botánica original · Español",
+    "viewPlate": "Ver lámina a tamaño completo",
+    "readingLanguage": "Idioma de lectura",
+    "sample": "Texto de lectura de muestra",
+    "plateAlt": "Lámina botánica de {name}",
+    "species": {
+      "holly": {
+        "name": "Acebo",
+        "summary": "El acebo es un árbol o arbusto de hoja perenne. Sus hojas son brillantes y a menudo espinosas. Sus frutos rojos pueden permanecer en las ramas durante el invierno."
+      },
+      "rose": {
+        "name": "Rosa de Navidad",
+        "summary": "La rosa de Navidad es un eléboro. Sus flores claras pueden abrirse durante los meses fríos, según el clima."
+      },
+      "cactus": {
+        "name": "Cactus de Navidad",
+        "summary": "Los cactus de Navidad pertenecen al género Schlumbergera, originario de Brasil. Tienen tallos aplanados y segmentados, con flores que nacen en sus extremos."
+      }
+    }
+  },
   "landing": {
     "heroTitle": "Asociación Internacional para la Defensa de las Flores",
     "heroSubtitle": "Proveneya & Nahiara",
