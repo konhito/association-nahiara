@@ -1,8 +1,10 @@
 import Link from 'next/link';
 import { communityEvents } from '../../lib/communityEvents.mjs';
+import { christmasPoster } from '../components/ChristmasFlowersAnnouncement';
 import styles from './events.module.css';
 
 const dedicatedEventPages = [
+  { href: '/events/flores-de-navidad', es: 'Las Flores de la Navidad en el Mundo', en: 'Christmas Flowers Around the World', location: 'Plaza de Balos · 18 y 23 diciembre / December 2026', image: christmasPoster, poster: true },
   { href: '/dia-de-todas-las-flores', es: 'Día de Todas las Flores', en: 'Day of All Flowers', location: '21 diciembre / December 2026', image: '/events/day-of-all-flowers/poster.webp', poster: true },
   { href: '/events/circular-monday-2026', es: 'Circular Monday en Gran Canaria', en: 'Circular Monday in Gran Canaria', location: 'Gran Canaria · 23 noviembre 2026', image: '/events/circular-monday-2026/01.webp' },
   { href: '/alianzas-academicas-e-institucionales/foro-canario-cambio-climatico-2026/cronica', es: 'Foro Canario de Cambio Climático', en: 'Canary Islands Climate Change Forum', location: 'Telde · 4–5 noviembre 2026', image: '/events/foro-canario-2026/gallery/panel.webp' },

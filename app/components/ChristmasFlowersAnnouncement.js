@@ -1,6 +1,8 @@
 import Image from "next/image";
 
-export default function ChristmasFlowersAnnouncement({ locale, content }) {
+export const christmasPoster = "/events/flores-de-navidad/cartel-2026.webp";
+
+export default function ChristmasFlowersAnnouncement({ locale, content, heading: Heading = "h2" }) {
   return (
     <section
       lang={locale}
@@ -9,16 +11,16 @@ export default function ChristmasFlowersAnnouncement({ locale, content }) {
     >
       <div className="mx-auto grid max-w-6xl items-start gap-x-12 gap-y-7 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <div className="lg:col-start-2 lg:row-start-1">
-          <h2 id="flores-de-navidad-heading" className="font-serif text-3xl leading-tight text-balance sm:text-4xl xl:text-5xl">
+          <Heading id="flores-de-navidad-heading" className="font-serif text-3xl leading-tight text-balance sm:text-4xl xl:text-5xl">
             {content.title}
-          </h2>
+          </Heading>
           <p className="mt-4 max-w-prose text-lg leading-relaxed text-pretty">
             {content.subtitle}
           </p>
         </div>
 
         <Image
-          src="/events/flores-de-navidad/cartel-2026.webp"
+          src={christmasPoster}
           alt={content.posterAlt}
           width={1414}
           height={2000}
