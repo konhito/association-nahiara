@@ -9,7 +9,6 @@ export default function ChristmasFlowersAnnouncement({ locale, content }) {
     >
       <div className="mx-auto grid max-w-6xl items-start gap-x-12 gap-y-7 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <div className="lg:col-start-2 lg:row-start-1">
-          <p className="mb-3 font-semibold text-[#f4d58c]">{content.status}</p>
           <h2 id="flores-de-navidad-heading" className="font-serif text-3xl leading-tight text-balance sm:text-4xl xl:text-5xl">
             {content.title}
           </h2>
@@ -19,7 +18,7 @@ export default function ChristmasFlowersAnnouncement({ locale, content }) {
         </div>
 
         <Image
-          src="/events/flores-de-navidad/cartel.webp"
+          src="/events/flores-de-navidad/cartel-2026.webp"
           alt={content.posterAlt}
           width={1414}
           height={2000}
@@ -31,7 +30,21 @@ export default function ChristmasFlowersAnnouncement({ locale, content }) {
           <p>{content.intro}</p>
           <p>{content.exhibition}</p>
           <p>{content.tree}</p>
-          <p className="text-[#f4d58c]">{content.notice}</p>
+          <div lang="es" className="space-y-3 rounded-md border border-[#f4d58c]/40 p-5">
+            <p>
+              <a href="https://maps.app.goo.gl/TDce5hkLryivHvD16?g_st=awb" className="font-semibold text-[#f4d58c] underline">
+                Plaza de Balos (Santa Lucía de Tirajana, Gran Canaria)
+              </a>
+            </p>
+            <div>
+              <h3 className="font-semibold">Día 1 — Viernes, 18 de diciembre de 2026</h3>
+              <p>De 17:30 a 20:00 h — Exposición botánica y taller familiar de láminas A5.</p>
+            </div>
+            <div>
+              <h3 className="font-semibold">Día 2 — Miércoles, 23 de diciembre de 2026</h3>
+              <p>De 18:00 a 20:00 h — Montaje y encendido oficial de El Árbol Botánico Iluminado.</p>
+            </div>
+          </div>
 
           <div className="rounded-md border border-[#f4d58c]/40 p-5">
             <h3 className="mb-3 font-serif text-xl">{content.summaryTitle}</h3>
