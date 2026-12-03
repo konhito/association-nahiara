@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Playfair_Display } from "next/font/google";
+import { Baskervville } from "next/font/google";
 import spanish from "../../../messages/es.json";
 import { ChristmasSchedule, christmasPoster } from "../../components/ChristmasFlowersAnnouncement";
 
-const displayFont = Playfair_Display({ subsets: ["latin"], display: "swap" });
+const displayFont = Baskervville({ subsets: ["latin"], weight: "400", display: "swap" });
 const title = "Las Flores de la Navidad en el Mundo y sus Guardianes Polinizadores";
 const description = "Exposición botánica y Árbol Botánico Iluminado en Plaza de Balos, el 18 y el 23 de diciembre de 2026.";
 
