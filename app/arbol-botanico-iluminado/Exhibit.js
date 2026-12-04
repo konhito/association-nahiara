@@ -86,13 +86,11 @@ export default function Exhibit({ locale, copy, readings }) {
     let aborted = false;
     let timedOut = false;
     const host = scene.current;
-    const sky = new window.Image();
-    sky.src = assets + "/sky-floating.webp";
     const deadline = setTimeout(() => {
       timedOut = true;
       setSceneStatus("fallback");
     }, 8000);
-    Promise.all([import("./treeScene"), sky.decode()]).then(([{ mountTree }]) => {
+    import("./treeScene").then(({ mountTree }) => {
       if (aborted || timedOut) return;
       motion.current = mountTree(host, constellations, orbit.current);
       host.querySelector("canvas").addEventListener("webglcontextlost", () => setSceneStatus("fallback"), { once: true });
@@ -311,7 +309,11 @@ export default function Exhibit({ locale, copy, readings }) {
               onBlur={() => motion.current?.highlight()}
               onClick={(event) => openSky(item, event.currentTarget)}>
               <span className="botanical-drift">
-                {plate ? <Image unoptimized src={plate} alt="" width={128} height={180} /> : <span aria-hidden="true">✧</span>}
+                {plate ? (
+                  // The renderer supplies src when the card comes into view.
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img data-plate-src={plate} alt="" width={88} height={124} decoding="async" />
+                ) : <span aria-hidden="true">✧</span>}
                 <span className="botanical-name">{title}</span>
               </span>
             </button>
@@ -359,7 +361,7 @@ export default function Exhibit({ locale, copy, readings }) {
         </header>
         {guideEntries.length === 0 && <p role="status">{spanish ? "No se encontraron coincidencias." : "No matching entries."}</p>}
         <ul>
-          {guideEntries.map((item) => {
+          {guideOpen && guideEntries.map((item) => {
             const existing = species.find((entry) => entry.id === item.species);
             const plate = existing ? artwork(existing, true) : item.plate && assets + "/" + item.plate + "-small.webp";
             return (
@@ -396,8 +398,8 @@ export default function Exhibit({ locale, copy, readings }) {
           <PlateCoordinates item={skyEntry} locale={locale} />
           {skyEntry.plate ? (
             <a href={assets + "/" + skyEntry.plate + ".webp"} target="_blank" rel="noreferrer">
-              <Image unoptimized src={assets + "/" + skyEntry.plate + ".webp"} alt={skyEntry.name}
-                width={780} height={1100} />
+              <Image src={assets + "/" + skyEntry.plate + ".webp"} alt={skyEntry.name}
+                width={780} height={1100} sizes="(max-width: 620px) min(68vw, 290px), 300px" />
               {copy.viewPlate}
             </a>
           ) : null}
@@ -416,7 +418,8 @@ export default function Exhibit({ locale, copy, readings }) {
               <button className="botanical-control botanical-close" aria-label={copy.closeReading} onClick={dismissReading}><X size={20} /></button>
             </div>
             <figure>
-              <Image ref={plate} unoptimized loading="eager" src={artwork(entry, false, imageLocale)} alt={copy.plateAlt.replace("{name}", nameFor(entry))} width={780} height={1100} />
+              <Image ref={plate} loading="eager" src={artwork(entry, false, imageLocale)} alt={copy.plateAlt.replace("{name}", nameFor(entry))}
+                width={780} height={1100} sizes="(max-width: 620px) min(72vw, 260px), 420px" />
               <figcaption>
                 <span>{imageLocale === "en" ? copy.plateEnglish : copy.plateSpanish}</span>
                 <a href={artwork(entry, false, imageLocale)} target="_blank" rel="noreferrer">

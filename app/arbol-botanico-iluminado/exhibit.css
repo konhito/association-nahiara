@@ -26,23 +26,21 @@ body:has(.botanical-exhibit) :is(.wildfire-banner, .pollinator-report-banner) {
   background:
     linear-gradient(90deg, #07111cdd, transparent 46%),
     linear-gradient(0deg, #071318 0%, transparent 21%),
-    url("/botanical-tree/night-floating.webp") center / cover no-repeat;
+    url("/botanical-tree/sky-floating.webp") center / cover no-repeat;
 }
-.botanical-exhibit:has([data-webgl])::before {
-  background-image: linear-gradient(90deg, #07111cdd, transparent 46%), linear-gradient(0deg, #071318 0%, transparent 21%), url("/botanical-tree/sky-floating.webp");
+.botanical-exhibit[data-scene="fallback"]::before {
+  background-image: linear-gradient(90deg, #07111cdd, transparent 46%), linear-gradient(0deg, #071318 0%, transparent 21%), url("/botanical-tree/night-floating.webp");
 }
 
-.botanical-exhibit[data-scene="loading"]::before { background-image: none; }
-.botanical-exhibit[data-scene="loading"] > :not(.botanical-loader) { visibility: hidden; }
 .botanical-loader {
-  position: fixed;
+  position: absolute;
   z-index: 3;
-  inset: 0;
+  inset: 32% 25% 20%;
+  pointer-events: none;
   display: grid;
   align-content: center;
   justify-items: center;
   gap: .65rem;
-  background: radial-gradient(ellipse at center, #182220, #071318 56%);
   color: var(--ink);
   font: 1.12rem Georgia, serif;
 }
@@ -210,6 +208,7 @@ body:has(.botanical-exhibit) :is(.wildfire-banner, .pollinator-report-banner) {
 }
 .botanical-exhibit[data-scene="fallback"] .botanical-constellation { visibility: hidden; }
 .botanical-drift { display: grid; justify-items: center; gap: .2rem; }
+.botanical-drift img:not([src]) { visibility: hidden; }
 .botanical-drift img {
   width: 73%;
   height: auto;
@@ -369,8 +368,8 @@ body:has(.botanical-exhibit) :is(.wildfire-banner, .pollinator-report-banner) {
   .botanical-exhibit { min-height: max(660px, 100svh); }
   .botanical-header { min-height: 62px; }
   .botanical-header .botanical-control, .botanical-back { min-height: 44px; }
-  .botanical-exhibit::before { background-image: linear-gradient(180deg, #071318 25%, transparent 42%, transparent 72%, #071318 91%), url("/botanical-tree/night-floating.webp"); background-size: cover, auto 70%; background-position: center, center 92%; }
-  .botanical-exhibit:has([data-webgl])::before { background-image: linear-gradient(180deg, #071318 25%, transparent 42%, transparent 72%, #071318 91%), url("/botanical-tree/sky-floating.webp"); }
+  .botanical-exhibit::before { background-image: linear-gradient(180deg, #071318 25%, transparent 42%, transparent 72%, #071318 91%), url("/botanical-tree/sky-floating-mobile.webp"); background-size: cover, cover; background-position: center; }
+  .botanical-exhibit[data-scene="fallback"]::before { background-image: linear-gradient(180deg, #071318 25%, transparent 42%, transparent 72%, #071318 91%), url("/botanical-tree/night-floating-mobile.webp"); background-size: cover, auto 65%; background-position: center, center 84%; }
   .botanical-scene { inset: max(190px, 26%) 0 15%; }
   .botanical-starlight { top: 29%; bottom: 17%; }
   .botanical-sky-flower { top: 35%; left: 16%; width: clamp(62px, 18vw, 95px); }

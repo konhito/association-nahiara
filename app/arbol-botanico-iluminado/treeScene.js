@@ -294,7 +294,8 @@ export function mountTree(host, constellations, orbit) {
     const figure = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(lines.map(onSphere)), material);
     figures.set(entry.code, { material, center, amount: 0 });
     sky.add(figure);
-    return { center, x: 0, y: 0, depth: 0, visible: false, button: orbit.querySelector('[data-constellation="' + entry.code + '"]') };
+    const button = orbit.querySelector('[data-constellation="' + entry.code + '"]');
+    return { center, x: 0, y: 0, depth: 0, visible: false, button, thumbnail: button.querySelector("[data-plate-src]") };
   });
   sky.add(new THREE.Points(
     new THREE.BufferGeometry().setFromPoints(Array.from(stars.values(), onSphere)),
@@ -324,7 +325,12 @@ export function mountTree(host, constellations, orbit) {
         y > intro.top - 53 && y < intro.bottom + 53;
       const visible = !nearTree && !overlapsIntro && x > left + 38 && x < left + width - 38 && y > top + 31 &&
         y < top + viewHeight - 18 && !occupied.some(([a, b]) => Math.hypot(a - x, b - y) < separation + (entry.visible ? -5 : 5));
-      if (visible) occupied.push([x, y]);
+      if (visible) {
+        occupied.push([x, y]);
+        if (entry.thumbnail && !entry.thumbnail.hasAttribute("src")) {
+          entry.thumbnail.src = entry.thumbnail.dataset.plateSrc;
+        }
+      }
       const wasVisible = entry.visible;
       if (visible !== wasVisible) {
         entry.visible = visible;
