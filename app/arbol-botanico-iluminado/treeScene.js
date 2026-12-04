@@ -99,9 +99,8 @@ function timberGrain(motif) {
   return texture;
 }
 
-export function mountTree(host) {
+export function mountTree(host, constellations, orbit) {
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "low-power" });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.24;
   const scene = new THREE.Scene();
@@ -148,7 +147,7 @@ export function mountTree(host) {
 
   const tip = new THREE.Vector3(0, height, 0);
   const slatLength = Math.hypot(height, radius);
-  const slatGeometry = new RoundedBoxGeometry(.078, slatLength, .106, 2, .011);
+  const slatGeometry = new RoundedBoxGeometry(.045, slatLength, .061, 2, .007);
   const slatPoints = slatGeometry.attributes.position;
   for (let i = 0; i < slatPoints.count; i++) {
     const taper = 1 - .34 * (slatPoints.getY(i) / slatLength + .5);
@@ -166,7 +165,7 @@ export function mountTree(host) {
     tree.add(slat);
   }
   const tipCap = new THREE.Mesh(
-    new THREE.LatheGeometry([[0, -.305], [.175, -.305], [.194, -.29], [.191, -.273], [.005, .3], [0, .308]]
+    new THREE.LatheGeometry([[0, -.24], [.09, -.24], [.103, -.22], [.096, -.18], [.012, .19], [0, .22]]
       .map(([r, y]) => new THREE.Vector2(r, y)), 16),
     new THREE.MeshPhysicalMaterial({ color: finishes.carved.cap, roughness: .42, clearcoat: .32, metalness: .13 }),
   );
@@ -219,14 +218,8 @@ export function mountTree(host) {
     return sprite;
   }
   halo(tree, 0, height / 2, 0, .48, height * 1.36, .28);
-  const spill = new THREE.Mesh(new THREE.PlaneGeometry(5.8, 4.6), new THREE.MeshBasicMaterial({
-    map: glow, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .35,
-  }));
-  spill.rotation.x = -Math.PI / 2;
-  spill.position.set(0, -.42, .05);
-  scene.add(spill);
-  const crownHalo = halo(crown, 0, 0, -.15, 2.8, 2.8, .58);
-  halo(crown, 0, 0, .29, .85, .85, .68);
+  const crownHalo = halo(crown, 0, 0, -.15, 1.5, 1.5, .34);
+  halo(crown, 0, 0, .04, .48, .48, .45);
   const pulse = halo(tree, 0, 0, .07, .56, .9, 0);
 
   const embers = new THREE.Group();
@@ -238,12 +231,12 @@ export function mountTree(host) {
     halo(embers, Math.cos(angle) * distance, .15 + index % 7 * .26, Math.sin(angle) * distance, size, size, .9);
   }
 
-  const crystal = crystalGeometry(.71, .22);
+  const crystal = crystalGeometry(.45, .13);
   const star = new THREE.Mesh(crystal, new THREE.MeshPhysicalMaterial({
-    color: 0xffe6c4, emissive: 0x9e511c, emissiveIntensity: .18, transparent: true,
-    envMap: reflections.texture, envMapIntensity: .53,
-    opacity: .53, metalness: .68, roughness: .115, side: THREE.DoubleSide, depthWrite: false,
-    clearcoat: 1, clearcoatRoughness: .08, iridescence: .18, flatShading: true,
+    color: 0xffdfad, emissive: 0xa55722, emissiveIntensity: .12,
+    transmission: .92, thickness: .55, ior: 1.48,
+    envMapIntensity: .9, metalness: 0, roughness: .12,
+    clearcoat: 1, iridescence: .12, flatShading: true,
   }));
   const facets = new THREE.LineSegments(new THREE.EdgesGeometry(crystal, 7), new THREE.LineBasicMaterial({
     color: 0xffdbaa, transparent: true, opacity: .5, depthWrite: false,
@@ -264,20 +257,117 @@ export function mountTree(host) {
     scene.add(inner);
   }
 
+  // Equatorial J2000 coordinates, in degrees, from d3-celestial.
+  const sky = new THREE.Group();
+  sky.position.y = 2.8;
+  scene.add(sky);
+  const skyRadius = 4.25;
+  const projected = new THREE.Vector3();
+  const figures = new Map();
+  const onSphere = (point) => point.clone().multiplyScalar(skyRadius);
+  function equatorialPoint(ra, dec) {
+    const a = THREE.MathUtils.degToRad(ra);
+    const d = THREE.MathUtils.degToRad(dec);
+    return new THREE.Vector3(Math.cos(d) * Math.cos(a), Math.sin(d), -Math.cos(d) * Math.sin(a));
+  }
+  const stars = new Map();
+  const farLineColor = new THREE.Color(0x88a6bf);
+  const selectedLineColor = new THREE.Color(0xffdca6);
+  let activeCode;
+  const entries = constellations.map((entry, index) => {
+    const [hours, minutes, declination] = entry.anchor;
+    // Keep the supplied celestial direction exact, with staggered display radii.
+    const center = equatorialPoint(15 * hours + minutes / 4, declination).multiplyScalar(2.85 + index % 4 * .25);
+    const lines = [];
+    for (const path of entry.lines) {
+      const vertices = path.map(([ra, dec]) => {
+        const key = ra + "," + dec;
+        const vertex = equatorialPoint(ra, dec);
+        stars.set(key, vertex);
+        return vertex;
+      });
+      for (let i = 1; i < vertices.length; i++) lines.push(vertices[i - 1], vertices[i]);
+    }
+    const material = new THREE.LineBasicMaterial({
+      color: farLineColor, transparent: true, opacity: .32, depthWrite: false,
+    });
+    const figure = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(lines.map(onSphere)), material);
+    figures.set(entry.code, { material, center, amount: 0 });
+    sky.add(figure);
+    return { center, x: 0, y: 0, depth: 0, visible: false, button: orbit.querySelector('[data-constellation="' + entry.code + '"]') };
+  });
+  sky.add(new THREE.Points(
+    new THREE.BufferGeometry().setFromPoints(Array.from(stars.values(), onSphere)),
+    new THREE.PointsMaterial({ color: 0xf9e7ba, map: glow, size: .105, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }),
+  ));
+
+  let layout;
+  function placeCards() {
+    if (!layout) return;
+    const { width, height: viewHeight, left, top, intro } = layout;
+    sky.updateMatrixWorld(true);
+    const occupied = [];
+    for (const entry of entries) {
+      const point = projected.copy(entry.center).applyMatrix4(sky.matrixWorld);
+      entry.depth = point.z;
+      point.project(camera);
+      entry.x = left + (point.x + 1) * width / 2;
+      entry.y = top + (1 - point.y) * viewHeight / 2;
+    }
+    entries.sort((first, second) => second.depth - first.depth);
+    const separation = width < 620 ? 74 : 94;
+    for (const entry of entries) {
+      const { button, depth, x, y } = entry;
+      const nearTree = Math.abs(x - left - width / 2) < viewHeight * (depth < 0 ? .13 : .062) &&
+        y > top + viewHeight * .18 && y < top + viewHeight * .85;
+      const overlapsIntro = x > intro.left - 43 && x < intro.right + 43 &&
+        y > intro.top - 53 && y < intro.bottom + 53;
+      const visible = !nearTree && !overlapsIntro && x > left + 38 && x < left + width - 38 && y > top + 31 &&
+        y < top + viewHeight - 18 && !occupied.some(([a, b]) => Math.hypot(a - x, b - y) < separation + (entry.visible ? -5 : 5));
+      if (visible) occupied.push([x, y]);
+      const wasVisible = entry.visible;
+      if (visible !== wasVisible) {
+        entry.visible = visible;
+        button.toggleAttribute("inert", !visible && button !== document.activeElement);
+        button.dataset.visible = String(visible);
+      }
+      if (!visible && !wasVisible && button !== document.activeElement) continue;
+      button.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) scale(${(1 + depth * .085).toFixed(3)})`;
+      button.style.setProperty("--depth-opacity", String(depth < 0 ? .44 + (depth + 4) * .09 : 1));
+      button.style.zIndex = String(5 + Math.round(depth));
+    }
+  }
   let frame = 0;
   let lastTime;
   let elapsed = 0;
   let rotation = 0;
+  let inclination = 0;
+  let targetRotation = 0;
+  let targetInclination = 0;
   let signalStart = -Infinity;
   let paused = host.dataset.paused === "true" || matchMedia("(prefers-reduced-motion: reduce)").matches;
   function render(time) {
-    if (!paused && lastTime !== undefined) elapsed += Math.min(time - lastTime, 50);
+    const delta = lastTime === undefined ? 0 : Math.min(time - lastTime, 50);
+    if (!paused) elapsed += delta;
+    const blend = paused ? 1 : 1 - Math.exp(-delta / 75);
+    rotation = THREE.MathUtils.lerp(rotation, targetRotation, blend);
+    inclination = THREE.MathUtils.lerp(inclination, targetInclination, blend);
     lastTime = time;
+    sky.rotation.set(inclination, elapsed / 26000 + rotation, 0, "XYZ");
+    placeCards();
+    for (const [code, figure] of figures) {
+      const { material, center } = figure;
+      const depth = projected.copy(center).applyQuaternion(sky.quaternion).z;
+      const backgroundOpacity = THREE.MathUtils.mapLinear(depth, -4, 4, .16, .38);
+      figure.amount = THREE.MathUtils.lerp(figure.amount, Number(code === activeCode), blend);
+      material.opacity = THREE.MathUtils.lerp(backgroundOpacity, .92, figure.amount);
+      material.color.copy(farLineColor).lerp(selectedLineColor, figure.amount);
+    }
     tree.position.y = .05 + Math.sin(elapsed / 2450) * .035;
     tree.rotation.y = .36 + elapsed / 11000 + rotation;
     embers.rotation.y = -elapsed / 17500;
     embers.position.y = Math.sin(elapsed / 2300) * .14;
-    crown.position.y = 6.04 + Math.sin(elapsed / 1900) * .045;
+    crown.position.y = tree.position.y + height + .46;
     star.rotation.y = .24 + Math.sin(elapsed / 3250) * .38;
     star.rotation.z = Math.sin(elapsed / 4200) * .045;
     const signalAge = elapsed - signalStart;
@@ -285,16 +375,33 @@ export function mountTree(host) {
     pulse.position.y = .15 + climb * (height - .15);
     pulse.material.opacity = Math.sin(Math.PI * climb) * .95;
     const flare = Math.max(0, 1 - Math.abs(signalAge - 930) / 420);
-    crownHalo.material.opacity = .58 + flare * .42;
-    crownHalo.scale.setScalar(2.8 + flare * .65);
+    crownHalo.material.opacity = .34 + flare * .42;
+    crownHalo.scale.setScalar(1.5 + flare * .65);
     renderer.render(scene, camera);
     if (!paused) frame = requestAnimationFrame(render);
   }
   function resize() {
     const { width, height } = host.getBoundingClientRect();
     if (!width || !height) return;
+    const { left, top } = host.getBoundingClientRect();
+    const frameBounds = orbit.getBoundingClientRect();
+    const intro = orbit.parentElement.querySelector(".botanical-intro").getBoundingClientRect();
+    layout = {
+      width, height, left: left - frameBounds.left, top: top - frameBounds.top,
+      intro: {
+        left: intro.left - frameBounds.left, right: intro.right - frameBounds.left,
+        top: intro.top - frameBounds.top, bottom: intro.bottom - frameBounds.top,
+      },
+    };
     camera.aspect = width / height;
+    camera.position.z = Math.max(17, 13.6 / camera.aspect);
+    camera.lookAt(0, 2.98, 0);
+    camera.updateMatrixWorld();
     camera.updateProjectionMatrix();
+    const compact = frameBounds.width <= 760;
+    const pixelRatio = Math.min(devicePixelRatio, compact ? 1.15 : 1.6);
+    renderer.transmissionResolutionScale = compact ? .45 : .65;
+    if (renderer.getPixelRatio() !== pixelRatio) renderer.setPixelRatio(pixelRatio);
     renderer.setSize(width, height, false);
     if (paused) render(performance.now());
   }
@@ -323,9 +430,22 @@ export function mountTree(host) {
     setPaused(value) {
       if (!lost) setPaused(value);
     },
-    turn(direction) {
+    turn(direction, pitch = 0) {
       if (lost) return;
-      rotation += direction * Math.PI / 9;
+      targetRotation += direction * Math.PI / 9;
+      targetInclination = THREE.MathUtils.clamp(targetInclination + pitch * Math.PI / 12, -1.2, 1.2);
+      if (paused) render(performance.now());
+    },
+    highlight(code) {
+      if (lost) return;
+      activeCode = code;
+      if (paused) render(performance.now());
+    },
+    resetView() {
+      if (lost) return;
+      const phase = elapsed / 26000;
+      targetRotation = Math.round((rotation + phase) / (2 * Math.PI)) * (2 * Math.PI) - phase;
+      targetInclination = 0;
       if (paused) render(performance.now());
     },
     signal() {
@@ -355,10 +475,12 @@ export function mountTree(host) {
     dispose() {
       cancelAnimationFrame(frame);
       observer.disconnect();
+      const materials = new Set();
       scene.traverse((object) => {
         object.geometry?.dispose();
-        for (const material of [object.material].flat()) material?.dispose();
+        for (const material of [object.material].flat()) if (material) materials.add(material);
       });
+      for (const material of materials) material.dispose();
       glow.dispose();
       grain.dispose();
       carvedGrain.dispose();

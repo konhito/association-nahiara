@@ -1,12 +1,12 @@
 export const flowerPetals = "M80 80 C58 66 55 33 80 15 C105 33 102 66 80 80 C102 94 105 127 80 145 C55 127 58 94 80 80";
 
-export async function downloadPostcard(entries, copy, drawTree) {
+export async function downloadPostcard(entries, locale, copy, drawTree) {
   const canvas = document.createElement("canvas");
   canvas.width = 1200;
   canvas.height = 800;
   const ink = canvas.getContext("2d");
   const sky = new Image();
-  sky.src = "/botanical-tree/" + (drawTree ? "sky.webp" : "night.webp");
+  sky.src = "/botanical-tree/" + (drawTree ? "sky-floating.webp" : "night-floating.webp");
   await sky.decode();
   const scale = Math.max(1200 / sky.width, 800 / sky.height);
   ink.drawImage(sky, (1200 - sky.width * scale) / 2, (800 - sky.height * scale) / 2, sky.width * scale, sky.height * scale);
@@ -29,20 +29,38 @@ export async function downloadPostcard(entries, copy, drawTree) {
   ink.font = "italic 48px Georgia";
   ink.fillText(copy.title, 600, 121);
   ink.font = "18px Georgia";
-  ink.fillText(entries.map((entry) => copy.species[entry.id].name).join("   /   "), 600, 739);
+  ink.fillText(entries.map((entry) => entry[locale]).join("   /   "), 600, 739);
 
   const positions = [[235, 324], [965, 295], [948, 527]];
   entries.forEach((entry, index) => {
     const [x, y] = positions[index];
     ink.save();
-    ink.translate(x - 55, y - 55);
-    ink.scale(1.1, 1.1);
+    ink.translate(x, y);
     ink.shadowColor = "#faac56";
-    ink.shadowBlur = 12;
-    ink.stroke(new Path2D(entry.outline));
-    for (const [cx, cy] of entry.points) {
+    ink.shadowBlur = 8;
+    const origin = entry.lines[0][0][0];
+    const paths = entry.lines.map((line) => line.map(([ra, dec]) => [
+      ((ra - origin + 540) % 360 - 180) * Math.cos(dec * Math.PI / 180), -dec,
+    ]));
+    const points = paths.flat();
+    const xs = points.map(([px]) => px);
+    const ys = points.map(([, py]) => py);
+    const left = Math.min(...xs);
+    const top = Math.min(...ys);
+    const width = Math.max(...xs) - left;
+    const height = Math.max(...ys) - top;
+    const zoom = 155 / Math.max(width, height, 1);
+    const project = ([px, py]) => [(px - left - width / 2) * zoom, (py - top - height / 2) * zoom];
+    for (const path of paths) {
       ink.beginPath();
-      ink.arc(cx, cy, 1.7, 0, Math.PI * 2);
+      const [first, ...rest] = path.map(project);
+      ink.moveTo(...first);
+      for (const point of rest) ink.lineTo(...point);
+      ink.stroke();
+    }
+    for (const point of points) {
+      ink.beginPath();
+      ink.arc(...project(point), 2, 0, 2 * Math.PI);
       ink.fill();
     }
     ink.restore();

@@ -5,7 +5,7 @@
     "titleAccent": "Botanical Tree",
     "description": "An interactive botanical installation from Universo Nahiara.",
     "loading": "Illuminating the botanical tree",
-    "rotate": "Rotate the tree. Drag or use the left and right arrow keys.",
+    "rotate": "Rotate the tree and the sky. Drag or use the arrow keys.",
     "pause": "Pause motion",
     "resume": "Resume motion",
     "intro": "Open the botanical plates to reveal a flower hidden in the stars.",
