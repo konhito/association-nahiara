@@ -978,7 +978,7 @@ ${t("landing.visionText")}
               <p className="mt-5 text-lg leading-8 text-[#2d4f40]">{readerPerspectives.description}</p>
             </header>
             <article className="mt-10 grid items-center gap-8 overflow-hidden border border-[#1a3a2f]/15 bg-white p-6 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:p-8">
-              <Image src="/beth-lord-frankfurt-2026.jpeg" alt={bethLordTestimonial.imageAlt} width={1600} height={1067} className="h-auto w-full object-contain" />
+              <Image src="/beth-lord-frankfurt-2026.jpeg" alt={bethLordTestimonial.imageAlt} width={1600} height={1067} sizes="(min-width: 1280px) 610px, (min-width: 768px) 50vw, calc(100vw - 96px)" className="h-auto w-full object-contain" />
               <div>
                 <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#9b7b3d]">{bethLordTestimonial.label}</p>
                 <h3 className="mt-3 font-serif text-3xl leading-tight text-[#1a3a2f] md:text-4xl">{bethLordTestimonial.title}</h3>
@@ -1008,7 +1008,7 @@ ${t("landing.visionText")}
         >
           <div className="relative mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1fr)] lg:gap-16">
             <figure className="mx-auto w-full max-w-md overflow-hidden border border-[#d6b56d]/45 bg-[#0f2d25]">
-              <Image src="/climate-forum-beth-lord-testimonial.jpeg" alt={climateForumTestimonial.imageAlt} width={1122} height={1402} className="block h-auto w-full" priority />
+              <Image src="/climate-forum-beth-lord-testimonial.jpeg" alt={climateForumTestimonial.imageAlt} width={1122} height={1402} sizes="(min-width: 512px) 448px, calc(100vw - 48px)" className="block h-auto w-full" />
             </figure>
             <article className="max-w-2xl">
               <p className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-[#f5dfa4]">{climateForumTestimonial.label}</p>
