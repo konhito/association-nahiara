@@ -1,0 +1,909 @@
+.root {
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --paper: oklch(0.972 0.016 108);
+  --paper-soft: oklch(0.989 0.007 110);
+  --line: oklch(0.83 0.02 121 / 0.9);
+  --ink: oklch(0.29 0.03 147);
+  --ink-soft: oklch(0.45 0.02 140);
+  --signal: oklch(0.43 0.11 149);
+  min-height: 100dvh;
+  background:
+    radial-gradient(
+      120% 70% at 16% -8%,
+      oklch(0.92 0.05 130 / 0.42),
+      transparent 54%
+    ),
+    radial-gradient(
+      86% 56% at 88% 7%,
+      oklch(0.95 0.03 96 / 0.32),
+      transparent 56%
+    ),
+    var(--paper);
+  color: var(--ink);
+  padding-bottom: clamp(2.5rem, 6vw, 5rem);
+}
+
+.root :global(.atmosphere) {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 48%,
+      oklch(0.96 0.015 116 / 0.35) 100%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 15px,
+      oklch(0.9 0.008 120 / 0.16) 15px,
+      oklch(0.9 0.008 120 / 0.16) 16px
+    );
+  z-index: 0;
+}
+
+.root :global(.archive-nav),
+.root :global(.archive-overview),
+.root :global(.series-shell),
+.root :global(.features-strip),
+.root :global(.country-explorer),
+.root :global(.atlas-shell),
+.root :global(.protocol-shell),
+.root :global(.archive-footer) {
+  position: relative;
+  z-index: 1;
+  width: min(1140px, 94vw);
+  margin-inline: auto;
+}
+
+.root :global(.archive-nav) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 0;
+  border-bottom-color: oklch(0.84 0.015 120 / 0.85);
+  border-bottom: 1px solid oklch(0.84 0.015 120 / 0.85);
+}
+
+.root :global(.nav-primary) {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.root :global(.nav-brand) {
+  min-width: 0;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.root :global(.home-link) {
+  min-height: 2.1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0 0.62rem;
+  border-radius: 999px;
+  color: oklch(0.34 0.05 148);
+  border: 1px solid oklch(0.78 0.03 123 / 0.8);
+  background: oklch(0.99 0.007 110 / 0.9);
+  transition:
+    transform 220ms var(--ease-out-quart),
+    border-color 220ms var(--ease-out-quart);
+}
+
+.root :global(.home-link):hover {
+  transform: translateX(-2px);
+  border-color: oklch(0.56 0.08 149 / 0.88);
+}
+
+.root :global(.nav-title-simple) {
+  margin: 0;
+  font-size: 0.82rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: oklch(0.37 0.04 148);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.root :global(.archive-overview) {
+  margin-top: clamp(1.8rem, 4vw, 3.2rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(260px, 0.9fr);
+  gap: 1rem;
+}
+
+.root :global(.overview-main),
+.root :global(.overview-rail),
+.root :global(.series-head),
+.root :global(.feature-tile),
+.root :global(.explorer-head),
+.root :global(.explorer-controls),
+.root :global(.country-card),
+.root :global(.atlas-head),
+.root :global(.band-card),
+.root :global(.protocol-head),
+.root :global(.protocol-grid) article,
+.root :global(.pending-shelf) {
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--paper-soft);
+}
+
+.root :global(.overview-main) {
+  padding: clamp(1rem, 2vw, 1.5rem);
+  display: grid;
+  gap: 0.85rem;
+}
+
+.root :global(.overview-kicker),
+.root :global(.rail-kicker),
+.root :global(.series-kicker),
+.root :global(.atlas-kicker),
+.root :global(.protocol-kicker) {
+  margin: 0;
+  font-size: 0.58rem;
+  letter-spacing: 0.11em;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: oklch(0.37 0.09 149);
+}
+
+.root :global(.overview-main) h2,
+.root :global(.series-head) h2,
+.root :global(.atlas-head) h2,
+.root :global(.protocol-head) h2 {
+  margin: 0;
+  line-height: 1.08;
+  font-size: clamp(1.7rem, 3.3vw, 2.7rem);
+  color: oklch(0.27 0.03 147);
+}
+
+.root :global(.overview-main) p,
+.root :global(.series-head) p,
+.root :global(.atlas-head) p,
+.root :global(.protocol-head) p {
+  margin: 0;
+  max-width: 69ch;
+  line-height: 1.68;
+  color: var(--ink-soft);
+  font-size: 0.96rem;
+}
+
+.root :global(.overview-stats) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.62rem;
+}
+
+.root :global(.overview-stats) article {
+  border: 1px solid oklch(0.82 0.02 121 / 0.85);
+  border-radius: 0.8rem;
+  padding: 0.65rem;
+  background: oklch(0.994 0.005 108 / 0.98);
+  display: grid;
+  gap: 0.26rem;
+}
+
+.root :global(.overview-stats) span {
+  font-size: 0.66rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: oklch(0.49 0.02 139);
+}
+
+.root :global(.overview-stats) strong {
+  font-size: 1.36rem;
+  line-height: 1;
+  color: oklch(0.31 0.05 148);
+}
+
+.root :global(.overview-rail) {
+  padding: 1rem;
+  display: grid;
+  align-content: start;
+  gap: 0.8rem;
+}
+
+.root :global(.overview-rail) h3,
+.root :global(.pending-shelf) h3,
+.root :global(.protocol-grid) h3,
+.root :global(.band-topline) h3 {
+  margin: 0;
+  color: oklch(0.28 0.03 146);
+  font-weight: 600;
+}
+
+.root :global(.overview-rail) h3 {
+  font-size: 1.1rem;
+}
+
+.root :global(.rail-list) {
+  display: grid;
+  gap: 0.44rem;
+}
+
+.root :global(.rail-list) p {
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-top: 1px dashed oklch(0.82 0.02 121 / 0.72);
+  padding-top: 0.38rem;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+}
+
+.root :global(.rail-list) strong {
+  color: var(--signal);
+  font-size: 0.98rem;
+}
+
+.root :global(.rail-link) {
+  margin-top: 0.15rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  text-decoration: none;
+  color: oklch(0.33 0.08 149);
+  font-size: 0.81rem;
+  letter-spacing: 0.03em;
+}
+
+.root :global(.series-shell),
+.root :global(.features-strip),
+.root :global(.country-explorer),
+.root :global(.atlas-shell),
+.root :global(.protocol-shell) {
+  margin-top: clamp(2rem, 4vw, 3.8rem);
+  display: grid;
+  gap: 1rem;
+}
+
+.root :global(.series-head),
+.root :global(.atlas-head),
+.root :global(.protocol-head) {
+  padding: clamp(1rem, 2vw, 1.45rem);
+}
+
+.root :global(.series-context) {
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background:
+    radial-gradient(
+      140% 90% at 100% 0%,
+      oklch(0.95 0.04 102 / 0.45),
+      transparent 60%
+    ),
+    var(--paper-soft);
+  padding: 0.9rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.root :global(.context-line),
+.root :global(.context-line-secondary) {
+  margin: 0;
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: oklch(0.38 0.07 149);
+}
+
+.root :global(.context-line-secondary) {
+  color: oklch(0.47 0.02 140);
+}
+
+.root :global(.block-grid) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 0.72rem;
+}
+
+.root :global(.block-card) {
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--paper-soft);
+  padding: 0.9rem;
+  display: grid;
+  gap: 0.45rem;
+  min-height: 13.8rem;
+}
+
+.root :global(.block-index) {
+  margin: 0;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: oklch(0.36 0.08 149);
+}
+
+.root :global(.block-card) h3 {
+  margin: 0;
+  font-size: 1.26rem;
+  line-height: 1.08;
+  color: oklch(0.27 0.03 147);
+}
+
+.root :global(.block-alt-title) {
+  margin: 0;
+  font-size: 0.78rem;
+  color: oklch(0.41 0.03 143);
+  line-height: 1.4;
+  padding-top: 0.15rem;
+  border-top: 1px dashed oklch(0.82 0.02 121 / 0.74);
+}
+
+.root :global(.block-summary) {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.58;
+  color: var(--ink-soft);
+}
+
+.root :global(.series-signoff) {
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--paper-soft);
+  padding: 0.9rem 1rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.root :global(.signoff-org),
+.root :global(.signoff-domain) {
+  margin: 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: oklch(0.36 0.07 149);
+}
+
+.root :global(.signoff-domain) {
+  color: oklch(0.49 0.02 140);
+}
+
+.root :global(.signoff-link) {
+  margin-top: 0.2rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  width: fit-content;
+  text-decoration: none;
+  color: oklch(0.33 0.08 149);
+  font-size: 0.79rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.root :global(.series-footnote) {
+  margin: 0;
+  border-top: 1px dashed oklch(0.81 0.02 120 / 0.86);
+  padding-top: 0.75rem;
+  font-size: 0.84rem;
+  letter-spacing: 0.01em;
+  color: oklch(0.44 0.02 140);
+}
+
+.root :global(.features-strip) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 0.72rem;
+}
+
+.root :global(.feature-tile) {
+  padding: 0.9rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.root :global(.feature-kicker) {
+  margin: 0;
+  font-size: 0.6rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: oklch(0.36 0.08 149);
+}
+
+.root :global(.feature-tile) h3,
+.root :global(.explorer-head) h2 {
+  margin: 0;
+  color: oklch(0.27 0.03 147);
+}
+
+.root :global(.feature-tile) h3 {
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+
+.root :global(.feature-tile) p,
+.root :global(.explorer-head) p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: var(--ink-soft);
+}
+
+.root :global(.country-explorer) {
+  gap: 0.72rem;
+}
+
+.root :global(.explorer-head) {
+  padding: clamp(1rem, 2vw, 1.45rem);
+  display: grid;
+  gap: 0.72rem;
+}
+
+.root :global(.explorer-kicker) {
+  margin: 0;
+  font-size: 0.58rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: oklch(0.37 0.09 149);
+}
+
+.root :global(.explorer-head) h2 {
+  line-height: 1.08;
+  font-size: clamp(1.7rem, 3.3vw, 2.7rem);
+  max-width: 21ch;
+}
+
+.root :global(.explorer-controls) {
+  padding: 0.86rem;
+  display: grid;
+  grid-template-columns: 1.3fr repeat(2, minmax(150px, 1fr));
+  gap: 0.62rem;
+}
+
+.root :global(.control-block) {
+  display: grid;
+  gap: 0.36rem;
+}
+
+.root :global(.control-block) span {
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: oklch(0.38 0.07 149);
+}
+
+.root :global(.control-block) input,
+.root :global(.control-block) select {
+  width: 100%;
+  min-height: 2.28rem;
+  border-radius: 0.65rem;
+  border: 1px solid oklch(0.8 0.02 121 / 0.84);
+  background: oklch(0.994 0.005 108 / 0.98);
+  padding: 0 0.72rem;
+  color: var(--ink);
+  font-size: 0.89rem;
+  outline: none;
+}
+
+.root :global(.control-block) input:focus,
+.root :global(.control-block) select:focus {
+  border-color: oklch(0.58 0.08 149 / 0.85);
+  box-shadow: 0 0 0 3px oklch(0.8 0.06 142 / 0.22);
+}
+
+.root :global(.explorer-count) {
+  margin: 0;
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: oklch(0.39 0.06 149);
+  padding: 0 0.2rem;
+}
+
+.root :global(.country-grid) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 0.72rem;
+}
+
+.root :global(.country-card) {
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: 180px 1fr;
+}
+
+.root :global(.country-image-wrap) {
+  position: relative;
+  display: block;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(
+      120% 80% at 14% 0%,
+      oklch(0.94 0.04 118 / 0.55),
+      transparent 65%
+    ),
+    oklch(0.985 0.007 109 / 0.98);
+}
+
+.root :global(.country-image-wrap) img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.root :global(.country-meta) {
+  padding: 0.85rem;
+  display: grid;
+  gap: 0.42rem;
+}
+
+.root :global(.country-san) {
+  margin: 0;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: oklch(0.37 0.08 149);
+}
+
+.root :global(.country-meta) h3 {
+  margin: 0;
+  color: oklch(0.28 0.03 146);
+  font-size: 1.2rem;
+  line-height: 1.05;
+}
+
+.root :global(.country-flower) {
+  margin: 0;
+  color: oklch(0.31 0.05 147);
+  font-size: 0.9rem;
+  display: grid;
+  gap: 0.14rem;
+}
+
+.root :global(.country-flower) span {
+  color: oklch(0.43 0.02 140);
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+}
+
+.root :global(.country-tagline) {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  line-height: 1.56;
+}
+
+.root :global(.country-footer) {
+  margin-top: 0.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.48rem;
+}
+
+.root :global(.conservation-pill) {
+  border-radius: 999px;
+  padding: 0.23rem 0.55rem;
+  border: 1px solid oklch(0.78 0.03 122 / 0.85);
+  background: oklch(0.994 0.005 109 / 0.96);
+  font-size: 0.67rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.root :global(.conservation-good) {
+  color: oklch(0.36 0.08 149);
+}
+
+.root :global(.conservation-vulnerable) {
+  color: oklch(0.52 0.1 84);
+}
+
+.root :global(.conservation-endangered) {
+  color: oklch(0.52 0.16 30);
+}
+
+.root :global(.country-link) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  color: oklch(0.34 0.08 149);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.root :global(.band-grid) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.72rem;
+}
+
+.root :global(.band-card) {
+  padding: 0.82rem;
+}
+
+.root :global(.band-topline) {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.root :global(.band-topline) h3 {
+  font-size: 1.02rem;
+  line-height: 1;
+}
+
+.root :global(.band-topline) p {
+  margin: 0;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+.root :global(.band-status) {
+  margin: 0.45rem 0 0;
+  font-size: 0.8rem;
+  color: oklch(0.35 0.05 149);
+  line-height: 1.5;
+}
+
+.root :global(.band-tags) {
+  margin-top: 0.56rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.34rem;
+}
+
+.root :global(.band-tag) {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid oklch(0.81 0.02 120 / 0.72);
+  border-radius: 999px;
+  padding: 0.2rem 0.52rem;
+  font-size: 0.69rem;
+  line-height: 1.2;
+  color: oklch(0.34 0.02 146);
+  background: oklch(0.991 0.009 108 / 0.95);
+  text-decoration: none;
+}
+
+.root :global(.band-tag-live) {
+  color: oklch(0.32 0.07 149);
+  border-color: oklch(0.71 0.045 149 / 0.75);
+}
+
+.root :global(.band-tag-more) {
+  color: oklch(0.46 0.02 139);
+}
+
+.root :global(.protocol-grid) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 0.72rem;
+}
+
+.root :global(.protocol-grid) article {
+  padding: 0.95rem;
+  display: grid;
+  gap: 0.46rem;
+}
+
+.root :global(.protocol-grid) span {
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 999px;
+  display: inline-grid;
+  place-items: center;
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: oklch(0.32 0.07 149);
+  border: 1px solid oklch(0.74 0.05 149 / 0.8);
+  background: oklch(0.988 0.01 109 / 0.95);
+}
+
+.root :global(.protocol-grid) h3 {
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.root :global(.protocol-grid) p {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+
+.root :global(.pending-shelf) {
+  padding: 0.9rem;
+  display: grid;
+  gap: 0.65rem;
+  background: oklch(0.98 0.015 108 / 0.9);
+}
+
+.root :global(.pending-shelf) h3 {
+  font-size: 1rem;
+}
+
+.root :global(.pending-tags) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.root :global(.pending-tags) span {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid oklch(0.81 0.02 120 / 0.75);
+  border-radius: 999px;
+  padding: 0.29rem 0.58rem;
+  font-size: 0.75rem;
+  color: oklch(0.35 0.03 146);
+  background: oklch(0.993 0.007 109 / 0.95);
+}
+
+.root :global(.archive-footer) {
+  margin-top: clamp(2rem, 5vw, 4rem);
+  border-top: 1px solid oklch(0.84 0.012 118);
+  padding-top: 1.1rem;
+}
+
+.root :global(.archive-footer) p {
+  margin: 0;
+  max-width: 70ch;
+  line-height: 1.62;
+  font-size: 0.86rem;
+  color: oklch(0.48 0.02 140);
+}
+
+.root :global(.fade-1),
+.root :global(.fade-2),
+.root :global(.fade-3),
+.root :global(.fade-4) {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: rise 760ms var(--ease-out-quint) forwards;
+}
+
+.root :global(.fade-2) {
+  animation-delay: 90ms;
+}
+
+.root :global(.fade-3) {
+  animation-delay: 160ms;
+}
+
+.root :global(.fade-4) {
+  animation-delay: 220ms;
+}
+
+@keyframes rise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1040px) {
+  .root :global(.archive-overview) {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .root :global(.archive-nav) {
+    padding: 0.72rem 0;
+  }
+
+  .root :global(.nav-primary) {
+    align-items: flex-start;
+  }
+
+  .root :global(.nav-brand) {
+    flex: 1;
+  }
+
+  .root :global(.nav-title-simple) {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+  }
+
+  .root :global(.overview-main) h2,
+.root :global(.series-head) h2,
+.root :global(.explorer-head) h2,
+.root :global(.atlas-head) h2,
+.root :global(.protocol-head) h2 {
+    font-size: clamp(1.45rem, 8vw, 2rem);
+  }
+
+  .root :global(.explorer-controls) {
+    grid-template-columns: 1fr;
+  }
+
+  .root :global(.block-card) {
+    min-height: auto;
+  }
+
+  .root :global(.block-card) h3 {
+    font-size: 1.14rem;
+  }
+
+  .root :global(.block-summary) {
+    font-size: 0.86rem;
+  }
+}
+
+@media (max-width: 540px) {
+  .root :global(.home-link) {
+    min-height: 2rem;
+    padding-inline: 0.52rem;
+  }
+
+  .root :global(.nav-title-simple) {
+    font-size: 0.7rem;
+  }
+
+  .root :global(.series-signoff),
+.root :global(.series-context),
+.root :global(.overview-main),
+.root :global(.overview-rail),
+.root :global(.explorer-head),
+.root :global(.explorer-controls),
+.root :global(.feature-tile),
+.root :global(.country-meta),
+.root :global(.atlas-head),
+.root :global(.protocol-head),
+.root :global(.pending-shelf),
+.root :global(.band-card),
+.root :global(.protocol-grid) article {
+    padding: 0.78rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root :global(.fade-1),
+.root :global(.fade-2),
+.root :global(.fade-3),
+.root :global(.fade-4) {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+
+  .root :global(.home-link),
+.root :global(.signoff-link) {
+    transition: none !important;
+  }
+}
+
+.loading {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: oklch(0.98 0.015 108);
+}
+
+.spinner {
+  width: 2rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid oklch(0.84 0.02 120);
+  border-top-color: oklch(0.47 0.11 152);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.root :global(.protocol-shell) { grid-template-columns: minmax(0, 1fr); }
+.root :global(.protocol-shell) :is(h2, h3, p) { overflow-wrap: anywhere; }

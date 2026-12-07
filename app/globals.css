@@ -581,7 +581,9 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @media (max-width: 380px) {
-  :root { --site-banner-height: 12rem; }
+  :root { --site-banner-height: 9rem; }
+  .wildfire-banner { padding-right: 6rem; }
+  .wildfire-banner__photo { width: 5.25rem; }
 }
 
 .pollinator-report-banner {
@@ -718,7 +720,8 @@ h1, h2, h3, h4, h5, h6 {
               transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.reveal.visible {
+.reveal.visible,
+.reveal:focus-within {
   opacity: 1;
   transform: translateY(0);
 }
@@ -835,10 +838,6 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-@media (max-width: 767px) {
-  .site-navigation { position: fixed; top: var(--header-banner-offset); background: #f8f5f0; }
-}
-
 :root[data-announcements-hidden="true"] .wildfire-banner,
 :root[data-announcements-hidden="true"] .pollinator-report-banner { visibility: hidden; pointer-events: none; }
 
@@ -847,4 +846,45 @@ h1, h2, h3, h4, h5, h6 {
 /* Keep homepage destinations below the fixed banners and navigation. */
 #story, #journey, #recent-events, #community, #contact {
   scroll-margin-top: calc(var(--header-banner-offset) + 6rem);
+}
+
+@media (max-width: 767px) {
+  :root { --header-banner-offset: 0px; }
+
+  .wildfire-banner,
+  .pollinator-report-banner {
+    position: relative;
+    top: auto;
+  }
+
+  :root[data-announcements-hidden="true"] .wildfire-banner,
+  :root[data-announcements-hidden="true"] .pollinator-report-banner {
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .site-navigation {
+    position: sticky;
+    top: 0;
+    background: #f8f5f0;
+  }
+
+  .hero-banner {
+    justify-content: flex-start;
+    padding-top: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .hero-content > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .animate-border-glow,
+  .hero-gradient-orb {
+    animation: none;
+  }
 }

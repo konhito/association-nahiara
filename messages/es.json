@@ -48,6 +48,7 @@
     }
   },
   "landing": {
+    "closeDialog": "Cerrar",
     "heroTitle": "Asociación Internacional para la Defensa de las Flores",
     "heroSubtitle": "Proveneya & Nahiara",
     "heroTagline": "Donde florece la humanidad, renace la naturaleza.",
@@ -574,6 +575,9 @@
     }
   },
   "submitArtwork": {
+    "invalidFile": "Elige un archivo JPG, PNG o PDF de hasta 10 MB.",
+    "acceptance": "He leído y acepto la",
+    "privacyLink": "Política de privacidad",
     "back": "Volver",
     "eventLink": "Pagina del evento",
     "eyebrow": "Convocatoria global de obras",

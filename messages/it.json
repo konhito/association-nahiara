@@ -1,5 +1,6 @@
 {
   "landing": {
+    "closeDialog": "Chiudi",
     "heroTitle": "Associazione Internazionale per la Difesa dei Fiori",
     "heroSubtitle": "Proveneya & Nahiara",
     "heroTagline": "Dove l'umanità fiorisce, la natura rinasce.",
@@ -263,6 +264,9 @@
     }
   },
   "submitArtwork": {
+    "invalidFile": "Scegli un file JPG, PNG o PDF di massimo 10 MB.",
+    "acceptance": "Ho letto e accetto la",
+    "privacyLink": "politica sulla privacy",
     "back": "Indietro",
     "eventLink": "Pagina dell'evento",
     "eyebrow": "Invito globale alle opere",

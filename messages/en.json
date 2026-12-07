@@ -48,6 +48,7 @@
     }
   },
   "landing": {
+    "closeDialog": "Close",
     "heroTitle": "International Association for the Defense of Flowers",
     "heroSubtitle": "Proveneya & Nahiara",
     "heroTagline": "Where humanity blooms, nature is reborn.",

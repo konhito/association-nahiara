@@ -1,5 +1,6 @@
 {
   "landing": {
+    "closeDialog": "关闭",
     "heroTitle": "国际花卉保护协会",
     "heroSubtitle": "Proveneya & Nahiara",
     "heroTagline": "人性盛开之处，自然重生。",
@@ -263,6 +264,9 @@
     }
   },
   "submitArtwork": {
+    "invalidFile": "请选择不超过 10 MB 的 JPG、PNG 或 PDF 文件。",
+    "acceptance": "我已阅读并同意",
+    "privacyLink": "隐私政策",
     "back": "返回",
     "eventLink": "活动页面",
     "eyebrow": "全球作品征集",

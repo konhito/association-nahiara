@@ -9,10 +9,41 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
+import styles from "./horizon-hero-section.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export const Component = () => {
+const heroSlides = {
+  en: [
+    {
+      title: "FLOWER ARCHIVE",
+      line1: "International Association for the Defense of Flowers",
+      line2: "",
+    },
+    {
+      title: "195 COUNTRIES",
+      line1: "Each dossier connects culture, botany, and conservation,",
+      line2: "across one global ledger",
+    },
+    {
+      title: "NEW DOSSIERS",
+      line1: "Scroll to explore published profiles and upcoming entries,",
+      line2: "updated as the archive grows week by week",
+    },
+  ],
+  es: [
+    { title: "ARCHIVO FLORAL", line1: "Asociación Internacional en Defensa de las Flores", line2: "" },
+    { title: "195 PAÍSES", line1: "Cada ficha reúne cultura, botánica y conservación", line2: "en un archivo mundial" },
+    { title: "NUEVAS FICHAS", line1: "Explora los perfiles publicados y las próximas incorporaciones", line2: "a medida que crece el archivo" },
+  ],
+  de: [
+    { title: "BLUMENARCHIV", line1: "Internationale Vereinigung zum Schutz der Blumen", line2: "" },
+    { title: "195 LÄNDER", line1: "Jedes Dossier verbindet Kultur, Botanik und Naturschutz", line2: "in einem weltweiten Archiv" },
+    { title: "NEUE DOSSIERS", line1: "Entdecken Sie veröffentlichte und geplante Profile", line2: "während das Archiv weiter wächst" },
+  ],
+};
+
+export const Component = ({ locale = "en" }: { locale?: "en" | "es" | "de" }) => {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
   const titleRef = useRef(null);
@@ -29,7 +60,9 @@ export const Component = () => {
     blend: 0,
   });
   const [isReady, setIsReady] = useState(false);
-  const totalSections = 3;
+  const [allowMotion, setAllowMotion] = useState(false);
+  const sections = heroSlides[locale] || heroSlides.en;
+  const totalSections = sections.length;
 
   const threeRefs = useRef({
     scene: null,
@@ -51,26 +84,18 @@ export const Component = () => {
     refs.locations = locations;
   };
 
-  const sections = [
-    {
-      title: "FLOWER ARCHIVE",
-      line1: "International Association for the Defense of Flowers",
-      line2: "",
-    },
-    {
-      title: "195 COUNTRIES",
-      line1: "Each dossier connects culture, botany, and conservation,",
-      line2: "across one global ledger",
-    },
-    {
-      title: "NEW DOSSIERS",
-      line1: "Scroll to explore published profiles and upcoming entries,",
-      line2: "updated as the archive grows week by week",
-    },
-  ];
-
-  // Initialize Three.js
   useEffect(() => {
+    const motion = window.matchMedia("(min-width: 640px) and (prefers-reduced-motion: no-preference)");
+    const update = () => setAllowMotion(motion.matches);
+    update();
+    motion.addEventListener("change", update);
+    return () => motion.removeEventListener("change", update);
+  }, []);
+
+  // The static layout remains available on smaller screens and without WebGL.
+  useEffect(() => {
+    if (!allowMotion) return;
+    const container = containerRef.current;
     const initThree = () => {
       const { current: refs } = threeRefs;
 
@@ -81,7 +106,7 @@ export const Component = () => {
       // Camera
       refs.camera = new THREE.PerspectiveCamera(
         75,
-        window.innerWidth / window.innerHeight,
+        container.clientWidth / container.clientHeight,
         0.1,
         2000,
       );
@@ -94,7 +119,7 @@ export const Component = () => {
         antialias: true,
         alpha: true,
       });
-      refs.renderer.setSize(window.innerWidth, window.innerHeight);
+      refs.renderer.setSize(container.clientWidth, container.clientHeight, false);
       refs.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       refs.renderer.toneMapping = THREE.ACESFilmicToneMapping;
       refs.renderer.toneMappingExposure = 0.56;
@@ -105,7 +130,7 @@ export const Component = () => {
       refs.composer.addPass(renderPass);
 
       const bloomPass = new UnrealBloomPass(
-        new THREE.Vector2(window.innerWidth, window.innerHeight),
+        new THREE.Vector2(container.clientWidth, container.clientHeight),
         0.8,
         0.4,
         0.85,
@@ -419,20 +444,26 @@ export const Component = () => {
       }
     };
 
-    initThree();
+    try {
+      initThree();
+    } catch {
+      // The archive remains readable when the rendering context is unavailable.
+      return;
+    }
 
     // Handle resize
     const handleResize = () => {
       const { current: refs } = threeRefs;
       if (refs.camera && refs.renderer && refs.composer) {
-        refs.camera.aspect = window.innerWidth / window.innerHeight;
+        refs.camera.aspect = container.clientWidth / container.clientHeight;
         refs.camera.updateProjectionMatrix();
-        refs.renderer.setSize(window.innerWidth, window.innerHeight);
-        refs.composer.setSize(window.innerWidth, window.innerHeight);
+        refs.renderer.setSize(container.clientWidth, container.clientHeight, false);
+        refs.composer.setSize(container.clientWidth, container.clientHeight);
       }
     };
 
-    window.addEventListener("resize", handleResize);
+    const observer = new ResizeObserver(handleResize);
+    observer.observe(container);
 
     // Cleanup
     return () => {
@@ -442,7 +473,7 @@ export const Component = () => {
         cancelAnimationFrame(refs.animationId);
       }
 
-      window.removeEventListener("resize", handleResize);
+      observer.disconnect();
 
       // Dispose Three.js resources
       refs.stars.forEach((starField) => {
@@ -460,11 +491,15 @@ export const Component = () => {
         refs.nebula.material.dispose();
       }
 
-      if (refs.renderer) {
-        refs.renderer.dispose();
-      }
+      refs.composer?.dispose();
+      refs.renderer?.dispose();
+      refs.stars = [];
+      refs.mountains = [];
+      refs.nebula = null;
+      setIsReady(false);
+      setHeroStep({ progress: 0, index: 0, blend: 0 });
     };
-  }, []);
+  }, [allowMotion]);
 
   // GSAP Animations - Run after component is ready
   useEffect(() => {
@@ -630,65 +665,66 @@ export const Component = () => {
   }, [isReady, totalSections]);
 
   return (
-    <div ref={containerRef} className="hero-container cosmos-style">
-      <canvas ref={canvasRef} className="hero-canvas" />
-      <div className="hero-overlay" aria-hidden />
+    <div ref={containerRef} className={isReady ? styles["hero-container"] : `${styles["hero-container"]} ${styles["is-static"]}`}>
+      <canvas ref={canvasRef} className={styles["hero-canvas"]} aria-hidden="true" />
+      <div className={styles["hero-overlay"]} aria-hidden />
       {/* Side menu */}
-      <div ref={menuRef} className="side-menu" style={{ visibility: "hidden" }}>
-        <div className="menu-icon">
+      <div ref={menuRef} className={styles["side-menu"]} style={{ visibility: "hidden" }}>
+        <div className={styles["menu-icon"]}>
           <span></span>
           <span></span>
           <span></span>
         </div>
-        <div className="vertical-text">SPACE</div>
+        <div className={styles["vertical-text"]}>SPACE</div>
       </div>
       {/* Main content */}
-      <div className="hero-content cosmos-content">
-        <div className="text-stage">
+      <div className={styles["hero-content"]}>
+        <div className={styles["text-stage"]}>
           {(() => {
             const exitPhase = Math.min(heroStep.blend / 0.58, 1);
             const enterPhase = Math.max((heroStep.blend - 0.58) / 0.42, 0);
             return (
               <>
                 <div
-                  className="text-block text-current"
+                  className={styles["text-block"]}
                   style={{
                     transform: `translate(-50%, calc(-50% - ${exitPhase * 34}vh))`,
                     opacity: 1 - exitPhase * 0.92,
                   }}
                 >
-                  <h1 ref={titleRef} className="hero-title">
+                  <h1 ref={titleRef} className={styles["hero-title"]}>
                     {sections[heroStep.index]?.title}
                   </h1>
                   <div
                     ref={subtitleRef}
-                    className="hero-subtitle cosmos-subtitle"
+                    className={styles["hero-subtitle"]}
                   >
-                    <p className="subtitle-line">
+                    <p className={styles["subtitle-line"]}>
                       {sections[heroStep.index]?.line1}
                     </p>
-                    <p className="subtitle-line">
+                    <p className={styles["subtitle-line"]}>
                       {sections[heroStep.index]?.line2}
                     </p>
                   </div>
                 </div>
 
-                {heroStep.index < sections.length - 1 && (
+                {isReady && heroStep.index < sections.length - 1 && (
                   <div
-                    className="text-block text-next"
+                    className={styles["text-block"]}
+                    aria-hidden="true"
                     style={{
                       transform: `translate(-50%, calc(-50% + ${(1 - enterPhase) * 34}vh))`,
                       opacity: enterPhase * 0.98,
                     }}
                   >
-                    <h1 className="hero-title">
+                    <p className={styles["hero-title"]}>
                       {sections[heroStep.index + 1]?.title}
-                    </h1>
-                    <div className="hero-subtitle cosmos-subtitle">
-                      <p className="subtitle-line">
+                    </p>
+                    <div className={styles["hero-subtitle"]}>
+                      <p className={styles["subtitle-line"]}>
                         {sections[heroStep.index + 1]?.line1}
                       </p>
-                      <p className="subtitle-line">
+                      <p className={styles["subtitle-line"]}>
                         {sections[heroStep.index + 1]?.line2}
                       </p>
                     </div>
@@ -702,222 +738,23 @@ export const Component = () => {
       {/* Scroll progress indicator */}
       <div
         ref={scrollProgressRef}
-        className="scroll-progress"
+        className={styles["scroll-progress"]}
         style={{ visibility: "hidden" }}
       >
-        <div className="scroll-text">SCROLL</div>
-        <div className="progress-track">
+        <div className={styles["scroll-text"]}>SCROLL</div>
+        <div className={styles["progress-track"]}>
           <div
-            className="progress-fill"
+            className={styles["progress-fill"]}
             style={{ width: `${heroStep.progress * 100}%` }}
           />
         </div>
-        <div className="section-counter">
+        <div className={styles["section-counter"]}>
           {String(heroStep.index + 1).padStart(2, "0")} /{" "}
           {String(totalSections).padStart(2, "0")}
         </div>
       </div>
 
-      <style jsx>{`
-        .hero-container {
-          --title-size: clamp(2rem, 6.2vw, 5.2rem);
-          --subtitle-size: clamp(1rem, 1.35vw, 1.32rem);
-          --title-leading: 1.04;
-          --body-leading: 1.66;
-          position: relative;
-          height: 100dvh;
-          min-height: 100dvh;
-          overflow: hidden;
-          background:
-            radial-gradient(
-              55% 55% at 50% 34%,
-              rgba(100, 208, 130, 0.17) 0%,
-              rgba(100, 208, 130, 0.05) 42%,
-              rgba(0, 0, 0, 0) 72%
-            ),
-            radial-gradient(
-              90% 120% at 50% 0%,
-              rgba(10, 28, 19, 0.55) 0%,
-              rgba(7, 16, 11, 0.84) 50%,
-              #040805 100%
-            );
-        }
 
-        .hero-canvas {
-          position: absolute;
-          inset: 0;
-          width: 100%;
-          height: 100%;
-          display: block;
-        }
-
-        .hero-overlay {
-          position: absolute;
-          inset: 0;
-          z-index: 1;
-          background:
-            radial-gradient(
-              70% 55% at 50% 34%,
-              rgba(138, 226, 150, 0.1) 0%,
-              rgba(138, 226, 150, 0.02) 48%,
-              rgba(138, 226, 150, 0) 78%
-            ),
-            linear-gradient(
-              180deg,
-              rgba(3, 4, 12, 0.45) 0%,
-              rgba(3, 4, 12, 0.45) 100%
-            );
-          pointer-events: none;
-          box-shadow: inset 0 0 120px rgba(67, 193, 116, 0.1);
-        }
-
-        .hero-content {
-          position: relative;
-          z-index: 2;
-          min-height: 100%;
-          display: grid;
-          place-content: center;
-          justify-items: center;
-          text-align: center;
-          padding: 2rem 1.25rem;
-          width: 100%;
-        }
-
-        .text-stage {
-          position: relative;
-          width: min(94vw, 1200px);
-          height: 100dvh;
-          overflow: hidden;
-        }
-
-        .text-block {
-          position: absolute;
-          left: 50%;
-          top: 50%;
-          width: 100%;
-          height: fit-content;
-          display: grid;
-          place-content: center;
-          justify-items: center;
-          will-change: transform, opacity;
-          pointer-events: none;
-        }
-
-        .hero-title {
-          margin: 0;
-          width: 100%;
-          text-align: center;
-          color: #8fe08f;
-          font-size: var(--title-size);
-          font-weight: 700;
-          letter-spacing: 0.015em;
-          line-height: var(--title-leading);
-          text-transform: uppercase;
-          text-wrap: balance;
-          font-kerning: normal;
-          font-family:
-            "Cinzel", "Cormorant Garamond", Georgia, "Times New Roman", serif;
-          text-shadow:
-            0 0 6px rgba(255, 255, 255, 0.35),
-            0 0 16px rgba(92, 222, 118, 0.45);
-        }
-
-        .hero-subtitle {
-          margin-top: 2.5rem;
-          max-width: 62ch;
-          margin-inline: auto;
-          width: min(92vw, 860px);
-          text-align: center;
-        }
-
-        .subtitle-line {
-          margin: 0.55rem 0;
-          color: rgba(245, 247, 255, 0.86);
-          font-size: var(--subtitle-size);
-          font-weight: 400;
-          line-height: var(--body-leading);
-          font-family: "Source Sans 3", "Inter", "Segoe UI", sans-serif;
-          letter-spacing: 0.002em;
-          text-wrap: pretty;
-          font-kerning: normal;
-          text-shadow: 0 0 12px rgba(255, 255, 255, 0.16);
-        }
-
-        .side-menu {
-          position: absolute;
-          left: 1rem;
-          top: 50%;
-          transform: translateY(-50%);
-          z-index: 3;
-          color: #d7f4d7;
-          display: grid;
-          gap: 0.75rem;
-        }
-
-        .menu-icon {
-          display: grid;
-          gap: 0.25rem;
-        }
-
-        .menu-icon span {
-          width: 20px;
-          height: 2px;
-          background: currentColor;
-          border-radius: 99px;
-        }
-
-        .vertical-text {
-          writing-mode: vertical-rl;
-          text-orientation: mixed;
-          letter-spacing: 0.2em;
-          font-size: 0.65rem;
-        }
-
-        .scroll-progress {
-          position: absolute;
-          left: 50%;
-          bottom: 1.1rem;
-          transform: translateX(-50%);
-          z-index: 3;
-          width: min(520px, calc(100% - 2rem));
-          color: #d5f0d5;
-        }
-
-        .scroll-text {
-          font-size: 0.7rem;
-          letter-spacing: 0.18em;
-          text-align: center;
-          margin-bottom: 0.4rem;
-        }
-
-        .progress-track {
-          width: 100%;
-          height: 4px;
-          border-radius: 99px;
-          background: rgba(183, 236, 191, 0.28);
-          overflow: hidden;
-        }
-
-        .progress-fill {
-          height: 100%;
-          background: linear-gradient(
-            90deg,
-            #63c77f 0%,
-            #5abf65 52%,
-            #d5f2cf 100%
-          );
-          box-shadow:
-            0 0 10px rgba(109, 221, 133, 0.45),
-            0 0 18px rgba(72, 187, 98, 0.35);
-        }
-
-        .section-counter {
-          margin-top: 0.5rem;
-          text-align: center;
-          letter-spacing: 0.08em;
-          font-size: 0.72rem;
-        }
-      `}</style>
     </div>
   );
 };

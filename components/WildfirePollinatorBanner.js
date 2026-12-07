@@ -28,7 +28,7 @@ export default function WildfirePollinatorBanner() {
     : "Wildfires and pollinators worldwide · November 2026 update.";
 
   return (
-    <section className="wildfire-banner" aria-label={message}>
+    <section className="wildfire-banner" lang={locale === "es" ? "es" : "en"} aria-label={message}>
       <div className="wildfire-banner__copy">
         <p className="wildfire-banner__meta">Proveneya &amp; Nahiara · {content.date}</p>
         <p>{message} <span className="wildfire-banner__report-links"><a href="/reports/wildfires-and-pollinators-worldwide-2026.pdf" target="_blank" rel="noreferrer">{locale === "es" ? "Informe PDF" : "PDF report"}</a> · <a href="/reports/wildfires-and-pollinators-worldwide-2026.docx" download>Word</a></span></p>

@@ -269,7 +269,7 @@ function EventStory({ t }) {
   );
 }
 
-function ArtworkSection({ t }) {
+function ArtworkSection({ t, locale }) {
   return (
     <section className="mx-auto max-w-7xl overflow-hidden px-4 pb-12 md:px-6 md:pb-16">
       <div className="border-y border-[#d6c7a1] py-7 sm:py-8 lg:py-10">
@@ -292,11 +292,12 @@ function ArtworkSection({ t }) {
 
         <MobileInteractiveCarousel
           showcaseClassName="guardianes-art-showcase relative mt-6 rounded-xl bg-[#0f3028] px-0 py-4 shadow-[0_0_0_1px_rgba(184,138,50,0.24),0_18px_42px_-34px_rgba(7,44,38,0.9)] sm:mt-8 sm:rounded-2xl sm:py-5"
-          trackClassName="guardianes-art-track flex w-max gap-4 pr-4"
+          trackClassName="relative flex w-max items-stretch gap-4"
+          locale={locale}
           items={ARTWORKS}
           renderCard={(artwork, index) => (
             <figure
-              className="flex h-[38rem] w-[82vw] shrink-0 flex-col overflow-hidden rounded-lg border border-[#b88a32] bg-[#12392f] sm:h-[40rem] sm:w-[70vw] md:h-[42rem] md:w-[42vw] lg:h-[44rem] lg:w-[calc((74rem-2rem)/3)]"
+              className="flex h-full w-[82vw] shrink-0 flex-col overflow-hidden rounded-lg border border-[#b88a32] bg-[#12392f] sm:w-[70vw] md:w-[42vw] lg:w-[calc((74rem-2rem)/3)]"
             >
               <div className="flex items-start justify-between gap-3 border-b border-[#c99f4f]/45 bg-[#102f28] px-3 py-3 text-[#f8f2df] sm:gap-4 sm:px-4 md:px-5">
                 <div>
@@ -330,14 +331,14 @@ function ArtworkSection({ t }) {
                         height={1200}
                         unoptimized
                         sizes="(max-width: 640px) 82vw, (max-width: 768px) 70vw, (max-width: 1024px) 42vw, 410px"
-                        className="h-[14.5rem] w-full rounded-[2px] object-cover sm:h-[16rem] md:h-[18rem]"
-                        loading={index < 6 ? "eager" : "lazy"}
+                        className="h-[14.5rem] w-full rounded-[2px] bg-[#f7efd9] object-contain sm:h-[16rem] md:h-[18rem]"
+                        loading="lazy"
                       />
                     </div>
                   </div>
                 </div>
 
-                <figcaption className="min-h-0 flex-1 overflow-y-auto bg-white px-3 pb-4 pt-3 sm:px-4 md:px-5">
+                <figcaption className="flex-1 bg-white px-3 pb-4 pt-3 sm:px-4 md:px-5">
                   <p className="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-[#8a6420]">
                     {t("guardianes2026.artwork.work")} {artwork.number}
                   </p>
@@ -474,7 +475,7 @@ function InstitutionalClose({ t }) {
 }
 
 function GuardianesContent() {
-  const { t, isLoading } = useTranslation();
+  const { t, locale, isLoading } = useTranslation();
 
   if (isLoading) return <LoadingScreen />;
 
@@ -483,7 +484,7 @@ function GuardianesContent() {
       <Hero t={t} />
       <EventStory t={t} />
       <EventPhotoSection t={t} />
-      <ArtworkSection t={t} />
+      <ArtworkSection t={t} locale={locale} />
       <InstitutionalClose t={t} />
     </main>
   );

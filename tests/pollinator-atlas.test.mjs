@@ -69,9 +69,18 @@ assert.match(atlas, /Murciélago longirostro menor/);
 assert.doesNotMatch(atlas, /Murciélago hocicudo menor/);
 assert.match(database, /Murciélago longirostro menor/);
 assert.doesNotMatch(database, /Murciélago hocicudo menor/);
-assert.match(wildfireBanner, /295,720 ha burned/);
-assert.match(wildfireBanner, /647,375 ha burned/);
-assert.match(wildfireBanner, /Africa accounts for 55%/);
+const wildfireUpdates = JSON.parse(wildfireBanner);
+const updateIds = ["world-gwis", "spain-miteco", "eu-effis", "indonesia-nusantara"];
+for (const update of Object.values(wildfireUpdates)) {
+  assert.ok(update.date.trim());
+  assert.ok(update.sources.trim());
+  const figures = update.groups.flatMap(group => group.items);
+  assert.deepEqual(figures.map(item => item.id), updateIds);
+  for (const figure of figures) {
+    assert.ok(figure.text.trim());
+    assert.equal(new URL(figure.href).protocol, "https:");
+  }
+}
 assert.match(homepage, /href: "\/pollinator-corridor"/);
 assert.match(sitemap, /'\/pollinator-corridor'/);
 assert.doesNotMatch(sitemap, /pollinator-corrdor/);

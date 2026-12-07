@@ -182,7 +182,9 @@ function CountryModelViewer({ modelUrls, title }) {
 
         renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        renderer.setSize(mount.clientWidth, mount.clientHeight);
+        renderer.setSize(mount.clientWidth, mount.clientHeight, false);
+        renderer.domElement.style.width = "100%";
+        renderer.domElement.style.height = "100%";
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = 1.05;
@@ -192,7 +194,8 @@ function CountryModelViewer({ modelUrls, title }) {
         controls = new OrbitControls(camera, renderer.domElement);
         controls.enableDamping = true;
         controls.enablePan = false;
-        controls.autoRotate = true;
+        controls.autoRotate = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        renderer.domElement.style.touchAction = "pan-y";
         controls.autoRotateSpeed = 0.8;
         controls.minDistance = 1.8;
         controls.maxDistance = 6;
@@ -273,7 +276,7 @@ function CountryModelViewer({ modelUrls, title }) {
           const mount = mountRef.current;
           camera.aspect = mount.clientWidth / mount.clientHeight;
           camera.updateProjectionMatrix();
-          renderer.setSize(mount.clientWidth, mount.clientHeight);
+          renderer.setSize(mount.clientWidth, mount.clientHeight, false);
         };
         window.addEventListener("resize", onResize);
         cleanupFns.push(() => window.removeEventListener("resize", onResize));
@@ -317,7 +320,7 @@ function CountryModelViewer({ modelUrls, title }) {
         <div style={{ padding: '0.8rem 1rem 1rem', borderTop: '1px solid #efefef' }}>
           <p style={{ margin: 0, fontSize: '0.8rem', color: '#7a7a7a' }}>
             {modelState === "loading"
-              ? "Loading GLB model from AWS..."
+              ? "Loading the 3D model…"
               : "3D model unavailable for this country right now."}
           </p>
         </div>
@@ -370,7 +373,7 @@ function ProfileContent() {
         background: 'rgba(255,255,255,0.95)', backdropFilter: 'blur(12px)',
         borderBottom: '1px solid #e5e5e5',
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-        padding: '0 2rem', height: '3.25rem',
+        padding: '0 clamp(1rem, 4vw, 2rem)', minHeight: '3.25rem', gap: '1rem', flexWrap: 'wrap',
       }}>
         <Link href="/archive" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.8125rem', color: '#666', textDecoration: 'none', fontWeight: 500 }}>
           <ArrowLeft size={13} strokeWidth={2} /> The Flower Archive
@@ -380,7 +383,7 @@ function ProfileContent() {
         </span>
       </nav>
 
-      <div style={{ maxWidth: '48rem', margin: '0 auto', padding: '0 2rem' }}>
+      <div style={{ maxWidth: '48rem', margin: '0 auto', padding: '0 clamp(1rem, 4vw, 2rem)' }}>
 
         {/* Header */}
         <header style={{ padding: '4rem 0 3rem', borderBottom: '1px solid #111' }}>
@@ -401,30 +404,28 @@ function ProfileContent() {
         {modelUrls.length > 0 && <CountryModelViewer modelUrls={modelUrls} title={`${name} · ${flower}`} />}
 
         {/* Meta row */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', borderBottom: '1px solid #e5e5e5', marginBottom: '3rem' }}>
+        <dl className="mb-12 grid grid-cols-1 divide-y divide-neutral-200 border-b border-neutral-200 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {[
             { label: 'Conservation', value: cs.label, color: cs.color },
             { label: 'Declaration', value: declaration },
             { label: 'SAN Code', value: c.san, mono: true },
           ].map(({ label, value, color, mono }) => (
-            <div key={label} style={{ padding: '1.5rem 0', borderRight: '1px solid #e5e5e5', paddingRight: '1.5rem', marginRight: '1.5rem', ':last-child': { border: 'none' } }}>
-              <p style={{ fontSize: '0.6125rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#bbb', marginBottom: '0.4rem' }}>{label}</p>
-              <p style={{ fontSize: '0.875rem', fontWeight: 600, color: color || '#111', fontFamily: mono ? 'monospace' : 'inherit', lineHeight: 1.4 }}>{value}</p>
+            <div key={label} className="min-w-0 py-4 sm:px-4 sm:first:pl-0">
+              <dt className="mb-1 text-xs font-semibold text-neutral-600">{label}</dt>
+              <dd className="break-words text-sm font-semibold leading-snug" style={{ color: color || '#111', fontFamily: mono ? 'monospace' : 'inherit' }}>{value}</dd>
             </div>
           ))}
-        </div>
+        </dl>
 
         {/* Three-language names */}
         <section style={{ marginBottom: '3rem' }}>
-          <p style={{ fontSize: '0.6125rem', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#bbb', marginBottom: '1rem' }}>
-            Country name — ES / EN / DE
-          </p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0', border: '1px solid #e5e5e5' }}>
-            {['es', 'en', 'de'].map((l, i) => (
-              <div key={l} style={{ padding: '1.25rem', borderRight: i < 2 ? '1px solid #e5e5e5' : 'none' }}>
-                <p style={{ fontSize: '0.625rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#ccc', marginBottom: '0.4rem' }}>{l.toUpperCase()}</p>
-                <p style={{ fontWeight: 600, fontSize: '0.9375rem', marginBottom: '0.1rem' }}>{c.name[l]}</p>
-                <p style={{ fontSize: '0.8125rem', color: '#777' }}>{c.flower[l]}</p>
+          <h2 className="mb-4 text-sm font-semibold text-neutral-700">Country and flower names</h2>
+          <div className="grid grid-cols-1 divide-y divide-neutral-200 border border-neutral-200 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            {['es', 'en', 'de'].map((l) => (
+              <div key={l} lang={l} className="min-w-0 break-words p-4">
+                <p className="mb-1 text-xs font-semibold text-neutral-600">{l.toUpperCase()}</p>
+                <p className="mb-0.5 text-[0.9375rem] font-semibold">{c.name[l]}</p>
+                <p className="text-sm text-neutral-600">{c.flower[l]}</p>
               </div>
             ))}
           </div>
@@ -433,11 +434,9 @@ function ProfileContent() {
         {/* History */}
         {history && (
           <section style={{ marginBottom: '3rem' }}>
-            <p style={{ fontSize: '0.6125rem', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#bbb', marginBottom: '1.5rem' }}>
-              Flower History
-            </p>
+            <h2 className="mb-4 text-sm font-semibold text-neutral-700">Flower History</h2>
             <p style={{ fontSize: '1.0625rem', lineHeight: 1.8, color: '#222' }}>{history}</p>
-            <p style={{ fontSize: '0.75rem', color: '#ccc', marginTop: '2rem', paddingTop: '1.5rem', borderTop: '1px solid #f0f0f0' }}>
+            <p style={{ fontSize: '0.75rem', color: '#666', marginTop: '2rem', paddingTop: '1.5rem', borderTop: '1px solid #f0f0f0' }}>
               Editorial text · Nur Hosen · Asociación Internacional en Defensa de las Flores
             </p>
           </section>
@@ -445,10 +444,8 @@ function ProfileContent() {
 
         {/* Philatelic */}
         <section style={{ marginBottom: '3rem', padding: '2rem', background: '#fafafa', border: '1px dashed #e0e0e0' }}>
-          <p style={{ fontSize: '0.6125rem', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#bbb', marginBottom: '0.75rem' }}>
-            Philatelic Stamp
-          </p>
-          <p style={{ fontSize: '0.875rem', color: '#aaa', lineHeight: 1.6 }}>
+          <h2 className="mb-3 text-sm font-semibold text-neutral-700">Philatelic Stamp</h2>
+          <p style={{ fontSize: '0.875rem', color: '#666', lineHeight: 1.6 }}>
             Image pending rights verification. Only public domain or licensed stamps are published in The Flower Archive.
           </p>
         </section>
@@ -458,13 +455,13 @@ function ProfileContent() {
           <section style={{ marginBottom: '4rem', display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
             {c.series && (
               <div style={{ padding: '1rem 1.5rem', border: '1px solid #e5e5e5', fontSize: '0.8125rem' }}>
-                <p style={{ fontSize: '0.6125rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#bbb', marginBottom: '0.25rem' }}>Card Game</p>
+                <p style={{ fontSize: '0.6125rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#666', marginBottom: '0.25rem' }}>Card Game</p>
                 <p style={{ fontWeight: 600, color: '#111' }}>Series {c.series}</p>
               </div>
             )}
             {c.volume && (
               <div style={{ padding: '1rem 1.5rem', border: '1px solid #e5e5e5', fontSize: '0.8125rem' }}>
-                <p style={{ fontSize: '0.6125rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#bbb', marginBottom: '0.25rem' }}>Book</p>
+                <p style={{ fontSize: '0.6125rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#666', marginBottom: '0.25rem' }}>Book</p>
                 <p style={{ fontWeight: 600, color: '#111' }}>Volume {c.volume}</p>
               </div>
             )}

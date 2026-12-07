@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -13,6 +13,9 @@ import {
 } from "lucide-react";
 import { useTranslation } from "../../lib/useTranslation";
 import { getUploadPresignedUrl } from "../actions/upload";
+
+const MAX_FILE_SIZE = 10 * 1024 * 1024;
+const ARTWORK_TYPES = ["image/jpeg", "image/png", "application/pdf"];
 
 const fallbackCopy = {
   back: "Back",
@@ -37,6 +40,9 @@ const fallbackCopy = {
   success: "Artwork received successfully!",
   galleryCta: "View Global Gallery",
   error: "An error occurred while uploading.",
+  invalidFile: "Choose a JPG, PNG or PDF no larger than 10 MB.",
+  acceptance: "I have read and accept the",
+  privacyLink: "Privacy Policy",
 };
 
 export default function SubmitArtworkPage() {
@@ -50,7 +56,7 @@ export default function SubmitArtworkPage() {
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
   const [status, setStatus] = useState("idle");
   const [uploadProgress, setUploadProgress] = useState(0);
-  const fileInputRef = useRef(null);
+  const [fileError, setFileError] = useState(false);
 
   const copy = (key) => {
     const translationKey = `submitArtwork.${key}`;
@@ -75,21 +81,17 @@ export default function SubmitArtworkPage() {
     );
   }
 
-  const handleFileChange = (event) => {
-    if (event.target.files?.[0]) {
-      setFile(event.target.files[0]);
-    }
-  };
-
-  const handleDragOver = (event) => {
-    event.preventDefault();
+  const selectFile = (candidate) => {
+    if (!candidate) return;
+    const valid = candidate.size > 0 && candidate.size <= MAX_FILE_SIZE && ARTWORK_TYPES.includes(candidate.type);
+    setFile(valid ? candidate : null);
+    setFileError(!valid);
+    if (status === "error") setStatus("idle");
   };
 
   const handleDrop = (event) => {
     event.preventDefault();
-    if (event.dataTransfer.files?.[0]) {
-      setFile(event.dataTransfer.files[0]);
-    }
+    selectFile(event.dataTransfer.files?.[0]);
   };
 
   const handleSubmit = async (event) => {
@@ -204,11 +206,13 @@ export default function SubmitArtworkPage() {
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                 <div>
-                  <label className="mb-2 block text-sm font-semibold text-slate-700">
+                  <label htmlFor="artwork-name" className="mb-2 block text-sm font-semibold text-slate-700">
                     {copy("nameLabel")} <span className="text-rose-500">*</span>
                   </label>
                   <input
                     type="text"
+                    id="artwork-name"
+                    autoComplete="name"
                     required
                     value={name}
                     onChange={(event) => setName(event.target.value)}
@@ -217,11 +221,13 @@ export default function SubmitArtworkPage() {
                   />
                 </div>
                 <div>
-                  <label className="mb-2 block text-sm font-semibold text-slate-700">
+                  <label htmlFor="artwork-country" className="mb-2 block text-sm font-semibold text-slate-700">
                     {copy("countryLabel")} <span className="text-rose-500">*</span>
                   </label>
                   <input
                     type="text"
+                    id="artwork-country"
+                    autoComplete="country-name"
                     required
                     value={country}
                     onChange={(event) => setCountry(event.target.value)}
@@ -232,10 +238,11 @@ export default function SubmitArtworkPage() {
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-semibold text-slate-700">
+                <label htmlFor="artwork-message" className="mb-2 block text-sm font-semibold text-slate-700">
                   {copy("messageLabel")}
                 </label>
                 <textarea
+                  id="artwork-message"
                   rows={3}
                   value={message}
                   onChange={(event) => setMessage(event.target.value)}
@@ -244,60 +251,50 @@ export default function SubmitArtworkPage() {
                 />
               </div>
 
-              <div
-                className={`mt-2 flex justify-center rounded-2xl border-2 border-dashed px-6 py-10 transition-colors ${
-                  file
-                    ? "border-emerald-400 bg-emerald-50/50"
-                    : "border-slate-300 hover:border-emerald-400 hover:bg-slate-50"
-                }`}
-                onDragOver={handleDragOver}
-                onDrop={handleDrop}
-                onClick={() => fileInputRef.current?.click()}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter" || event.key === " ") {
-                    fileInputRef.current?.click();
-                  }
-                }}
-              >
-                <div className="text-center">
-                  {file ? (
-                    <FileImage className="mx-auto h-12 w-12 text-emerald-500" aria-hidden="true" />
-                  ) : (
-                    <UploadCloud className="mx-auto h-12 w-12 text-slate-300" aria-hidden="true" />
-                  )}
-
-                  <div className="mt-4 flex flex-col items-center text-sm leading-6 text-slate-600">
+              <div>
+                <label
+                  className={`relative mt-2 flex cursor-pointer justify-center rounded-2xl border-2 border-dashed px-4 py-8 text-center transition-colors focus-within:ring-2 focus-within:ring-emerald-600 focus-within:ring-offset-2 sm:px-6 sm:py-10 ${file ? "border-emerald-500 bg-emerald-50" : "border-slate-400 hover:border-emerald-600 hover:bg-slate-50"}`}
+                  onDragOver={(event) => event.preventDefault()}
+                  onDrop={handleDrop}
+                >
+                  <input
+                    type="file"
+                    className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                    aria-label={copy("browseLabel")}
+                    aria-describedby={fileError ? "artwork-file-limit artwork-file-error" : "artwork-file-limit"}
+                    aria-invalid={fileError}
+                    onChange={(event) => {
+                      selectFile(event.target.files?.[0]);
+                      event.target.value = "";
+                    }}
+                    accept={ARTWORK_TYPES.join(",")}
+                  />
+                  <div className="min-w-0">
                     {file ? (
-                      <span className="font-semibold text-emerald-700">{file.name}</span>
+                      <FileImage className="mx-auto h-10 w-10 text-emerald-700" aria-hidden="true" />
                     ) : (
-                      <>
-                        <span className="font-semibold text-emerald-600">
-                          {copy("dragLabel")}
-                        </span>
-                        <span>{copy("browseLabel")}</span>
-                      </>
+                      <UploadCloud className="mx-auto h-10 w-10 text-slate-500" aria-hidden="true" />
                     )}
-                    <input
-                      ref={fileInputRef}
-                      type="file"
-                      className="sr-only"
-                      onChange={handleFileChange}
-                      accept="image/jpeg, image/png, application/pdf"
-                    />
+                    <div className="mt-3 text-sm leading-relaxed text-slate-700">
+                      <p className="font-semibold text-emerald-800 [overflow-wrap:anywhere]">{file?.name || copy("browseLabel")}</p>
+                      {!file && <p>{copy("dragLabel")}</p>}
+                    </div>
+                    <p id="artwork-file-limit" className="mt-2 text-xs leading-relaxed text-slate-600">{copy("limit")}</p>
                   </div>
-                  <p className="mt-2 text-xs leading-5 text-slate-500">{copy("limit")}</p>
-                </div>
+                </label>
+                {fileError && <p id="artwork-file-error" role="alert" className="mt-2 text-sm font-medium text-rose-800">{copy("invalidFile")}</p>}
               </div>
 
-              <label className="flex items-start gap-2 text-sm text-slate-700">
-                <input type="checkbox" required checked={privacyAccepted} onChange={(event) => setPrivacyAccepted(event.target.checked)} className="mt-1 h-4 w-4" />
-                <span>I have read and accept the <Link href="/privacy" className="underline">Privacy Policy</Link>. *</span>
-              </label>
+              <div className="flex items-start gap-3 text-sm text-slate-700">
+                <input id="artwork-privacy" type="checkbox" aria-label={`${copy("acceptance")} ${copy("privacyLink")}`} required checked={privacyAccepted} onChange={(event) => setPrivacyAccepted(event.target.checked)} className="mt-2 size-5 shrink-0" />
+                <p className="py-2">
+                  <label htmlFor="artwork-privacy" className="cursor-pointer">{copy("acceptance")}</label>{" "}
+                  <Link href="/privacy" className="font-semibold underline underline-offset-2">{copy("privacyLink")}</Link>. *
+                </p>
+              </div>
 
               {status === "error" ? (
-                <div className="mt-4 flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
+                <div role="alert" className="mt-4 flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
                   <AlertCircle className="h-5 w-5 flex-shrink-0" />
                   {copy("error")}
                 </div>
@@ -310,7 +307,7 @@ export default function SubmitArtworkPage() {
                   className="flex w-full items-center justify-center rounded-xl bg-emerald-600 px-6 py-4 font-bold text-white shadow-lg shadow-emerald-200 transition-all hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {status === "uploading" ? (
-                    <div className="flex w-full flex-col items-center">
+                    <div className="flex w-full flex-col items-center" role="status">
                       <div className="mb-1.5 flex items-center font-bold text-white">
                         <div className="mr-3 h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent" />
                         {copy("uploading")} {uploadProgress}%

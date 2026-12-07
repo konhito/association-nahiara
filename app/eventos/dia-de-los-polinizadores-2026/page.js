@@ -642,7 +642,7 @@ function LanguageColumn({ lang, copy, sharedCopy }) {
           <dt className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-[#6b7b74]">
             {copy.infoLabel}
           </dt>
-          <dd className="mt-2 text-sm text-[#284239]">{eventDetails.contact}</dd>
+          <dd className="mt-2 text-sm text-[#284239]"><a href={`mailto:${eventDetails.contact}`} className="underline underline-offset-2 [overflow-wrap:anywhere]">{eventDetails.contact}</a></dd>
           <dd className="text-sm text-[#50655d]">asociacionnahiara.org</dd>
         </div>
       </dl>
@@ -1087,11 +1087,12 @@ export default async function PollinatorsEventPage() {
 
           <MobileInteractiveCarousel
             showcaseClassName="relative mt-6 rounded-xl bg-[#0f3028] px-0 py-4 shadow-[0_0_0_1px_rgba(184,138,50,0.24),0_18px_42px_-34px_rgba(7,44,38,0.9)] sm:mt-8 sm:rounded-2xl sm:py-5"
-            trackClassName="pollinator-art-track flex w-max gap-4 pr-4"
+            trackClassName="relative flex w-max items-stretch gap-4"
+            locale={locale}
           >
             {artworkCarouselItems.map((drawing, index) => (
               <div key={`${drawing.src}-${index}`} className="shrink-0">
-                <figure className="flex h-[38rem] w-[82vw] flex-col overflow-hidden rounded-lg border border-[#b88a32] bg-[#12392f] sm:h-[40rem] sm:w-[70vw] md:h-[42rem] md:w-[42vw] lg:h-[44rem] lg:w-[calc((74rem-2rem)/3)]">
+                <figure className="flex h-full w-[82vw] flex-col overflow-hidden rounded-lg border border-[#b88a32] bg-[#12392f] sm:w-[70vw] md:w-[42vw] lg:w-[calc((74rem-2rem)/3)]">
                 <div className="flex items-start justify-between gap-3 border-b border-[#c99f4f]/45 bg-[#102f28] px-3 py-3 text-[#f8f2df] sm:gap-4 sm:px-4 md:px-5">
                   <div>
                     <p className="text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-[#d6b56d] sm:text-xs sm:tracking-[0.16em]">
@@ -1122,14 +1123,14 @@ export default async function PollinatorsEventPage() {
                           width={520}
                           height={700}
                           sizes="(max-width: 640px) 82vw, (max-width: 768px) 70vw, (max-width: 1024px) 42vw, 410px"
-                          className="h-[14.5rem] w-full rounded-[2px] object-cover sm:h-[16rem] md:h-[18rem]"
-                          loading={index < 6 ? "eager" : "lazy"}
+                          className="h-[14.5rem] w-full rounded-[2px] bg-[#f7efd9] object-contain sm:h-[16rem] md:h-[18rem]"
+                          loading="lazy"
                         />
                       </div>
                     </div>
                   </div>
 
-                  <figcaption className="min-h-0 flex-1 overflow-y-auto bg-white px-3 pb-4 pt-3 sm:px-4 md:px-5">
+                  <figcaption className="flex-1 bg-white px-3 pb-4 pt-3 sm:px-4 md:px-5">
                     <p className="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-[#8a6420]">
                       {drawing.subject}
                     </p>
@@ -1171,7 +1172,12 @@ export default async function PollinatorsEventPage() {
             </p>
           </div>
 
-          <div className="mt-6 overflow-x-auto pb-3 [scrollbar-color:#b88a32_transparent]">
+          <div
+            role="region"
+            aria-label={locale === "es" ? "Fotografías del evento" : "Event photographs"}
+            tabIndex={0}
+            className="mt-6 overflow-x-auto pb-3 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#0f5b48] [scrollbar-color:#b88a32_transparent]"
+          >
             <div className="flex w-max gap-3 pr-4 sm:gap-4">
               {extraEventPhotos.map((photo, index) => (
                 <figure
@@ -1225,8 +1231,8 @@ export default async function PollinatorsEventPage() {
                     {sharedCopy.infoHeading}
                   </span>
                 </div>
-                <p className="mt-3 whitespace-nowrap text-sm leading-7 text-[#355148]">
-                  {eventDetails.contact}
+                <p className="mt-3 text-sm leading-7 text-[#355148]">
+                  <a href={`mailto:${eventDetails.contact}`} className="underline underline-offset-2 [overflow-wrap:anywhere]">{eventDetails.contact}</a>
                 </p>
               </div>
               <div className="justify-self-start text-left">
@@ -1236,8 +1242,8 @@ export default async function PollinatorsEventPage() {
                     {sharedCopy.websiteHeading}
                   </span>
                 </div>
-                <p className="mt-3 whitespace-nowrap text-sm leading-7 text-[#355148]">
-                  asociacionnahiara.org
+                <p className="mt-3 text-sm leading-7 text-[#355148]">
+                  <Link href="/" className="underline underline-offset-2 [overflow-wrap:anywhere]">asociacionnahiara.org</Link>
                 </p>
               </div>
             </div>

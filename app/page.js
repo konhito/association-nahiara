@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useRef, Suspense, useCallback } from "react";
+import { useState, useEffect, useRef, useId, Suspense, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import dynamic from "next/dynamic";
@@ -26,10 +26,8 @@ import {
 import {
   useTranslation,
   locales,
-  defaultLocale,
   changeLanguage,
 } from "../lib/useTranslation";
-import { detectLocationFromIP } from "../lib/geolocation";
 import { communityEvents } from "../lib/communityEvents.mjs";
 import ChristmasFlowersAnnouncement from "./components/ChristmasFlowersAnnouncement";
 
@@ -37,94 +35,16 @@ const GLSLHills = dynamic(() => import("./components/GLSLHills"), {
   ssr: false,
 });
 
-// Country to locale mapping
-const countryToLocale = {
-  // English-speaking countries
-  US: "en",
-  GB: "en",
-  AU: "en",
-  NZ: "en",
-  CA: "en",
-  IE: "en",
-  // Spanish-speaking countries
-  ES: "es",
-  MX: "es",
-  AR: "es",
-  CO: "es",
-  PE: "es",
-  VE: "es",
-  CL: "es",
-  EC: "es",
-  GT: "es",
-  CU: "es",
-  BO: "es",
-  DO: "es",
-  HN: "es",
-  PY: "es",
-  SV: "es",
-  NI: "es",
-  CR: "es",
-  PA: "es",
-  UY: "es",
-  PR: "es",
-  // French-speaking countries
-  FR: "fr",
-  BE: "fr",
-  CH: "fr",
-  LU: "fr",
-  MC: "fr",
-  SN: "fr",
-  CI: "fr",
-  ML: "fr",
-  BF: "fr",
-  NE: "fr",
-  TG: "fr",
-  BJ: "fr",
-  GA: "fr",
-  CG: "fr",
-  CD: "fr",
-  MG: "fr",
-  CM: "fr",
-  DJ: "fr",
-  KM: "fr",
-  MU: "fr",
-  SC: "fr",
-  HT: "fr",
-  RW: "fr",
-  BI: "fr",
-  // German-speaking countries
-  DE: "de",
-  AT: "de",
-  LI: "de",
 
-  // Italian-speaking countries
-  IT: "it",
-  SM: "it",
-  VA: "it",
-  // Chinese-speaking regions
-  CN: "zh",
-  TW: "zh",
-  HK: "zh",
-  MO: "zh",
-  SG: "zh",
-};
-
-// Global flag to prevent multiple 3D logo instances
-let logoInstanceCount = 0;
-
-// ─── 3D Logo Component (UNCHANGED) ───
 function Logo3D() {
-  const canvasRef = useRef();
-  const sceneRef = useRef();
-  const rendererRef = useRef();
-  const animationRef = useRef();
-  const isLoadedRef = useRef(false);
-  const [isLoading, setIsLoading] = useState(true);
-  const [loadingProgress, setLoadingProgress] = useState(0);
+  const canvasRef = useRef(null);
+  const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
-    // Prevent multiple initializations
-    if (isLoadedRef.current || logoInstanceCount > 0) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const host = canvasRef.current;
+    let cancelled = false;
+    let disposeRenderer;
 
     const load3DLogo = async () => {
       try {
@@ -132,10 +52,7 @@ function Logo3D() {
         const { GLTFLoader } =
           await import("three/examples/jsm/loaders/GLTFLoader.js");
 
-        if (!canvasRef.current || isLoadedRef.current || logoInstanceCount > 0)
-          return;
-        isLoadedRef.current = true;
-        logoInstanceCount++;
+        if (cancelled || !host) return;
 
         // Scene setup
         const scene = new THREE.Scene();
@@ -143,7 +60,7 @@ function Logo3D() {
 
         const camera = new THREE.PerspectiveCamera(
           60,
-          canvasRef.current.clientWidth / canvasRef.current.clientHeight,
+          host.clientWidth / host.clientHeight,
           0.1,
           1000,
         );
@@ -153,8 +70,8 @@ function Logo3D() {
           alpha: true,
         });
         renderer.setSize(
-          canvasRef.current.clientWidth,
-          canvasRef.current.clientHeight,
+          host.clientWidth,
+          host.clientHeight,
         );
         renderer.shadowMap.enabled = true;
         renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -162,7 +79,7 @@ function Logo3D() {
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = 1.0;
 
-        canvasRef.current.appendChild(renderer.domElement);
+        host.appendChild(renderer.domElement);
 
         // Balanced Lighting Setup
         const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
@@ -209,6 +126,7 @@ function Logo3D() {
         loader.load(
           "/logo.glb",
           (gltf) => {
+            if (cancelled) return;
             const logo = gltf.scene;
 
             // Center and scale the logo
@@ -253,34 +171,22 @@ function Logo3D() {
             camera.position.set(0, 0, distance);
             camera.lookAt(0, 0, 0);
 
-            sceneRef.current = scene;
-            rendererRef.current = renderer;
-
-            setIsLoading(false);
-
-            // Animation loop
-            const animate = () => {
-              animationRef.current = requestAnimationFrame(animate);
+            setIsReady(true);
+            renderer.setAnimationLoop(() => {
               logoGroup.rotation.y += 0.01;
               renderer.render(scene, camera);
-            };
-            animate();
+            });
           },
-          (progress) => {
-            const percentComplete = (progress.loaded / progress.total) * 100;
-            setLoadingProgress(percentComplete);
-          },
+          undefined,
           (error) => {
-            console.error("Error loading 3D logo:", error);
-            setIsLoading(false);
+            if (!cancelled) console.error("Error loading 3D logo:", error);
           },
         );
 
         // Handle resize
         const handleResize = () => {
-          if (!canvasRef.current) return;
-          const width = canvasRef.current.clientWidth;
-          const height = canvasRef.current.clientHeight;
+          const width = host.clientWidth;
+          const height = host.clientHeight;
           camera.aspect = width / height;
           camera.updateProjectionMatrix();
           renderer.setSize(width, height);
@@ -288,20 +194,11 @@ function Logo3D() {
 
         window.addEventListener("resize", handleResize);
 
-        return () => {
+        disposeRenderer = () => {
           window.removeEventListener("resize", handleResize);
-          if (animationRef.current) {
-            cancelAnimationFrame(animationRef.current);
-          }
-          if (canvasRef.current && renderer.domElement) {
-            try {
-              canvasRef.current.removeChild(renderer.domElement);
-            } catch (e) {
-              console.log("Canvas already cleaned up");
-            }
-          }
-          isLoadedRef.current = false;
-          logoInstanceCount = 0;
+          renderer.setAnimationLoop(null);
+          renderer.dispose();
+          renderer.domElement.remove();
         };
       } catch (error) {
         console.error("Error loading Three.js:", error);
@@ -309,22 +206,16 @@ function Logo3D() {
     };
 
     load3DLogo();
+    return () => {
+      cancelled = true;
+      disposeRenderer?.();
+    };
   }, []);
 
   return (
-    <div className="w-48 h-48 mx-auto relative" style={{ minHeight: "192px" }}>
-      {isLoading && (
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="w-8 h-8 border-2 border-gray-300 border-t-green-500 rounded-full animate-spin"></div>
-        </div>
-      )}
-
-      <div
-        ref={canvasRef}
-        className={`w-full h-full transition-opacity duration-500 ${
-          isLoading ? "opacity-0" : "opacity-100"
-        }`}
-      />
+    <div className="relative mx-auto size-24 sm:size-32 lg:size-48" aria-hidden="true">
+      {!isReady && <Image src="/NahiaraLogo.svg" alt="" fill sizes="(max-width: 639px) 96px, (max-width: 1023px) 128px, 192px" className="object-contain" />}
+      <div ref={canvasRef} className={`size-full transition-opacity ${isReady ? "opacity-100" : "opacity-0"}`} />
     </div>
   );
 }
@@ -332,6 +223,8 @@ function Logo3D() {
 // ─── Language Switcher Component ───
 function LanguageSwitcher({ currentLocale }) {
   const [isOpen, setIsOpen] = useState(false);
+  const trigger = useRef(null);
+  const menuId = useId();
 
   const languages = [
     { code: "en", name: "English", flag: "🇬🇧" },
@@ -346,10 +239,25 @@ function LanguageSwitcher({ currentLocale }) {
     languages.find((l) => l.code === currentLocale) || languages[0];
 
   return (
-    <div className="relative z-[100]">
+    <div
+      className="relative z-[100]"
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setIsOpen(false);
+      }}
+      onKeyDown={(event) => {
+        if (isOpen && event.key === "Escape") {
+          setIsOpen(false);
+          trigger.current.focus();
+        }
+      }}
+    >
       <button
+        ref={trigger}
+        type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 px-4 py-2.5 rounded-full glass text-sm font-medium transition-all duration-300 hover:shadow-md"
+        aria-expanded={isOpen}
+        aria-controls={isOpen ? menuId : undefined}
+        className="flex min-h-11 items-center gap-2 px-4 py-2.5 rounded-full glass text-sm font-medium transition-all duration-300 hover:shadow-md"
         style={{ color: "var(--foreground)" }}
       >
         <span className="text-lg">{currentLang.flag}</span>
@@ -360,15 +268,18 @@ function LanguageSwitcher({ currentLocale }) {
       </button>
 
       {isOpen && (
-        <div className="absolute bottom-full left-0 mb-2 glass rounded-xl shadow-xl overflow-hidden min-w-[180px] border border-white/20">
+        <div id={menuId} className="absolute bottom-full left-0 mb-2 max-h-[50dvh] w-44 overflow-y-auto rounded-xl border border-[#b6c8b6] bg-[#fafdf9] shadow-lg">
           {languages.map((lang) => (
             <button
               key={lang.code}
+              type="button"
+              lang={lang.code}
+              aria-pressed={lang.code === currentLocale}
               onClick={() => {
                 changeLanguage(lang.code);
                 setIsOpen(false);
               }}
-              className={`w-full flex items-center gap-3 px-4 py-2.5 transition-all duration-200 text-sm ${
+              className={`w-full min-h-11 flex items-center gap-3 px-4 py-2.5 transition-all duration-200 text-sm ${
                 lang.code === currentLocale
                   ? "bg-white/60 font-semibold"
                   : "hover:bg-white/40"
@@ -433,6 +344,7 @@ function SectionHeader({ eyebrow, title, subtitle, align = "center" }) {
 // ─── Navbar Component ───
 function Navbar({ scrolled, onContactClick, locale, t }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const mobileToggle = useRef(null);
 
   const navLinks = [
     {
@@ -474,7 +386,12 @@ function Navbar({ scrolled, onContactClick, locale, t }) {
   return (
     <nav
       aria-label={t("landing.navigation")}
-      onKeyDown={(event) => { if (event.key === "Escape") setMobileOpen(false); }}
+      onKeyDown={(event) => {
+        if (mobileOpen && event.key === "Escape") {
+          setMobileOpen(false);
+          mobileToggle.current.focus();
+        }
+      }}
       className={`site-navigation fixed top-[var(--header-banner-offset)] left-0 right-0 z-40 transition-all duration-500 ${
         scrolled
           ? "navbar-glass shadow-[0_1px_0_rgba(15,29,21,0.05)]"
@@ -486,12 +403,12 @@ function Navbar({ scrolled, onContactClick, locale, t }) {
           {/* Logo / Brand */}
           <Link
             href="/"
-            className="flex items-center gap-2.5 min-h-[44px] rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4"
+            className="flex min-w-0 items-center gap-2.5 min-h-[44px] rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4"
           >
             <img
               src="/NahiaraLogo.svg"
               alt={t("landing.homepage.logoAlt")}
-              className="w-7 h-7 object-contain"
+              className="w-7 h-7 shrink-0 object-contain"
             />
             <span
               style={{
@@ -521,14 +438,15 @@ function Navbar({ scrolled, onContactClick, locale, t }) {
           </div>
 
           {/* CTA + mobile toggle */}
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             {/* Mobile toggle */}
             <button
+              ref={mobileToggle}
               onClick={() => setMobileOpen((o) => !o)}
               className="xl:hidden inline-flex h-11 w-11 items-center justify-center rounded-lg transition-colors hover:bg-[var(--muted)]"
               aria-label={mobileOpen ? t("landing.closeMenu") : t("landing.openMenu")}
               aria-expanded={mobileOpen}
-              aria-controls="primary-mobile-menu"
+              aria-controls={mobileOpen ? "primary-mobile-menu" : undefined}
             >
               {mobileOpen ? (
                 <X className="h-5 w-5" />
@@ -560,7 +478,7 @@ function Navbar({ scrolled, onContactClick, locale, t }) {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div id="primary-mobile-menu" className="xl:hidden bg-[#fafdf9] border-t border-[var(--border)] max-h-[calc(100dvh-var(--header-banner-offset)-5rem)] overflow-y-auto">
+        <div id="primary-mobile-menu" className="xl:hidden overscroll-contain bg-[#fafdf9] border-t border-[var(--border)] max-h-[calc(100dvh-var(--header-banner-offset)-5rem)] overflow-y-auto">
           <div className="max-w-7xl mx-auto px-4 py-3 sm:px-6">
             <div className="flex flex-col gap-0.5">
               {navLinks.map((link) => (
@@ -575,6 +493,7 @@ function Navbar({ scrolled, onContactClick, locale, t }) {
               ))}
               <button
                 onClick={() => {
+                  mobileToggle.current.focus();
                   onContactClick();
                   setMobileOpen(false);
                 }}
@@ -598,6 +517,7 @@ function LandingContent() {
   const homepage = t("landing.homepage");
   const climateForumTestimonial = t("landing.homepage.climateForumTestimonial");
   const [showContactModal, setShowContactModal] = useState(false);
+  const contactDialog = useRef(null);
   const [contactForm, setContactForm] = useState({
     name: "",
     email: "",
@@ -607,7 +527,6 @@ function LandingContent() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showSuccessMessage, setShowSuccessMessage] = useState(false);
-  const [localeReady, setLocaleReady] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mounted, setMounted] = useState(false);
 
@@ -631,60 +550,15 @@ function LandingContent() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Auto-detect language from IP on initial load
   useEffect(() => {
-    const detectAndSetLocale = async () => {
-      try {
-        // Check if manual locale is already set
-        const manualCookie = document.cookie
-          .split("; ")
-          .find((row) => row.startsWith("LOCALE_MANUAL="));
-
-        if (manualCookie) {
-          // Respect manual selection
-          setLocaleReady(true);
-          return;
-        }
-
-        // Clear any existing locale cookie for fresh detection
-        document.cookie = "NEXT_LOCALE=;path=/;max-age=0;samesite=lax";
-
-        // Detect location from IP
-        const location = await detectLocationFromIP();
-
-        if (location && location.country) {
-          const detectedLocale =
-            countryToLocale[location.country] || defaultLocale;
-
-          // Set the locale cookie
-          document.cookie = `NEXT_LOCALE=${detectedLocale};path=/;max-age=${60 * 60 * 24};samesite=lax`;
-        }
-      } catch (error) {
-        console.error("Error detecting locale:", error);
-      } finally {
-        setLocaleReady(true);
-      }
-    };
-
-    detectAndSetLocale();
-  }, []);
-
-  // Handle ESC key to close modal
-  useEffect(() => {
-    const handleEscKey = (event) => {
-      if (event.key === "Escape" && showContactModal) {
-        setShowContactModal(false);
-      }
-    };
-
-    if (showContactModal) {
-      document.addEventListener("keydown", handleEscKey);
-      document.body.style.overflow = "hidden";
-    }
-
+    if (!showContactModal) return;
+    const dialog = contactDialog.current;
+    dialog.showModal();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     return () => {
-      document.removeEventListener("keydown", handleEscKey);
-      document.body.style.overflow = "unset";
+      dialog.close();
+      document.body.style.overflow = previousOverflow;
     };
   }, [showContactModal]);
 
@@ -706,12 +580,6 @@ function LandingContent() {
       window.location.href = `mailto:${contactInfo.email}?subject=${subject}&body=${body}`;
 
       setShowSuccessMessage(true);
-      setTimeout(() => {
-        setShowSuccessMessage(false);
-        setShowContactModal(false);
-      }, 2000);
-
-      setContactForm({ name: "", email: "", message: "", subject: "", privacyAccepted: false });
     } catch (error) {
       console.error("Error submitting contact form:", error);
     } finally {
@@ -720,7 +588,7 @@ function LandingContent() {
   };
 
   // Show loading state
-  if (isLoading || !localeReady) {
+  if (isLoading) {
     return <LandingLoading loading={t("landing.loading")} wait={t("landing.pleaseWait")} />;
   }
 
@@ -762,6 +630,7 @@ ${t("landing.visionText")}
   return (
     <>
       <main
+        lang={locale}
         className="min-h-screen relative"
         style={{
           fontFamily:
@@ -783,7 +652,6 @@ ${t("landing.visionText")}
         ═══════════════════════════════════════════════════════════════ */}
         <header
           className="hero-banner relative flex w-full flex-col items-center justify-center overflow-hidden"
-          role="banner"
         >
           {/* Animated 3D background */}
           <div className="absolute inset-0 z-0 pointer-events-none opacity-[0.85]">
@@ -803,7 +671,7 @@ ${t("landing.visionText")}
           />
 
           {/* Content */}
-          <div className="hero-content pointer-events-none relative z-10 space-y-6 px-6 text-center max-w-4xl mx-auto">
+          <div className="hero-content pointer-events-none relative z-10 w-full space-y-6 px-4 sm:px-6 text-center max-w-4xl mx-auto">
             {/* 3D Logo */}
             <figure
               className="mb-2 flex justify-center"
@@ -825,7 +693,7 @@ ${t("landing.visionText")}
             >
               <span className="block italic text-[0.72em] font-light leading-[1.1] text-[var(--muted-foreground)]">
                 {t("landing.heroTitle")}
-              </span>
+              </span>{" "}
               <span
                 className="font-semibold gradient-text-nature"
                 style={{ WebkitTextFillColor: "transparent" }}
@@ -844,10 +712,10 @@ ${t("landing.visionText")}
 
             {/* CTAs */}
             <div
-              className="flex flex-col sm:flex-row gap-4 justify-center items-center pointer-events-auto pt-4"
+              className="flex flex-col sm:flex-row flex-wrap gap-3 justify-center items-center pointer-events-auto pt-4"
               style={entrance(4)}
             >
-              <Link href="http://aquamundi.org/" className="btn-primary">
+              <Link href="https://www.aquamundi.org/" className="btn-primary">
                 {t("landing.explore3DArchive")}
                 <ArrowRight className="ml-2 w-4 h-4" />
               </Link>
@@ -894,6 +762,7 @@ ${t("landing.visionText")}
 
         <section
           id="story"
+          tabIndex={-1}
           className="relative py-24 md:py-32 px-6 bg-[#f8f5f0]"
           aria-labelledby="story-heading"
         >
@@ -1022,6 +891,7 @@ ${t("landing.visionText")}
 
         <section
           id="journey"
+          tabIndex={-1}
           className="relative py-24 md:py-32 px-6 bg-[#f4ebd9] border-b border-[#1a3a2f]/10"
           aria-labelledby="journey-heading"
         >
@@ -1316,7 +1186,10 @@ ${t("landing.visionText")}
         {/* ═══════════════════════════════════════════════════════════════
             FOOTER — DrCode-style minimal
         ═══════════════════════════════════════════════════════════════ */}
+      </main>
+
         <footer
+          lang={locale}
           className="relative py-12 px-6 bg-[var(--ink)] text-white"
           role="contentinfo"
         >
@@ -1344,23 +1217,24 @@ ${t("landing.visionText")}
                     IADF
                   </span>
                 </div>
-                <p className="text-white/50 text-sm max-w-xs text-center md:text-left">
+                <p className="text-white/70 text-sm max-w-xs text-center md:text-left">
                   {homepage.footerDescription}
                 </p>
               </div>
 
-              <div className="flex flex-col items-center md:items-end gap-5">
+              <div className="flex w-full min-w-0 flex-col items-center gap-4 md:w-auto md:max-w-[65%] md:items-end">
                 <LanguageSwitcher currentLocale={locale} />
 
                 {/* Social Media */}
                 <div className="flex flex-col items-center md:items-end gap-1.5">
-                  <div className="flex items-center gap-4">
+                  <div className="flex flex-wrap items-center justify-center">
                     {/* TikTok */}
                     <a
                       href="https://www.tiktok.com/@proveneya_and_nahiara"
+                      aria-label="TikTok"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-white/40 hover:text-white/80 transition-colors"
+                      className="grid size-11 place-items-center rounded-full text-white/70 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-white"
                     >
                       <svg
                         width="20"
@@ -1374,9 +1248,10 @@ ${t("landing.visionText")}
                     {/* X / Twitter */}
                     <a
                       href="https://x.com/NahiaraOfficial"
+                      aria-label="X"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-white/40 hover:text-white/80 transition-colors"
+                      className="grid size-11 place-items-center rounded-full text-white/70 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-white"
                     >
                       <svg
                         width="20"
@@ -1390,9 +1265,10 @@ ${t("landing.visionText")}
                     {/* LinkedIn */}
                     <a
                       href="https://www.linkedin.com/in/proveneya-and-nahiara/"
+                      aria-label="LinkedIn"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-white/40 hover:text-white/80 transition-colors"
+                      className="grid size-11 place-items-center rounded-full text-white/70 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-white"
                     >
                       <svg
                         width="20"
@@ -1408,7 +1284,7 @@ ${t("landing.visionText")}
                       href="https://www.youtube.com/@Proveneya_and_Nahiara"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-white/40 hover:text-white/80 transition-colors"
+                      className="grid size-11 place-items-center rounded-full text-white/70 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-white"
                       aria-label={homepage.youtubeLabel}
                     >
                       <Youtube className="h-5 w-5" />
@@ -1416,9 +1292,10 @@ ${t("landing.visionText")}
                     {/* Pinterest */}
                     <a
                       href="https://es.pinterest.com/proveneyaandnahiara/"
+                      aria-label="Pinterest"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-white/40 hover:text-white/80 transition-colors"
+                      className="grid size-11 place-items-center rounded-full text-white/70 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-white"
                     >
                       <svg
                         width="20"
@@ -1431,11 +1308,11 @@ ${t("landing.visionText")}
                     </a>
                     {/* Instagram */}
                     <a
-                      href="#"
+                      href="https://www.instagram.com/proveneya_and_nahiara"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-white/40 hover:text-white/80 transition-colors"
-                      title={homepage.instagramPending}
+                      className="grid size-11 place-items-center rounded-full text-white/70 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-white"
+                      aria-label="Instagram"
                     >
                       <svg
                         width="20"
@@ -1460,12 +1337,9 @@ ${t("landing.visionText")}
                       </svg>
                     </a>
                   </div>
-                  <span className="text-xs text-white/30 italic">
-                    {homepage.contentComingSoon}
-                  </span>
                 </div>
 
-                <div className="flex gap-6 text-sm text-white/40 mt-1">
+                <div className="flex w-full flex-wrap justify-center gap-x-5 gap-y-1 text-sm text-white/75 md:justify-end [&>a]:inline-flex [&>a]:min-h-10 [&>a]:items-center [&>button]:min-h-10">
                   <Link href="/legal-notice" className="hover:text-white/80 transition-colors">{homepage.legalNotice}</Link>
                   <Link href="/privacy" className="hover:text-white/80 transition-colors">{homepage.privacyPolicy}</Link>
                   <button type="button" onClick={() => window.dispatchEvent(new Event("cookie-settings"))} className="hover:text-white/80 transition-colors">{homepage.cookieSettings}</button>
@@ -1488,35 +1362,47 @@ ${t("landing.visionText")}
                     {homepage.contactLabel}
                   </a>
                 </div>
-                <p className="text-white/30 text-xs">
+                <p className="text-center text-xs text-white/65 md:text-right">
                   © {new Date().getFullYear()} {homepage.copyright}
                 </p>
               </div>
             </div>
           </div>
         </footer>
-      </main>
 
       {/* ═══ Contact Modal ═══ */}
       {showContactModal && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setShowContactModal(false);
+        <dialog
+          ref={contactDialog}
+          lang={locale}
+          aria-labelledby="contact-dialog-title"
+          onClose={() => {
+            setShowContactModal(false);
+            setShowSuccessMessage(false);
           }}
+          onClick={(event) => {
+            if (event.target !== event.currentTarget) return;
+            const bounds = event.currentTarget.getBoundingClientRect();
+            if (event.clientX < bounds.left || event.clientX > bounds.right ||
+                event.clientY < bounds.top || event.clientY > bounds.bottom) {
+              event.currentTarget.close();
+            }
+          }}
+          className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-2xl bg-white p-0 text-[var(--foreground)] shadow-xl backdrop:bg-black/50"
         >
-          <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" />
-          <div className="relative glass rounded-2xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto animate-scale-in border border-white/30">
+          <div>
             <div className="flex items-center justify-between p-6 border-b border-[var(--border)]">
               <h3
+                id="contact-dialog-title"
                 className="text-xl font-bold text-[var(--foreground)]"
                 style={{ fontFamily: "Outfit, Inter, sans-serif" }}
               >
                 {t("landing.getInTouch")}
               </h3>
               <button
-                onClick={() => setShowContactModal(false)}
-                className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors p-1.5 hover:bg-[var(--muted)] rounded-full"
+                onClick={() => contactDialog.current.close()}
+                aria-label={t("landing.closeDialog")}
+                className="grid size-11 shrink-0 place-items-center rounded-full text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1552,6 +1438,7 @@ ${t("landing.visionText")}
                         setContactForm({ ...contactForm, name: e.target.value })
                       }
                       className="w-full px-4 py-2.5 border border-[var(--border)] rounded-lg focus:ring-2 focus:ring-[var(--brand)]/30 focus:border-[var(--brand)] bg-white transition-all duration-200 text-sm"
+                      autoComplete="name"
                       placeholder={t("landing.yourName")}
                     />
                   </div>
@@ -1575,6 +1462,7 @@ ${t("landing.visionText")}
                         })
                       }
                       className="w-full px-4 py-2.5 border border-[var(--border)] rounded-lg focus:ring-2 focus:ring-[var(--brand)]/30 focus:border-[var(--brand)] bg-white transition-all duration-200 text-sm"
+                      autoComplete="email"
                       placeholder={t("landing.yourEmail")}
                     />
                   </div>
@@ -1666,7 +1554,7 @@ ${t("landing.visionText")}
                       {t("landing.sendEmail")}
                     </h4>
                     <p
-                      className="text-xs text-[var(--muted-foreground)] notranslate"
+                      className="break-all text-xs text-[var(--muted-foreground)] notranslate"
                       translate="no"
                     >
                       {contactInfo.email}
@@ -1688,7 +1576,7 @@ ${t("landing.visionText")}
                       {t("landing.whatsapp")}
                     </h4>
                     <p
-                      className="text-xs text-[var(--muted-foreground)] notranslate"
+                      className="break-all text-xs text-[var(--muted-foreground)] notranslate"
                       translate="no"
                     >
                       {contactInfo.phone}
@@ -1697,38 +1585,13 @@ ${t("landing.visionText")}
                 </a>
               </div>
             </div>
+            {showSuccessMessage && (
+              <p role="status" className="mx-6 mb-6 rounded-lg bg-[#eaf4e8] p-3 text-sm">
+                {t("landing.emailOpenedText")}
+              </p>
+            )}
           </div>
-        </div>
-      )}
-
-      {/* Success Message */}
-      {showSuccessMessage && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" />
-          <div className="relative glass rounded-2xl shadow-2xl max-w-sm w-full p-8 text-center animate-scale-in">
-            <div className="w-16 h-16 bg-[var(--brand)]/10 rounded-full flex items-center justify-center mx-auto mb-4">
-              <svg
-                className="w-8 h-8 text-[var(--brand)]"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M5 13l4 4L19 7"
-                />
-              </svg>
-            </div>
-            <h3 className="text-lg font-semibold text-[var(--foreground)] mb-2">
-              {t("landing.emailOpened")}
-            </h3>
-            <p className="text-[var(--muted-foreground)] text-sm">
-              {t("landing.emailOpenedText")}
-            </p>
-          </div>
-        </div>
+        </dialog>
       )}
     </>
   );

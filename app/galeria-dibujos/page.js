@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, AnimatePresence } from "motion/react";
+import { motion } from "motion/react";
 import { useState, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
 import { useTranslation } from "../../lib/useTranslation";
@@ -233,116 +233,91 @@ const IMG_BASE = "/Dibujos Evento 11 de Abril, Drawings April 11/";
 // ====== Lightbox Component ======
 function Lightbox({ obra, lang, onClose, onPrev, onNext, currentIndex, total }) {
   const [showCuratorial, setShowCuratorial] = useState(false);
+  const dialogRef = useRef(null);
+  const touchRef = useRef(0);
+  const spanish = lang === "es";
 
   useEffect(() => {
-    const handleKey = (e) => {
-      if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); onNext(); }
-      if (e.key === "ArrowLeft") onPrev();
-      if (e.key === "Escape") onClose();
+    const dialog = dialogRef.current;
+    const previousOverflow = document.body.style.overflow;
+    const opener = document.activeElement;
+    dialog.showModal();
+    document.body.style.overflow = "hidden";
+    return () => {
+      dialog.close();
+      document.body.style.overflow = previousOverflow;
+      opener?.focus({ preventScroll: true });
     };
-    window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
-  }, [onClose, onNext, onPrev]);
+  }, []);
 
-  // Touch support
-  const touchRef = useRef(0);
+  const handleKey = (event) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      onPrev();
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      onNext();
+    }
+  };
+
+  const navigationClass = "flex size-11 items-center justify-center rounded-full border border-white/30 text-white hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300";
 
   return (
-    <motion.div
-      className="fixed inset-0 z-[200] flex items-center justify-center"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.3 }}
+    <dialog
+      ref={dialogRef}
+      aria-label={spanish ? "Visor de obras" : "Artwork viewer"}
+      className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none bg-neutral-950 text-white backdrop:bg-black/90"
+      onCancel={(event) => { event.preventDefault(); onClose(); }}
+      onKeyDown={handleKey}
+      onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}
     >
-      {/* Backdrop */}
-      <div className="absolute inset-0 bg-black/95 backdrop-blur-md" onClick={onClose} />
-
-      {/* Close */}
-      <button
-        onClick={onClose}
-        className="absolute top-4 right-4 z-[220] w-10 h-10 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white flex items-center justify-center hover:bg-white/20 transition-colors"
-      >
-        <X className="w-5 h-5" />
-      </button>
-
-      {/* Nav arrows */}
-      <button
-        onClick={onPrev}
-        className="absolute left-4 top-1/2 -translate-y-1/2 z-[220] w-12 h-12 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white flex items-center justify-center hover:bg-white/20 transition-colors opacity-70 hover:opacity-100"
-      >
-        <ChevronLeft className="w-6 h-6" />
-      </button>
-      <button
-        onClick={onNext}
-        className="absolute right-4 top-1/2 -translate-y-1/2 z-[220] w-12 h-12 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white flex items-center justify-center hover:bg-white/20 transition-colors opacity-70 hover:opacity-100"
-      >
-        <ChevronRight className="w-6 h-6" />
-      </button>
-
-      {/* Image */}
-      <motion.div
-        key={obra.id}
-        className="relative z-[210] max-w-[92vw] max-h-[78vh] flex items-center justify-center"
-        initial={{ opacity: 0, scale: 0.92 }}
-        animate={{ opacity: 1, scale: 1 }}
-        exit={{ opacity: 0, scale: 0.92 }}
-        transition={{ duration: 0.25 }}
-        onTouchStart={(e) => { touchRef.current = e.changedTouches[0].screenX; }}
-        onTouchEnd={(e) => {
-          const diff = e.changedTouches[0].screenX - touchRef.current;
-          if (Math.abs(diff) > 50) { diff < 0 ? onNext() : onPrev(); }
-        }}
-      >
-        <img
-          src={IMG_BASE + obra.file}
-          alt={`${obra.titulo || "Artwork"} by ${obra.autor}`}
-          className="max-w-full max-h-[78vh] object-contain rounded-xl shadow-2xl select-none"
-          draggable={false}
-        />
-      </motion.div>
-
-      {/* Ficha (bottom bar) */}
-      <div className="absolute bottom-0 left-0 right-0 z-[215] bg-black/60 backdrop-blur-xl border-t border-white/10 px-6 py-4">
-        <div className="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <div>
-            <p className="text-white font-semibold text-lg">{obra.autor}</p>
-            <div className="flex items-center gap-2 text-sm text-gray-300">
-              {obra.pais && <span>{obra.pais}</span>}
-              {obra.pais && <span className="text-gray-600">·</span>}
-              <span>{obra.tecnica}</span>
-            </div>
-            {obra.titulo && <p className="text-emerald-400 text-sm italic mt-0.5">{obra.titulo}</p>}
-            {obra.mensaje && <p className="text-gray-400 text-sm italic mt-0.5">«{obra.mensaje}»</p>}
-          </div>
-          <div className="flex items-center gap-4">
-            <button
-              onClick={() => setShowCuratorial(!showCuratorial)}
-              className="text-sm text-emerald-400 hover:text-emerald-300 transition-colors flex items-center gap-1.5 font-medium"
-            >
-              <BookOpen className="w-4 h-4" />
-              {showCuratorial ? "Close" : "Curatorial text"}
-            </button>
-            <span className="text-xs text-gray-500">{currentIndex + 1} / {total}</span>
-          </div>
+      <div className="pointer-events-none mx-auto grid h-full w-full max-w-6xl grid-rows-[auto_minmax(0,1fr)_auto] gap-2 px-2 py-2 sm:px-6 sm:py-4">
+        <div className="flex items-center justify-between px-2">
+          <p className="text-sm tabular-nums text-neutral-300" aria-live="polite">{currentIndex + 1} / {total}</p>
+          <button type="button" autoFocus onClick={onClose} aria-label={spanish ? "Cerrar visor" : "Close viewer"} className={`pointer-events-auto ${navigationClass}`}>
+            <X className="size-5" aria-hidden="true" />
+          </button>
         </div>
-        <AnimatePresence>
-          {showCuratorial && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.3 }}
-              className="overflow-hidden"
-            >
-              <p className="max-w-5xl mx-auto text-gray-300 text-sm leading-relaxed mt-3 pt-3 border-t border-white/10" style={{ fontFamily: "Georgia, serif" }}>
-                {lang === "es" ? obra.es : obra.en}
-              </p>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        <div className="grid min-h-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 sm:gap-4">
+          <button type="button" onClick={onPrev} aria-label={spanish ? "Obra anterior" : "Previous artwork"} className={`pointer-events-auto ${navigationClass}`}>
+            <ChevronLeft className="size-6" aria-hidden="true" />
+          </button>
+          <img
+            src={IMG_BASE + obra.file}
+            alt={obra.titulo ? `${obra.titulo} — ${obra.autor}` : obra.autor}
+            className="pointer-events-auto h-full min-h-0 w-full select-none object-contain"
+            draggable={false}
+            onTouchStart={(event) => { touchRef.current = event.changedTouches[0].screenX; }}
+            onTouchEnd={(event) => {
+              const distance = event.changedTouches[0].screenX - touchRef.current;
+              if (Math.abs(distance) > 50) distance < 0 ? onNext() : onPrev();
+            }}
+          />
+          <button type="button" onClick={onNext} aria-label={spanish ? "Obra siguiente" : "Next artwork"} className={`pointer-events-auto ${navigationClass}`}>
+            <ChevronRight className="size-6" aria-hidden="true" />
+          </button>
+        </div>
+        <div className="pointer-events-auto max-h-[42dvh] overflow-y-auto rounded-md border border-white/20 px-4 py-3 sm:px-6">
+          <p className="font-semibold">{obra.autor}</p>
+          <p className="text-sm text-neutral-300">{[obra.pais, obra.tecnica].filter(Boolean).join(" · ")}</p>
+          {obra.titulo && <p className="mt-1 text-sm italic text-emerald-300">{obra.titulo}</p>}
+          {obra.mensaje && <p className="mt-1 text-sm italic text-neutral-300">«{obra.mensaje}»</p>}
+          <button
+            type="button"
+            aria-expanded={showCuratorial}
+            aria-controls="artwork-curatorial-text"
+            onClick={() => setShowCuratorial((visible) => !visible)}
+            className="flex min-h-11 items-center gap-2 text-sm font-medium text-emerald-300 hover:text-emerald-200 focus-visible:outline-2 focus-visible:outline-offset-2"
+          >
+            <BookOpen className="size-4" aria-hidden="true" />
+            {spanish ? "Texto curatorial" : "Curatorial text"}
+          </button>
+          <p id="artwork-curatorial-text" hidden={!showCuratorial} className="max-w-prose border-t border-white/20 pt-3 text-sm leading-relaxed text-neutral-300">
+            {spanish ? obra.es : obra.en}
+          </p>
+        </div>
       </div>
-    </motion.div>
+    </dialog>
   );
 }
 
@@ -350,7 +325,8 @@ function Lightbox({ obra, lang, onClose, onPrev, onNext, currentIndex, total }) 
 export default function GaleriaDibujos() {
   const { t, locale } = useTranslation();
   const [lightboxIndex, setLightboxIndex] = useState(null);
-  const [lang, setLang] = useState("es");
+  const [textLocale, setLang] = useState(null);
+  const lang = textLocale || (locale === "es" ? "es" : "en");
   const [filter, setFilter] = useState("all");
 
   // Derive unique artists/countries for stats
@@ -369,15 +345,6 @@ export default function GaleriaDibujos() {
   const prevSlide = useCallback(() => {
     setLightboxIndex((prev) => (prev !== null ? (prev - 1 + filteredObras.length) % filteredObras.length : null));
   }, [filteredObras.length]);
-
-  useEffect(() => {
-    if (lightboxIndex !== null) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => { document.body.style.overflow = ""; };
-  }, [lightboxIndex]);
 
   const tBack = {
     es: "Volver al Inicio",
@@ -534,16 +501,18 @@ export default function GaleriaDibujos() {
                 <div className="absolute -inset-1 bg-gradient-to-r from-emerald-400/20 via-teal-400/20 to-green-400/20 rounded-3xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 <div className="relative bg-white/70 backdrop-blur-xl rounded-3xl p-8 lg:p-10 border border-white/50 shadow-xl hover:shadow-2xl transition-all duration-500">
                   {/* Language toggle */}
-                  <div className="flex items-center gap-2 mb-6">
+                  <div className="flex items-center gap-2 mb-6" role="group" aria-label={lang === "es" ? "Idioma del texto" : "Text language"}>
                     <button
                       onClick={() => setLang("es")}
-                      className={`px-3 py-1.5 text-xs font-bold rounded-md transition-all ${lang === "es" ? "bg-emerald-600 text-white shadow-md" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`}
+                      aria-pressed={lang === "es"}
+                      className={`min-h-11 min-w-11 px-3 text-sm font-semibold rounded-md transition-all ${lang === "es" ? "bg-emerald-600 text-white shadow-md" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`}
                     >
                       ES
                     </button>
                     <button
                       onClick={() => setLang("en")}
-                      className={`px-3 py-1.5 text-xs font-bold rounded-md transition-all ${lang === "en" ? "bg-emerald-600 text-white shadow-md" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`}
+                      aria-pressed={lang === "en"}
+                      className={`min-h-11 min-w-11 px-3 text-sm font-semibold rounded-md transition-all ${lang === "en" ? "bg-emerald-600 text-white shadow-md" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`}
                     >
                       EN
                     </button>
@@ -581,7 +550,8 @@ export default function GaleriaDibujos() {
             <div className="flex flex-wrap items-center justify-center gap-3">
               <button
                 onClick={() => setFilter("all")}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${filter === "all" ? "bg-gray-900 text-white shadow-lg" : "bg-white/80 text-gray-600 border border-gray-200 hover:bg-white hover:shadow-md"}`}
+                aria-pressed={filter === "all"}
+                className={`min-h-11 px-4 py-2 rounded-full text-sm font-medium transition-all ${filter === "all" ? "bg-gray-900 text-white shadow-lg" : "bg-white/80 text-gray-600 border border-gray-200 hover:bg-white hover:shadow-md"}`}
               >
                 {lang === "es" ? "Todas" : "All"} ({OBRAS.length})
               </button>
@@ -589,7 +559,8 @@ export default function GaleriaDibujos() {
                 <button
                   key={tech}
                   onClick={() => setFilter(tech)}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${filter === tech ? "bg-gray-900 text-white shadow-lg" : "bg-white/80 text-gray-600 border border-gray-200 hover:bg-white hover:shadow-md"}`}
+                  aria-pressed={filter === tech}
+                  className={`min-h-11 px-4 py-2 rounded-full text-sm font-medium transition-all ${filter === tech ? "bg-gray-900 text-white shadow-lg" : "bg-white/80 text-gray-600 border border-gray-200 hover:bg-white hover:shadow-md"}`}
                 >
                   {tech} ({OBRAS.filter((o) => o.tecnica === tech).length})
                 </button>
@@ -603,17 +574,16 @@ export default function GaleriaDibujos() {
           <div className="max-w-7xl mx-auto">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
               {filteredObras.map((obra, index) => (
-                <motion.div
+                <div
                   key={obra.id}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.5, delay: Math.min(index * 0.05, 0.4) }}
                 >
-                  <div
-                    className="group relative cursor-pointer"
-                    onClick={() => openLightbox(index)}
-                  >
+                  <div className="group relative">
+                    <button
+                      type="button"
+                      onClick={() => openLightbox(index)}
+                      aria-label={`${lang === "es" ? "Ver obra" : "View artwork"}: ${obra.titulo || obra.autor}`}
+                      className="absolute inset-0 z-10 cursor-pointer rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700"
+                    />
                     {/* Hover glow */}
                     <div className="absolute -inset-1 bg-gradient-to-r from-emerald-400/20 via-teal-400/20 to-green-400/20 rounded-2xl blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
@@ -624,11 +594,11 @@ export default function GaleriaDibujos() {
                         <img
                           src={IMG_BASE + obra.file}
                           alt={`${obra.titulo || "Artwork"} by ${obra.autor}`}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                          className="w-full h-full object-cover motion-safe:group-hover:scale-105 motion-safe:transition-transform duration-700"
                           loading="lazy"
                         />
                         {/* Hover overlay */}
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end p-4">
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100 transition-opacity duration-300 motion-reduce:transition-none flex items-end p-4">
                           <div className="flex items-center gap-2 text-white">
                             <Eye className="w-4 h-4" />
                             <span className="text-sm font-medium">{lang === "es" ? "Ver obra" : "View artwork"}</span>
@@ -655,7 +625,7 @@ export default function GaleriaDibujos() {
                       </div>
                     </div>
                   </div>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
@@ -705,13 +675,13 @@ export default function GaleriaDibujos() {
                       Asociación Internacional en Defensa de las Flores (Proveneya & Nahiara)
                     </div>
 
-                    <a
-                      href="/flowers"
+                    <Link
+                      href="/archive"
                       className="inline-flex items-center gap-2 px-8 py-4 bg-gray-900 text-white font-semibold rounded-full shadow-lg hover:bg-gray-800 hover:shadow-xl hover:scale-105 transition-all duration-300"
                     >
                       <span>{lang === "es" ? "Explorar las Flores" : "Explore the Flowers"}</span>
                       <Flower2 className="w-5 h-5" />
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -721,10 +691,9 @@ export default function GaleriaDibujos() {
       </main>
 
       {/* ===== Lightbox ===== */}
-      <AnimatePresence>
-        {lightboxIndex !== null && filteredObras[lightboxIndex] && (
+      {lightboxIndex !== null && filteredObras[lightboxIndex] && (
           <Lightbox
-            obra={filteredObras[lightboxIndex]}
+          obra={filteredObras[lightboxIndex]}
             lang={lang}
             onClose={closeLightbox}
             onNext={nextSlide}
@@ -732,8 +701,7 @@ export default function GaleriaDibujos() {
             currentIndex={lightboxIndex}
             total={filteredObras.length}
           />
-        )}
-      </AnimatePresence>
+      )}
     </div>
   );
 }

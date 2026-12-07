@@ -43,7 +43,7 @@ function PressPageContent() {
         <div className="max-w-4xl mx-auto">
           {/* Interview Card */}
           <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200 hover:border-emerald-200 transition-colors duration-300">
-            <div className="p-8 md:p-10">
+            <div className="p-4 sm:p-8 md:p-10">
               <div className="flex items-center gap-2 text-emerald-600 font-bold mb-4 text-sm uppercase tracking-wider">
                 <Radio className="w-5 h-5" />
                 <span>{t('press.podcastTitle')}</span>
@@ -55,15 +55,15 @@ function PressPageContent() {
                 {t('press.interviewDesc')}
               </p>
               
-              <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 shadow-inner">
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 sm:p-6 shadow-inner">
                 <h3 className="font-semibold text-slate-900 flex items-center gap-2 mb-4">
                   <PlayCircle className="w-6 h-6 text-emerald-600" />
                   {t('press.listenRecording')}
                 </h3>
                 
                 {/* Audio Player using the raw mpeg file */}
-                <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
-                  <audio controls className="w-full h-12 outline-none">
+                <div className="bg-white p-1.5 sm:p-3 rounded-xl border border-slate-200 shadow-sm">
+                  <audio controls preload="none" aria-label={t('press.listenRecording')} className="w-full h-12 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">
                     <source src="/Tour/WhatsApp%20Audio%202026-04-10%20at%203.58.19%20PM.mpeg" type="audio/mpeg" />
                     Your browser does not support the audio element.
                   </audio>
@@ -89,7 +89,7 @@ function PressPageContent() {
 
           {/* Social Media & Reels Card */}
           <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200 hover:border-emerald-200 transition-colors duration-300 mt-8">
-            <div className="p-8 md:p-10">
+            <div className="p-4 sm:p-8 md:p-10">
               <div className="flex items-center gap-2 text-blue-600 font-bold mb-4 text-sm uppercase tracking-wider">
                 <PlayCircle className="w-5 h-5" />
                 <span>{t('press.facebookReel')}</span>

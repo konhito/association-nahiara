@@ -1,5 +1,6 @@
 {
   "landing": {
+    "closeDialog": "Fermer",
     "heroTitle": "Association Internationale pour la Défense des Fleurs",
     "heroSubtitle": "Proveneya & Nahiara",
     "heroTagline": "Là où l'humanité fleurit, la nature renaît.",
@@ -263,6 +264,9 @@
     }
   },
   "submitArtwork": {
+    "invalidFile": "Choisissez un fichier JPG, PNG ou PDF de 10 Mo maximum.",
+    "acceptance": "J’ai lu et j’accepte la",
+    "privacyLink": "politique de confidentialité",
     "back": "Retour",
     "eventLink": "Page de l'evenement",
     "eyebrow": "Appel mondial aux oeuvres",

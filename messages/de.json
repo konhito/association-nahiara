@@ -1,5 +1,6 @@
 {
   "landing": {
+    "closeDialog": "Schließen",
     "heroTitle": "Internationale Vereinigung zur Verteidigung der Blumen",
     "heroSubtitle": "Proveneya & Nahiara",
     "heroTagline": "Wo die Menschheit blüht, wird die Natur wiedergeboren.",
@@ -416,6 +417,9 @@
     }
   },
   "submitArtwork": {
+    "invalidFile": "Wählen Sie eine JPG-, PNG- oder PDF-Datei mit maximal 10 MB.",
+    "acceptance": "Ich habe sie gelesen und akzeptiere die",
+    "privacyLink": "Datenschutzerklärung",
     "back": "Zurueck",
     "eventLink": "Veranstaltungsseite",
     "eyebrow": "Globaler Aufruf fuer Kunstwerke",
