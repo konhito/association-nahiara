@@ -71,8 +71,92 @@
     "plateII": "图版 II.",
     "featureEvent": "特色活动",
     "scientixListingLink": "本活动已列入 Scientix 活动日历（European Schoolnet）",
-    "readerPerspectives": { "label": "Reader perspectives", "title": "A Universal Story Across Four Continents", "description": "Early draft chapters of the Nahiara Universe were shared with independent readers from diverse cultural backgrounds, professions, and generations. Their genuine impressions confirm the story’s resonance beyond borders.", "sourceLabel": "Read the full bilingual reader dossier", "cards": [ { "role": "Beta Reader · Retired University Professor (Switzerland)", "quote": "I read all the chapters without stopping. It made me think deeply: intriguing and very real. What humanity is doing to the earth is heartbreaking, and this story awakens that necessary reflection. The concise chapter structure works wonderfully." }, { "role": "Beta Reader · Theatre Sound & Lighting Specialist (Asian heritage / Resident in Europe)", "quote": "It has strong potential and a powerful message. The way Nahiara adapts her presence in each land is fascinating. The emergence of the Shadow transforms the whole momentum and pulls you straight in: I read it all in one sitting." }, { "role": "Beta Reader · Culinary Professional (Western culture)", "quote": "These chapters are beautiful, filled with emotion and wisdom. The words have a wonderful ability to transport you and make each landscape feel completely alive. It leaves you with a strong urge to keep exploring and learning more." }, { "role": "Beta Reader · Resident in Asia", "quote": "Nahiara stands as an ancient essence protecting the world’s flowers alongside the guardians of hope. The pace is steady, keeping the curiosity alive after every single chapter. A story I would definitely recommend." } ] },
-    "bethLordTestimonial": { "label": "Community voices", "title": "A recommendation from Frankfurt", "quote": "“It is absolutely marvelous and beautiful. It starts off like a simple poem, but it builds many layers so you barely recognize that you are being engaged in planetary and universal themes. This is one of the rare few books that, upon finishing, left me with the enduring conviction that the world needed this book long before it existed — and that now that it does, it can no longer do without it.”", "role": "Writer and Literary Reviewer (United States)", "website": "Visit bethlord.com", "instagram": "Beth Lord on Instagram", "imageAlt": "Beth Lord signing books at her official Frankfurt Book Fair booth, with the Nahiara book and promotional materials displayed on the desk." },     "homepage": { "associationLogo": "Association logo", "heroEyebrow": "International Flower Defense", "pollinatorsClockAria": "Open Pollinator Corridors", "pollinatorsClock": "Pollinator Corridors", "forumEyebrow": "1st Canary Islands Climate Change Forum · 4–5 November · Telde", "forumTitle": "Climate Change doesn’t play alone.", "forumTitleEn": "(El Cambio Climático no juega solo.)", "forumSubtitle": "You too are a guardian.", "forumSubtitleEn": "(Tú también eres un guardián.)", "forumRegistration": "Registration closed. See you on 4 and 5 November at Finca La Suerte Grande (Telde)!", "officialSource": "Official source", "forumCta": "View forum information", "climateForumTestimonial": { "label": "Canary Islands Climate Change Forum", "title": "Science that inspires protection", "quote": "“It bridges science and emotion. It does not simply explain climate change; it makes one feel it. It does not ask readers to worry; it inspires them to protect.”", "role": "Writer, Literary Reviewer & Educator (USA)", "imageAlt": "Beth Lord testimonial graphic for the I Canary Islands Climate Change Forum." }, "eventPosterLabel": "活动海报", "recentEventsLabel": "最近三项活动", "recentEventsTitle": "近期活动", "recentEventsDescription": "探索大加那利岛的艺术、花卉、传粉动物和海岸保护。", "recentEventsCta": "查看所有活动和图片集", "santJordiLabel": "CULTURAL EVENT", "santJordiTitle": "Sant Jordi 2026", "santJordiDescription": "A Barcelona gathering for literature, roses, and community, with event photography and a press area from Nahiara Association.", "santJordiCta": "View Sant Jordi →", "pressLabel": "Press", "openLabel": "Open", "eventLabel": "活动", "frankfurtTitle": "Frankfurter Buchmesse", "frankfurtDate": "Oct 2025", "istanbulTitle": "Istanbul Book Fair", "istanbulDate": "Dec 2025", "territoriesLabel": "Territories", "exploreLabel": "Explore", "emailLabel": "Email", "whatsappLabel": "WhatsApp", "logoAlt": "Nahiara logo", "youtubeLabel": "YouTube", "instagramPending": "URL pending — confirm", "contentComingSoon": "Content coming soon", "legalNotice": "Legal Notice", "privacyPolicy": "Privacy Policy", "cookieSettings": "Cookie settings", "contactLabel": "Contact", "privacyAcceptance": "I have read and accept the", "footerDescription": "International Association for the Defense of Flowers. Where humanity blooms, nature is reborn.", "copyright": "International Association for the Defense of Flowers" },
+    "readerPerspectives": {
+      "label": "Reader perspectives",
+      "title": "A Universal Story Across Four Continents",
+      "description": "Early draft chapters of the Nahiara Universe were shared with independent readers from diverse cultural backgrounds, professions, and generations. Their genuine impressions confirm the story’s resonance beyond borders.",
+      "sourceLabel": "Read the full bilingual reader dossier",
+      "cards": [
+        {
+          "role": "Beta Reader · Retired University Professor (Switzerland)",
+          "quote": "I read all the chapters without stopping. It made me think deeply: intriguing and very real. What humanity is doing to the earth is heartbreaking, and this story awakens that necessary reflection. The concise chapter structure works wonderfully."
+        },
+        {
+          "role": "Beta Reader · Theatre Sound & Lighting Specialist (Asian heritage / Resident in Europe)",
+          "quote": "It has strong potential and a powerful message. The way Nahiara adapts her presence in each land is fascinating. The emergence of the Shadow transforms the whole momentum and pulls you straight in: I read it all in one sitting."
+        },
+        {
+          "role": "Beta Reader · Culinary Professional (Western culture)",
+          "quote": "These chapters are beautiful, filled with emotion and wisdom. The words have a wonderful ability to transport you and make each landscape feel completely alive. It leaves you with a strong urge to keep exploring and learning more."
+        },
+        {
+          "role": "Beta Reader · Resident in Asia",
+          "quote": "Nahiara stands as an ancient essence protecting the world’s flowers alongside the guardians of hope. The pace is steady, keeping the curiosity alive after every single chapter. A story I would definitely recommend."
+        }
+      ]
+    },
+    "bethLordTestimonial": {
+      "label": "Community voices",
+      "title": "A recommendation from Frankfurt",
+      "quote": "“It is absolutely marvelous and beautiful. It starts off like a simple poem, but it builds many layers so you barely recognize that you are being engaged in planetary and universal themes. This is one of the rare few books that, upon finishing, left me with the enduring conviction that the world needed this book long before it existed — and that now that it does, it can no longer do without it.”",
+      "role": "Writer and Literary Reviewer (United States)",
+      "website": "Visit bethlord.com",
+      "instagram": "Beth Lord on Instagram",
+      "imageAlt": "Beth Lord signing books at her official Frankfurt Book Fair booth, with the Nahiara book and promotional materials displayed on the desk."
+    },
+    "homepage": {
+      "associationLogo": "Association logo",
+      "heroEyebrow": "国际花卉防御",
+      "pollinatorsClockAria": "Open Pollinator Corridors",
+      "pollinatorsClock": "Pollinator Corridors",
+      "forumEyebrow": "第一届加那利群岛气候变化论坛 · 11 月 4 日至 5 日 · 特尔德",
+      "forumTitle": "气候变化并不是单独发生的。",
+      "forumTitleEn": "（El Cambio Climático 没有独奏。）",
+      "forumSubtitle": "You too are a guardian.",
+      "forumSubtitleEn": "（Tú también eres un Guardián。）",
+      "forumRegistration": "注册已关闭。 11 月 4 日至 5 日在 Finca La Suerte Grande（特尔德）见！",
+      "officialSource": "Official source",
+      "forumCta": "View forum information",
+      "climateForumTestimonial": {
+        "label": "加那利群岛气候变化论坛",
+        "title": "激发保护的科学",
+        "quote": "“它架起了科学和情感的桥梁。它不只是解释气候变化；它让人们感受到它。它不会让读者担心；它激励他们去保护。”",
+        "role": "作家、文学评论家和教育家（美国）",
+        "imageAlt": "贝丝·罗德 (Beth Lord) 在加那利群岛气候变化论坛上的感言图片。"
+      },
+      "eventPosterLabel": "活动海报",
+      "recentEventsLabel": "最近三项活动",
+      "recentEventsTitle": "近期活动",
+      "recentEventsDescription": "探索大加那利岛的艺术、花卉、传粉动物和海岸保护。",
+      "recentEventsCta": "查看所有活动和图片集",
+      "santJordiLabel": "CULTURAL EVENT",
+      "santJordiTitle": "Sant Jordi 2026",
+      "santJordiDescription": "巴塞罗那的文学、玫瑰和社区聚会，设有活动摄影和纳希亚拉协会的新闻区。",
+      "santJordiCta": "View Sant Jordi →",
+      "pressLabel": "Press",
+      "openLabel": "Open",
+      "eventLabel": "活动",
+      "frankfurtTitle": "Frankfurter Buchmesse",
+      "frankfurtDate": "Oct 2025",
+      "istanbulTitle": "Istanbul Book Fair",
+      "istanbulDate": "Dec 2025",
+      "territoriesLabel": "Territories",
+      "exploreLabel": "Explore",
+      "emailLabel": "Email",
+      "whatsappLabel": "WhatsApp",
+      "logoAlt": "Nahiara logo",
+      "youtubeLabel": "YouTube",
+      "instagramPending": "URL pending — confirm",
+      "contentComingSoon": "Content coming soon",
+      "legalNotice": "Legal Notice",
+      "privacyPolicy": "Privacy Policy",
+      "cookieSettings": "Cookie settings",
+      "contactLabel": "Contact",
+      "privacyAcceptance": "我已阅读并接受",
+      "footerDescription": "国际花卉保护协会。人类绽放的地方，自然就重生。",
+      "copyright": "国际花卉保护协会",
+      "forumPosterAlt": "纳希亚拉协会气候变化研讨会海报"
+    },
     "recentEvents": {
       "heading": "近期活动",
       "intro": "快速进入 Universo Nahiara 最新的公共聚会、工作坊和社区活动页面。",
@@ -219,8 +303,8 @@
       "factDateSecondary": "2026年6月21日",
       "factLocationLabel": "地点",
       "factAudienceLabel": "参与对象",
-      "factLocationPrimary": "La Blanca, Sardina del Sur",
-      "factLocationSecondary": "Santa Lucia de Tirajana, Gran Canaria",
+      "factLocationPrimary": "南撒丁岛拉布兰卡",
+      "factLocationSecondary": "圣卢西亚德蒂拉哈纳, 大加那利岛",
       "factAudiencePrimary": "面向所有公众开放",
       "factAudienceSecondary": "免费入场",
       "factAudienceDetail": "免费 - 无需报名",
@@ -260,7 +344,46 @@
       "aquamundiCta": "打开 aquamundi.org",
       "posterAlt": "画出花和它的传粉者活动海报",
       "pollinatorAlt": "传粉蜜蜂",
-      "flowerAlt": "代表性花卉插图"
+      "flowerAlt": "代表性花卉插图",
+      "eventDayLabel": "活动当天",
+      "eventDayTitle": "拉布兰卡，盛开",
+      "eventDayBody": "拉布兰卡所有授粉媒介日的视觉记录：家庭、儿童、机构访客以及 2026 年 6 月 21 日创作的花卉和授粉媒介集体壁画。",
+      "eventDayPhotos": [
+        {
+          "caption": "拉布兰卡迎来所有传粉媒介日 - 2026 年 6 月 21 日 - 南沙丁岛，圣卢西亚德蒂拉哈纳",
+          "secondary": "拉布兰卡迎来所有传粉媒介日 - 2026 年 6 月 21 日 - 南沙丁岛，圣卢西亚德蒂拉哈纳"
+        },
+        {
+          "caption": "画出你国家的花和你最喜欢的传粉者——所有年龄，所有起源，同一个世界",
+          "secondary": "画出你国家的花和你最喜欢的传粉者——所有年龄，所有起源，同一个世界"
+        },
+        {
+          "caption": "纸花工作坊 - 参考花之守护者纸牌游戏 - 所有传粉者日",
+          "secondary": "纸花工作坊 - 参考花之守护者纸牌游戏 - 所有传粉者日"
+        },
+        {
+          "caption": "机构访问 - 圣卢西亚德蒂拉哈纳市长和协会董事会公民参与议员 - 出席者还有：欧盟委员会授粉媒介青年公民大会成员 Alexandra；像她这样的年轻人为此类倡议发出了真实的声音和知名度 - 2026 年 6 月 21 日",
+          "secondary": "机构访问 - 圣卢西亚德蒂拉哈纳市长和协会董事会公民参与议员 - 出席者还有：欧盟委员会授粉媒介青年公民大会成员 Alexandra；像她这样的年轻人为此类倡议发出了真实的声音和知名度 - 2026 年 6 月 21 日"
+        },
+        {
+          "caption": "亚历山德拉，欧盟委员会传粉者青年公民大会成员，与 Universo Nahiara 的创造者马蒂亚斯·冈萨雷斯 - 亚历山德拉画了加那利蜥蜴，这是有记录的加那利群岛特有植物群的传粉者，并获得了花卉守护者文凭 - 2026 年 6 月 21 日",
+          "secondary": "亚历山德拉，欧盟委员会传粉者青年公民大会成员，与 Universo Nahiara 的创造者马蒂亚斯·冈萨雷斯 - 亚历山德拉画了加那利蜥蜴，这是有记录的加那利群岛特有植物群的传粉者，并获得了花卉守护者文凭 - 2026 年 6 月 21 日"
+        },
+        {
+          "caption": "所有授粉媒介日闭幕 - 国际保护花卉协会董事会在来自世界各地的花朵和授粉媒介的集体壁画旁边 - 南撒丁岛拉布兰卡 - 2026 年 6 月 21 日 - 所有艺术品将很快在专用链接上提供",
+          "secondary": "所有授粉媒介日闭幕 - 国际保护花卉协会董事会在来自世界各地的花朵和授粉媒介的集体壁画旁边 - 南撒丁岛拉布兰卡 - 2026 年 6 月 21 日 - 所有艺术品将很快在专用链接上提供"
+        }
+      ],
+      "artworkGalleryLabel": "儿童艺术作品",
+      "artworkGalleryTitle": "四十一张床单，一座移动花园",
+      "artworkGalleryBody": "现在，这些图画就像一张展览桌一样移动：视野中的三件作品，从第一张开始编号，每幅图像旁边都附有策展说明。悬停可暂停卷轴。",
+      "artworkPlateLabel": "板材",
+      "artworkDateLocation": "2026 年 6 月 21 日 - 拉布兰卡",
+      "artworkUnknownAuthor": "作者待确认",
+      "artworkFooterTitle": "画出你祖国的花",
+      "archiveLabel": "活动档案",
+      "archiveTitle": "更多来自 La Blanca 的精彩瞬间",
+      "archiveBody": "共享事件文件夹中的其他照片，作为紧凑的视觉档案保存在当天的主要故事旁边。"
     }
   },
   "submitArtwork": {
@@ -531,5 +654,697 @@
     "themes": "冬至植物学、协同进化与传粉者、古典艺术及公民参与。",
     "accessLabel": "入场与活动",
     "access": "免费入场，并设有适合家庭的活动。日期和地点待公布。"
+  },
+  "botanicalTree": {
+    "title": "发光的植物树",
+    "titleLead": "被照亮的",
+    "titleAccent": "植物树",
+    "description": "Universo Nahiara 的互动植物装置。",
+    "loading": "照亮植物树",
+    "rotate": "旋转树和天空。拖动或使用箭头键。",
+    "pause": "暂停动作",
+    "resume": "恢复运动",
+    "intro": "打开植物板，露出隐藏在星星中的花朵。",
+    "constellations": "植物星座",
+    "discovered": "发现",
+    "discoveredItem": "{name}，发现",
+    "progress": "已发现 {count} 个，共 {total} 个",
+    "bloom": "花正盛开",
+    "guide": "现场指导",
+    "guideTitle": "植物园指南",
+    "closeGuide": "近距离指导",
+    "finish": "木饰面",
+    "pine": "琥珀松",
+    "carved": "雕刻生长",
+    "smoked": "烟熏木",
+    "save": "保存明信片",
+    "saving": "正在创建明信片...",
+    "saveError": "无法保存明信片。再试一次。",
+    "speciesLabel": "物种",
+    "closeReading": "关闭阅读面板",
+    "plateEnglish": "英文植物板块",
+    "plateSpanish": "原味植物盘·西班牙语",
+    "viewPlate": "查看全尺寸板",
+    "readingLanguage": "阅读语言",
+    "sample": "原型阅读文本",
+    "plateAlt": "{name}的植物图版",
+    "species": {
+      "holly": {
+        "name": "冬青",
+        "summary": "冬青是一种常绿乔木或灌木，叶子有光泽，通常有刺。它的红色浆果可以在树枝上度过整个冬天。"
+      },
+      "rose": {
+        "name": "圣诞玫瑰",
+        "summary": "圣诞玫瑰是嚏根草。它的浅色花朵可以在寒冷的月份开放，具体取决于气候。"
+      },
+      "cactus": {
+        "name": "圣诞仙人掌",
+        "summary": "圣诞仙人掌属于蟹爪兰属，原产于巴西。它们的茎扁平且分段，花朵出现在尖端。"
+      }
+    },
+    "controls": {
+      "rotateLeft": "向左旋转",
+      "resetView": "重置视图",
+      "rotateRight": "向右旋转",
+      "find": "寻找一朵花或一个星座",
+      "example": "例如，猎户座",
+      "noMatches": "没有匹配的条目。",
+      "region": "盘子上显示的区域",
+      "anchor": "天球位置",
+      "licence": "数据许可",
+      "orchid": "潮湿热带森林的附生兰花，原产于墨西哥东南部至洪都拉斯。"
+    },
+    "sky": {
+      "UMa": {
+        "title": "大熊座",
+        "name": "冬青",
+        "note": "北斗七星是大熊座内的七颗星图案。",
+        "region": "温带欧洲"
+      },
+      "Ori": {
+        "title": "猎户座",
+        "name": "圣诞玫瑰",
+        "note": "三颗几乎对齐的恒星标志着猎户座腰带。",
+        "region": "中欧"
+      },
+      "Cas": {
+        "title": "仙后座",
+        "name": "槲寄生",
+        "note": "它的五颗最著名的恒星形成 W 或 M，具体取决于其方向。",
+        "region": "欧洲和亚洲"
+      },
+      "UMi": {
+        "title": "小熊座",
+        "name": "高山紫罗兰",
+        "note": "北极星位于北天极附近，标志着小北斗七星柄的末端。",
+        "region": "欧洲阿尔卑斯山"
+      },
+      "Aur": {
+        "title": "御夫座",
+        "name": "雪花莲",
+        "note": "五车二是御夫座（御夫座）中最亮的星星。",
+        "region": "比利牛斯山脉到高加索地区"
+      },
+      "Tau": {
+        "title": "金牛座",
+        "name": "野生仙客来",
+        "note": "金牛座包含毕宿五和昴宿星团（一个疏散星团）。",
+        "region": "东地中海"
+      },
+      "Per": {
+        "title": "珀尔修斯",
+        "name": "草莓树",
+        "note": "英仙座流星雨似乎是从英仙座占据的天空部分辐射出来的。",
+        "region": "地中海盆地"
+      },
+      "And": {
+        "title": "仙女座",
+        "name": "纸白水仙",
+        "note": "仙女座星系 M31 得名，该星系在黑暗天空下肉眼可见。",
+        "region": "地中海和北非"
+      },
+      "Gem": {
+        "title": "双子座",
+        "name": "冬天的山茶花",
+        "note": "卡斯托尔和波勒克斯标记了双胞胎的头部。",
+        "region": "日本"
+      },
+      "CMa": {
+        "title": "大犬座",
+        "name": "腊梅",
+        "note": "天狼星是夜空中最亮的星星，属于大犬座。",
+        "region": "中国"
+      },
+      "Leo": {
+        "title": "狮子座",
+        "name": "一品红",
+        "note": "轩辕十四标志着镰刀的底部，星星图案形成了狮子的头部。",
+        "region": "墨西哥和中美洲"
+      },
+      "Vir": {
+        "title": "处女座",
+        "name": "平安夜兰花",
+        "note": "角宿一是处女座最亮的恒星。",
+        "region": "中美洲"
+      },
+      "Cyg": {
+        "title": "天鹅座",
+        "name": "阿拉伯茉莉",
+        "note": "天津四标志着北十字的一端，这是天鹅座内的一种图案。",
+        "region": "菲律宾和印度"
+      },
+      "Peg": {
+        "title": "飞马座",
+        "name": "紫色兰花树",
+        "note": "飞马座大四边形的一角是仙女座的一颗恒星。",
+        "region": "印度和印度支那"
+      },
+      "Aqr": {
+        "title": "水瓶座",
+        "name": "火焰百合",
+        "note": "水瓶座传统上被描述为水瓶座。",
+        "region": "热带非洲"
+      },
+      "Psc": {
+        "title": "双鱼座",
+        "name": "圣诞兰花",
+        "note": "传统的人物形象是用绳子连接的两条鱼。",
+        "region": "委内瑞拉和哥伦比亚"
+      },
+      "Sgr": {
+        "title": "射手座",
+        "name": "孤挺花",
+        "note": "银河系的中心位于人马座方向。",
+        "region": "中美洲和南美洲"
+      },
+      "Sco": {
+        "title": "天蝎座",
+        "name": "圣诞仙人掌",
+        "note": "心宿二是一颗红超巨星，位于天蝎座的中心。",
+        "region": "巴西东南部"
+      },
+      "Lyr": {
+        "title": "天琴座",
+        "name": "复活节仙人掌",
+        "note": "织女星是天琴座最亮的恒星，也是夏季大三角的一角。",
+        "region": "巴西东南部"
+      },
+      "Eri": {
+        "title": "波江座",
+        "name": "火焰藤",
+        "note": "天河波江座从猎户座附近蜿蜒流向阿赫纳尔。",
+        "region": "巴西、巴拉圭和阿根廷"
+      },
+      "Phe": {
+        "title": "凤凰城",
+        "name": "圣诞普罗蒂亚",
+        "note": "凤凰座是南方星座，其最亮的恒星是安卡星。",
+        "region": "南非"
+      },
+      "Pav": {
+        "title": "孔雀",
+        "name": "彗星兰",
+        "note": "孔雀座是一个以孔雀为代表的南方星座。",
+        "region": "马达加斯加"
+      },
+      "Cru": {
+        "title": "症结所在",
+        "name": "普胡图卡瓦",
+        "note": "南十字星的长轴有助于定位近似的南天极。",
+        "region": "新西兰"
+      },
+      "Cen": {
+        "title": "半人马座",
+        "name": "澳大利亚圣诞灌木丛",
+        "note": "半人马座包含半人马座阿尔法星，这是距离太阳最近的恒星系统。",
+        "region": "澳大利亚东部"
+      },
+      "Car": {
+        "title": "嘉琳娜",
+        "name": "圣诞钟声",
+        "note": "船底座包含老人星，夜空中第二亮的恒星。",
+        "region": "澳大利亚东部"
+      }
+    }
+  },
+  "archive": {
+    "navLabel": "花卉档案馆",
+    "backToArchive": "返回花卉档案",
+    "eyebrow": "国际弗洛雷斯防卫协会",
+    "title": "花卉档案馆",
+    "subtitle": "国花的世界参考——历史、官方声明、集邮代表和保护状况。所有 195 个国家。",
+    "statCountries": "索引国家",
+    "statProfiles": "完整个人资料已发布",
+    "statSeries": "推出系列",
+    "launchLabel": "系列 001 — 发射国家",
+    "allCountries": "所有 195 个国家",
+    "searchPlaceholder": "按国家、花卉或 SAN 搜索...",
+    "filterAll": "所有配置文件",
+    "filterComplete": "完成",
+    "filterPending": "准备中",
+    "contentPending": "内容准备中",
+    "viewProfile": "查看个人资料",
+    "noResults": "没有符合您搜索条件的国家/地区。",
+    "footerNote": "《花卉档案》是国际鲜花防卫协会正在出版的出版物。新的个人资料每周发布。",
+    "declarationLabel": "官方声明",
+    "conservationLabel": "保护",
+    "cardGameLabel": "卡牌游戏",
+    "bookLabel": "预订",
+    "historyLabel": "花卉历史",
+    "stampLabel": "集邮邮票",
+    "stampPending": "邮票图像有待公共领域或许可状态的验证。",
+    "notFound": "找不到个人资料",
+    "notFoundDesc": "此国家概况尚不存在或仍在由我们的编辑团队准备。",
+    "returnToArchive": "返回花卉档案馆"
+  },
+  "guardianes2026": {
+    "artworks": {
+      "1": {
+        "curatorial": "金伯莉给她的大黄蜂穿上了深蓝色的衣服，并为它的头部保留了一个温暖的陶土，两只巨大的、清醒的绿色眼睛向外张望。颜色到处都逃脱了轮廓，带着一个人画画然后冲出去继续玩耍的快乐的匆忙，而这种自由正是她的特色。"
+      },
+      "2": {
+        "curatorial": "在中心，一朵大红色的花朵以炽热的强度张开花瓣，周围是淡紫色和淡紫色的叶子，像柔软的阴影一样包裹着它。下面，绿松石色的花朵以清新、意想不到的气息打破了温暖的和谐。"
+      },
+      "3": {
+        "curatorial": "安伯莉没有选择一种颜色：她选择了所有颜色。她的花瓣围绕着一颗黄色的心，闪烁着蓝色、紫色、橙色和粉色的光芒，一朵深红色的玫瑰在绿叶中探出头来。整件作品就像一道即将绽放的彩虹。"
+      },
+      "4": {
+        "curatorial": "飞蛾以完美对称的方式展开，每个翅膀都以粉红色、绿色、蓝色和紫色的马赛克形式相互呼应，就像彩色玻璃一样。金色的头部和石榴石的胸部聚集了整个构图的温暖。"
+      },
+      "5": {
+        "curatorial": "拉尼姆从一整片大丽花中只选择一株以黄色盛开，其余的则以铅笔灰色呈现，就像无声的回声。在一侧，红色的笔触就像是敢于表现自己的色彩低语。"
+      },
+      "6": {
+        "curatorial": "伊内斯让整个页面充满了生机：一朵黄色的花朵和一朵粉红色的花朵在绿叶中开放，周围环绕着在纸上舞动的螺旋和涂鸦。黄色的太阳在角落里注视着，一圈绿草封闭了画面，仿佛欢乐无法融入边缘。"
+      },
+      "7": {
+        "curatorial": "达维尼娅展开三朵珊瑚红色的木槿花，每朵花瓣上都有细密的纹理，赋予它们体积和轻柔的颤动。叶子呈平静的绿色，轻松地托着花朵，就像熟悉花园的人一样。"
+      },
+      "8": {
+        "curatorial": "他们将他的芙蓉花点燃，呈现出强烈的粉红色，红色的笔触看起来像是在移动，而雄蕊的金色柱子则在每朵花的中心升起。在它们周围，有一些松散的红色痕迹，给人一种被夹住的花朵的感觉。"
+      },
+      "9": {
+        "curatorial": "拉奎尔用浅粉色画了一朵玫瑰，黄色的心向空气开放，旁边聚集着一簇橙色、红色、紫色和金色的花蕾。叶子呈自然、细致的绿色，以植物的精致构成了整个场景。"
+      },
+      "10": {
+        "curatorial": "卡塔琳娜（Catalina）让两朵向日葵燃烧起来，黄色的花瓣围绕着深邃的、几乎是夜间石榴石的中心。绿色的花蕾和微红色的茎给一朵似乎总是向着光的花朵增添了泥土的力量。"
+      },
+      "11": {
+        "curatorial": "宝拉让一朵巨大的花朵旋转，它的花瓣从黄色变为柠檬绿，再变为红色，最后变为橙色，围绕着深色浓密的花心。她用棕色、深蓝色和紫色的叶子围绕着它，并在空气中散布着彩色的小卷曲，仿佛花朵正在发出火花。"
+      },
+      "12": {
+        "curatorial": "玛蒂娜用粉红色、奶油色和蓝色交替的花瓣装饰她的向日葵，用金色的环框住中心，守护着紫罗兰色的心。她把茎和叶留成铅笔灰色，这样所有的光线都留在上面的花里。"
+      },
+      "13": {
+        "curatorial": "一朵莲花开放时呈白色，边缘略带粉红色，中央有一个红色花瓣围绕着一个亮黄色的点。在它的下面，一片漂浮的绿叶将水面上的景象固定下来。"
+      },
+      "14": {
+        "curatorial": "他们勒将他的瓢虫涂成粉红色，上面点缀着大黑点，头上留下了一张小笑脸。两根黄色触角和几条灰色腿完成了这个花园的小守护者。"
+      },
+      "15": {
+        "curatorial": "亚雷利（Yarely）在一颗黄色的心周围打开一朵白色和粉红色花瓣的睡莲，搁在绿色的叶子上。在它的周围，一些松散的蓝色笔触勾勒出水面，就像匆忙想象的池塘一样。"
+      },
+      "16": {
+        "curatorial": "梅兰妮摊开一朵玫瑰红色的大玫瑰，用柔软的纹理塑造每片花瓣，赋予它身体，并用即将开放的珊瑚花蕾为场景加冕。嫩绿的叶子平静地拥抱着花朵。"
+      },
+      "17": {
+        "curatorial": "维奥莱塔用各种颜色的碎片——蓝色、绿色、红色和紫色——拼凑出一张脸，这些碎片像活生生的马赛克一样拼凑在一起。她用珊瑚色、粉色和蓝色的花朵将它框起来，直到脸和花园似乎浑然一体。"
+      },
+      "18": {
+        "curatorial": "Neyzan 没有重复任何一种颜色：她的花的每片花瓣都是不同的 - 红色与蓝色，绿色与黄色，橙色与粉色 - 在一个永不停歇的轮子中。绿色的茎用一对宁静的叶子从下面支撑着它。"
+      },
+      "19": {
+        "curatorial": "莱娅用绿色、红色、蓝色和黄色点亮了蝴蝶的一只翅膀，而另一只翅膀则几乎空白，就像是在邀请她继续前进。橙色的小头像在中心微笑，图画保持开放状态，位于颜色和纸张之间。"
+      },
+      "20": {
+        "curatorial": "厄尔巴岛选择黄色作为一朵花，并将睡莲的其余部分保留为铅笔灰色，就像一个沉睡的花园，只有一朵花从中醒来。下面，蓝色的水池汇聚了倒影，树叶间出现了几抹绿色和红色。"
+      },
+      "21": {
+        "curatorial": "向日葵的上花瓣呈橙色和红色，然后逐渐下降为柔和的黄色，而花朵的其余部分和邻近的花蕾则保持铅笔灰色。中心由石墨制成，保持着像半升起的太阳一样的火焰梯度。"
+      },
+      "22": {
+        "curatorial": "一朵玫瑰分成两个世界：下半部分燃烧成饱满的、响亮的红色，而上半部分则保持轮廓的白色，未受影响。这种对比使花朵在绽放的那一刻凝固成一种姿态。"
+      },
+      "23": {
+        "curatorial": "蜂鸟将各种颜色集中在一个小小的身体中：头部和背部为暖棕色，一只翅膀为蓝色，另一只翅膀为粉红色，喉咙为绿色，尾巴为黄色，喙呈红色。一只小小的传粉者盛装庆祝。"
+      },
+      "24": {
+        "curatorial": "尤雷娜摊开一束红色和珊瑚色的木槿花，让每片花瓣的纹理从淡粉色变为亮红色。叶子呈现出新鲜的锯齿状绿色，将花朵框起来，充满了整个花园的活力。"
+      },
+      "25": {
+        "curatorial": "瓦莱里娅（Valeria）在新鲜、明亮的绿色心周围打开一朵巨大的黄色花瓣非洲菊。脚下，茎上冒出一朵红、粉红的花蕾，像是一个还不敢开放的承诺。"
+      },
+      "27": {
+        "curatorial": "卡塔琳娜将大丽花的上半部分染成鲜艳的蓝色，将下半部分留在纸上的白色上，仅用线条绘制。上方出现一对绿叶，花朵悬浮在色彩与轮廓之间。"
+      },
+      "28": {
+        "curatorial": "玛蒂娜用心形、星星和小圆点围绕着她那朵巨大的红色非洲菊，这些小圆点在整个页面上跳舞，仿佛这朵花无法保持静止。淡紫色的中心和绿松石色的茎构成了充满纯粹欢乐的一页。"
+      },
+      "29": {
+        "curatorial": "坎德拉保留了花朵中心的颜色：中心是蓝色、绿松石色、紫罗兰色和粉色，而外部花瓣则保持白色和灰色。这朵花最旺盛的火焰就在中间。"
+      },
+      "30": {
+        "curatorial": "贾纳特用深紫罗兰色和红色边缘画出了她最大的芙蓉花，并在绿叶中点缀着粉色和黄色的花朵。颜色随处可见，超出了轮廓，就像一个以自己的方式绘画的人一样自发。"
+      },
+      "31": {
+        "curatorial": "莱娅展开了一朵巨大的红玫瑰，花瓣浓密而充满活力，花蕾的顶部与同样的红光相呼应。叶子呈深绿色，优雅地托着花朵。"
+      },
+      "32": {
+        "curatorial": "两朵向日葵在温暖的石榴石中心周围发出强烈的黄色光芒，而花簇的其余部分则保持石墨灰色。这种对比使得两朵彩色的花朵闪闪发光，仿佛它们容纳了整体的所有光芒。"
+      },
+      "33": {
+        "curatorial": "印度将她的玫瑰几乎完全保留在白色轮廓中，并保留了两片叶子的颜色，以鲜艳的绿色点亮。这朵花等待着，经过精心绘制，准备在那一刻到来时接受它的颜色。"
+      },
+      "34": {
+        "curatorial": "里哈姆将她的中心花朵染成深红色，心呈黄色，并将单片叶子染成绿色，叶脉略带红色。花束的其余部分保持灰色线条，就像一个尚未醒来的花园。"
+      },
+      "35": {
+        "curatorial": "内马尔为一整套授粉昆虫——蜜蜂、蝴蝶、大黄蜂、蜂鸟、瓢虫、飞蛾、甲虫和蝙蝠——赋予了它们自己的调色板：黄色和蓝色、珊瑚色、金色和紫色。这是一个小系列，花园里的每一种生物都拥有自己的颜色。"
+      }
+    },
+    "navHome": "首页",
+    "navPollinators": "传粉者日",
+    "facts": {
+      "date": {
+        "label": "日期",
+        "primary": "2026 年 6 月 19 日",
+        "secondary": "周二 18:30 起"
+      },
+      "location": {
+        "label": "地点",
+        "primary": "埃尔卡纳里奥公园",
+        "secondary": "AA.VV。维雷达·埃尔·卡纳里奥 (Vereda El Canario)，圣卢西亚·德·蒂拉哈纳"
+      },
+      "gathering": {
+        "label": "聚会",
+        "primary": "适合所有年龄段",
+        "secondary": "艺术、游戏和生物多样性"
+      }
+    },
+    "hero": {
+      "title": "花的守护者",
+      "subtitle": "纳希亚拉与花之守护者",
+      "description": "一个充满创造力、玩耍和社区共同庆祝花朵和传粉媒介的下午。",
+      "badge": "活动",
+      "posterLabel": "活动海报",
+      "posterTime": "18:30 起",
+      "posterAlt": "纳希亚拉与鲜花守护者活动海报",
+      "posterCaption": "官方海报奠定了此次活动的视觉记忆。"
+    },
+    "story": {
+      "label": "事件记忆",
+      "title": "公共广场变身共享花园",
+      "body1": "纳希亚拉和 AA.VV。 Vereda El Canario 带领儿童和家庭一起通过绘画、玩耍、识别花朵以及庆祝保护生物多样性的人们来学习。",
+      "body2": "绘画展览和集体壁画留下了一个关于传统、文化和社区的下午的清晰记录。"
+    },
+    "artwork": {
+      "label": "6 月 19 日的作品",
+      "title": "一张保留下午色彩的桌子",
+      "intro": "完整的系列保持了收到的顺序并尊重工作室的多样性：授粉媒介表、花卉研究和富有想象力的作品。",
+      "plate": "板材",
+      "work": "工作",
+      "imageAlt": "纳希亚拉与花朵守护者的艺术作品",
+      "unknownAuthor": "作者未注明",
+      "dateLocation": "2026 年 6 月 19 日 - Parque El Canario",
+      "digitizedWorks": "数字化作品"
+    },
+    "photos": {
+      "label": "活动当天",
+      "title": "盛开的加那利公园",
+      "intro": "聚会的视觉记录：家庭、游戏桌、图画、文凭以及 2026 年 6 月 19 日创作的花卉和传粉者集体壁画。",
+      "imageAlt": "纳希亚拉与花之守护者活动照片",
+      "captionTitle": "纳希亚拉与花之守护者",
+      "captionDate": "埃尔卡纳里奥公园 - 2026 年 6 月 19 日"
+    },
+    "close": {
+      "label": "主办单位",
+      "title": "纳希亚拉宇宙",
+      "body": "纳希亚拉与花朵守护者，与 AA.VV 合作。 Vereda El Canario 和圣卢西亚德蒂拉哈纳镇议会。",
+      "info": "信息",
+      "website": "网站"
+    }
+  },
+  "forumCanario": {
+    "metadataTitle": "气候变化并不是单独发生的。 |纳希亚拉协会",
+    "metadataDescription": "你也是一个监护人。 11 月 4 日至 5 日在特尔德举行的第一届加那利群岛气候变化论坛上为 5 岁及以上儿童举办的讲习班。",
+    "back": "联盟与合作",
+    "officialRegistration": "论坛注册截至 10 月 28 日",
+    "age": "5 岁及以上",
+    "dates": "11 月 4 日至 5 日",
+    "place": "特尔德",
+    "titleLine1": "气候变化",
+    "titleLine2": "不单独玩。",
+    "eventName": "纳希亚拉协会参加第一届加那利群岛气候变化论坛",
+    "organizerCredit": "加那利群岛政府和 Oficinas Verdes 主办的论坛",
+    "subtitle": "你也是一个监护人。",
+    "eventDetails": "我们协会于2026年11月4日至5日参加了在特尔德举行的第一届加那利群岛气候变化论坛。",
+    "sourceShort": "官方来源",
+    "sourceFull": "来源：官方论坛节目",
+    "scheduleLabel": "论坛日期",
+    "openVenueMap": "在 Google 地图上查看场地",
+    "venue": "Finca La Suerte Grande · 特尔德",
+    "workshopLabel": "车间",
+    "workshopName": "儿童气候变化",
+    "registrationLabel": "注册",
+    "registrationDeadline": "登记已截止",
+    "officialForm": "官方论坛表格",
+    "posterLabel": "纳希亚拉海报",
+    "posterAlt": "插图 Nahiara 海报，上面有红色 tajinaste、黑蜜蜂、泰德山和 Roque Nublo：11 月 4 日至 5 日在特尔德举行的儿童气候变化研讨会； 10 月 28 日之前注册",
+    "landscapeCaption": "泰德山和罗克努布洛的说明性景观。",
+    "teideSourceLabel": "来源：泰德山",
+    "nubloSourceLabel": "资料来源：罗克·努布洛",
+    "participationLabel": "我们的参与",
+    "participationHeading": "共同学习的空间",
+    "participationText": "纳希亚拉协会参加了 2026 年 11 月 4 日至 5 日在特尔德 Finca La Suerte Grande 举行的第一届加那利群岛气候变化论坛。",
+    "familiesLabel": "对于家庭",
+    "familiesText": "论坛活动包括在这两天为 5 岁及以上儿童举办的气候变化研讨会。",
+    "howToLabel": "如何参加",
+    "howToHeading": "登记已截止",
+    "registrationInstruction": "注册已关闭。 Asociación Nahiara 将于 11 月 4 日至 5 日在特尔德的 Finca La Suerte Grande 参加。",
+    "step1": "打开论坛的官方注册表。",
+    "step2": "对于“Cambio climático para niños”研讨会问题选择“是”。",
+    "step3": "组织者将通过电子邮件发送儿童所需的信息和文件。",
+    "openRegistration": "登记已截止",
+    "officialFormLink": "链接至我们网站上的官方表格",
+    "footer": "纳希亚拉协会·气候变化并不是单独发挥作用。",
+    "backToCollaborations": "返回合作"
+  },
+  "eventsDirectory": {
+    "title": "活动与工作坊",
+    "description": "探索大加那利岛的社区研讨会、保护和团结活动。",
+    "home": "首页",
+    "view": "查看活动",
+    "poster": "活动海报",
+    "pending": "后续照片",
+    "reportGallery": "报告和画廊",
+    "dedicated": "活动专题",
+    "open": "打开页面",
+    "forumReport": "论坛报告",
+    "report": "活动纪实",
+    "archive": "完整档案和原始详细信息",
+    "weekend": "10月10日和11日的作品",
+    "gallery": "画廊",
+    "openImage": "打开图片",
+    "artwork": "艺术品",
+    "image": "图片",
+    "mediaPending": "照片和艺术品将在可用时添加。",
+    "boothPending": "展位和衣夹展示照片仍有待添加。",
+    "source": "协会原始资料文件夹",
+    "all": "探索所有活动",
+    "language": "语言",
+    "events": "活动",
+    "community": {
+      "draw-your-countrys-flower": {
+        "title": "画出你国家的花",
+        "location": "维辛达里奥, 大加那利岛",
+        "report": "家庭和儿童参加了社区绘画研讨会，庆祝各自国家的花朵。"
+      },
+      "flower-and-pollinator": {
+        "title": "画出你们国家的花和它的传粉媒介",
+        "location": "埃尔加那利公园, 大加那利岛",
+        "report": "在埃尔加那利公园，参与者画了花朵和它们的传粉媒介。活动档案汇集了研讨会照片和完成的图纸。"
+      },
+      "world-pollinators-day": {
+        "title": "世界授粉媒介日·协会宣言",
+        "location": "拉布兰卡, 大加那利岛",
+        "report": "该协会宣布 6 月 21 日为“所有授粉者日”。这次聚会让家人聚集在鲜花、传粉者和集体壁画周围。"
+      },
+      "solidarity-drawing-la-karpa": {
+        "title": "Mercado del Coleccionismo 的团结画",
+        "location": "La Karpa, 维辛达里奥, 大加那利岛",
+        "report": "该协会在 Mercado del Coleccionismo 举办了声援抽奖活动，为委内瑞拉和哥伦比亚的地震灾民筹集资金。画廊展示了协会分享的已完成的艺术品。"
+      },
+      "santo-domingo-market": {
+        "title": "二手服装、花卉市场",
+        "location": "圣多明各广场, 贝格塔, 大加那利岛拉斯帕尔马斯",
+        "report": "该协会参加了圣多明各广场的跳蚤市场，出售二手服装和插花。 10 月 10 日至 11 日周末的艺术品一起展出；个别作品尚未分配到特定日期。"
+      },
+      "patas-por-vegueta": {
+        "title": "蔬菜帕塔斯",
+        "location": "圣多明各广场, 贝格塔, 大加那利岛拉斯帕尔马斯",
+        "report": "Patas por Vegueta 的绘画工作坊将花卉和动物保护结合在一起。共享画廊包含 10 月 10 日至 11 日的艺术作品；源文件夹不分隔这两天。"
+      },
+      "limpieza-dia-mundial-del-suelo-2026": {
+        "title": "世界土壤日海岸清理",
+        "location": "Pozo Izquierdo / Salinas de Tenefé, 圣卢西亚德蒂拉哈纳, 大加那利岛",
+        "report": "在世界土壤日，该协会与 Fénix Canarias 和 Rebuscando 一起清除 Pozo Izquierdo 和 Salinas de Tenefé 周围海岸的塑料和其他废物，Salinas de Tenefé 是一座 18 世纪的盐场，作为文化遗址受到保护。风和潮汐将垃圾带过海岸线。去除它有助于保护沿海土壤、本土花卉及其传粉媒介以及海洋生物。"
+      }
+    },
+    "features": {
+      "/events/flores-de-navidad": {
+        "title": "世界各地的圣诞花",
+        "location": "巴洛斯广场 · 18 日 23 日 / 2026 年 12 月"
+      },
+      "/dia-de-todas-las-flores": {
+        "title": "百花节",
+        "location": "2026 年 12 月 12 月 21 日"
+      },
+      "/events/circular-monday-2026": {
+        "title": "大加那利岛的循环星期一",
+        "location": "大加那利岛 · 2026 年 11 月 23 日"
+      },
+      "/alianzas-academicas-e-institucionales/foro-canario-cambio-climatico-2026/cronica": {
+        "title": "加那利群岛气候变化论坛",
+        "location": "特尔德 · 2026 年 11 月 4–5 日"
+      },
+      "/eventos/frankfurt-buchmesse-2025": {
+        "title": "法兰克福书展",
+        "location": "法兰克福 · 2025"
+      },
+      "/eventos/estambul-istanbul-book-fair-2025": {
+        "title": "伊斯坦布尔书展",
+        "location": "埃斯坦布尔 · 2025"
+      },
+      "/eventos/leo-xiv-gran-canaria": {
+        "title": "会见利奥十四世",
+        "location": "大加那利岛"
+      },
+      "/sant-jordi-2026": {
+        "title": "圣乔治 2026",
+        "location": "巴塞罗那 · 2026"
+      },
+      "/galeria-dibujos": {
+        "title": "全球画廊",
+        "location": "国际共同体"
+      }
+    },
+    "cleanup": {
+      "activity": "清洁行动",
+      "coast": "盐田与海岸",
+      "partners": "合作机构",
+      "protection": "盐场保护令",
+      "fao": "世界土壤日（粮农组织）",
+      "photos": "活动图集",
+      "intro": "12 月 5 日，Proveneya & Nahiara 协会与 Fénix Canarias 和 Rebuscando 一起清除 Pozo Izquierdo 海岸和 Salinas de Tenefé 周围的塑料、废弃绳索和其他垃圾。这次清理活动是为了纪念每年 12 月 5 日举行的世界土壤日，以提高人们对土壤在生态系统中的作用的认识。",
+      "history": "Salinas de Tenefé 盐场建于 18 世纪。在浅水池塘中，阳光和风帮助海水蒸发，直到盐结晶。 2005 年，加那利群岛政府将盐场指定为民族遗址类别中的文化价值资产。",
+      "habitat": "盐沼、火山岩和耐盐植被沿着海岸交汇。它们的花为授粉昆虫提供食物，潮湿的地区为沿海鸟类提供庇护所。风和潮汐可以将垃圾从海岸带到大海，然后再带回来。移除它有助于保护这两个栖息地。",
+      "captions": [
+        "参与者沿着波索伊斯基耶多海岸分散开来。",
+        "参与者在沿着海岸出发之前聚集。",
+        "一行人沿着清理区旁边的道路行驶。",
+        "蓝色容器旁边的现场参与者。",
+        "袋子聚集在一栋建筑物旁边。",
+        "清理过程中收集到的塑料碎片和绳索碎片。",
+        "盐场信息面板旁的一名参与者。",
+        "活动期间，参与者聚集在室内。",
+        "萨利纳斯德特内夫盐场池塘的景色。",
+        "两名参与者在盐池旁。",
+        "波索伊斯基耶多风力涡轮机下方的岩石海岸。"
+      ]
+    },
+    "christmas": {
+      "title": "世界各地的圣诞花及其传粉者守护者",
+      "description": "2026 年 12 月 18 日至 23 日在巴洛斯广场举办植物展览和植物树照明。",
+      "date": "2026 年 12 月 18 日至 23 日 · 巴洛斯广场",
+      "intro": "展出来自五大洲的 25 幅植物画、家庭作坊和发光植物树的灯光。",
+      "scheduleLink": "查看营业时间和地点",
+      "scheduleTitle": "巴洛斯广场 (Plaza de Balos) 活动",
+      "pollinators": "花及其传粉媒介",
+      "plates": "这些版画受到古典自然主义的启发，探索了冬至的传统，并展示了植物与鸟类、蜜蜂、蝴蝶和飞蛾的关系。",
+      "how": "当动物访问花朵寻找花蜜或花粉时，它可能会携带附着在其身体上的谷物。通过访问同一物种的另一朵花，您可以将它们存放起来并帮助植物产生种子。",
+      "forest": "授粉如何进行（美国林务局）",
+      "tree": "发光的植物树",
+      "explore": "在线探索发光植物树",
+      "municipal": "另请参阅市政府的圣诞节节目",
+      "dayOne": "17:30–20:00 · 植物展览和A5纸家庭工作坊。",
+      "dayTwo": "18:00–20:00 · 发光植物树的组装和正式照明。"
+    },
+    "circular": {
+      "title": "大加那利岛的循环星期一",
+      "gallery": "照片纪事",
+      "partnerships": "合作伙伴",
+      "meeting": "会见米格尔·安赫尔·莫昆德·乌尔塔多",
+      "closePhoto": "Miguel Ángel Morcuende Hurtado 拿着 Nahiara 书和桌上的纸牌游戏。",
+      "officialReport": "官方活动报道",
+      "officialRole": "官方角色",
+      "captions": [
+        "纳希亚拉协会代表团及其主席诺玛·伊丽莎白·亚内斯·阿尔瓦雷斯。",
+        "生态转型和能源地区部长马里亚诺·萨帕塔 (Mariano H. Zapata) 致开幕词。",
+        "关于加那利群岛循环经济的介绍。",
+        "展示活动中举措的演讲。",
+        "循环经济挑战小组开幕。",
+        "一位发言者向小组发表讲话。",
+        "小组成员分享他们的经验。",
+        "关于废物利用的演示。",
+        "周一通函第二版的闭幕词。"
+      ],
+      "report": "纳希亚拉协会以主席诺玛·伊丽莎白·亚内斯·阿尔瓦雷斯 (Norma Elizabeth Yanes Álvarez) 及其团队为代表，参加了第二期《周一通告》。企业、公共机构和专业人士分享了加那利群岛重复利用材料、减少浪费和鼓励负责任消费的方法。",
+      "position": "加那利群岛政府生态转型和能源地区自然环境总干事（原自然空间与生物多样性总局）。",
+      "meetingBody": "活动结束时，Morcuende 和他的团队成员回顾了协会的书《Nahiara and the Guardians of the Flowers》及其三语教育纸牌游戏。会议与负责自然保护区和本土生物多样性保护的办公室展开了对话，这项工作与我们围绕花卉和传粉媒介的教育使命直接相关。"
+    }
+  },
+  "archiveProfile": {
+    "ui": {
+      "notFound": "未找到此国家档案，或该档案尚未发布。",
+      "back": "返回花卉档案馆",
+      "archive": "花卉档案馆",
+      "series": "系列",
+      "volume": "卷",
+      "conservation": "保护",
+      "declaration": "认定情况",
+      "code": "SAN代码",
+      "names": "国名和花名",
+      "history": "花的历史",
+      "credit": "编辑撰文 · Nur Hosen · Asociación Internacional en Defensa de las Flores",
+      "stamp": "邮票",
+      "stampNote": "图片正在等待权利验证。花卉档案馆出版公共领域或许可的邮票。",
+      "game": "卡牌游戏",
+      "book": "预订",
+      "loadingModel": "正在加载 3D 模型...",
+      "missingModel": "3D 模型目前不可用。",
+      "good": "良好的信誉",
+      "vulnerable": "脆弱的",
+      "endangered": "濒危"
+    },
+    "countries": {
+      "spain": {
+        "name": "西班牙",
+        "flower": "康乃馨",
+        "declaration": "由皇家法令宣布",
+        "history": "康乃馨是西班牙文化中热情和自豪的象征，自古以来就是国花。从塞维利亚的四月集市到斗牛，它的身影在大众庆祝活动中随处可见。地中海康乃馨是西班牙栽培最多的品种，生长在南部向阳的山坡上，出口到世界各地。它的名字来源于拉丁语“caro”，意为“肉”，指的是在几个世纪的选择性栽培产生了现在可用的全光谱之前其最初的粉红色肉色。"
+      },
+      "germany": {
+        "name": "德国",
+        "flower": "矢车菊",
+        "declaration": "由联邦法律宣布",
+        "history": "蓝色矢车菊在 19 世纪被采纳为国家象征，与普鲁士君主制相关。拿破仑撤退期间，普鲁士王后路易丝将矢车菊编织到她的王冠上。如今，它已成为德国保护运动的象征。它曾经在麦田中很常见，但集约化农业使其几近灭绝——它的复兴现在被视为农业生物多样性健康的指标。"
+      },
+      "peru": {
+        "name": "秘鲁",
+        "flower": "坎图塔",
+        "declaration": "根据第 16687 号法律宣布为国花",
+        "history": "坎图塔被称为“印加人的神圣之花”，被塔万廷苏约视为神圣之花。它的管状红色、黄色和白色花朵代表了安第斯旗帜 Wiphala 的颜色。它生长在海拔 2,500 至 3,800 米之间的安第斯山脉间山谷中。由于栖息地丧失和农业侵占，它现在被世界自然保护联盟列为脆弱物种。"
+      },
+      "scotland": {
+        "name": "苏格兰",
+        "flower": "蓟",
+        "declaration": "15世纪以来的国家纹章",
+        "history": "据传说，挪威入侵者试图夜间袭击苏格兰营地，赤脚踩在蓟上；他们的叫声惊醒了守军。蓟成为坚韧的象征。它出现在苏格兰货币和苏格兰最高荣誉蓟花勋章中。纹章中记录的物种是 Onopordum acanthium，尽管一些历史学家认为原始物种是 Cirsium v​​ulgare。"
+      },
+      "pakistan": {
+        "name": "巴基斯坦",
+        "flower": "茉莉花",
+        "declaration": "宣布为官方国花",
+        "history": "白茉莉花与巴基斯坦文化密不可分：它的花环装饰着婚礼、招待会和神社。它的香味在夜幕降临时更加浓郁，象征着热情好客和纯洁。在印度次大陆，它的种植已有三千多年的历史。该植物也是卡瑙杰等城市生产的 attars（传统浓缩香水）的核心。"
+      },
+      "jamaica": {
+        "name": "牙买加",
+        "flower": "木本",
+        "declaration": "1962年独立以来的国徽",
+        "history": "Lignum Vitae（生命之木）是世界上最坚硬、最致密的木材之一。它的蓝紫色花朵可以盛开几个世纪；这棵树可以活1000多年。它的树脂历史上被用来治疗梅毒。如今，由于加勒比地区的过度伐木，它已濒临灭绝。牙买加的国徽描绘了这棵树，使其保护成为国家认同的问题。"
+      },
+      "tanzania": {
+        "name": "坦桑尼亚",
+        "flower": "嘉兰菊",
+        "declaration": "宣布为坦桑尼亚官方国花",
+        "history": "嘉兰菊是世界上最奇特的花朵之一：其波浪状的红色和黄色花瓣向后弯曲，像火焰一样。这是一种攀援植物，整个植物都含有秋水仙碱——一种现代医学中用于治疗痛风的化合物——如果摄入，会产生剧毒。在坦桑尼亚，它在沿海森林中野生生长，几个世纪以来一直用于传统医学。"
+      },
+      "nicaragua": {
+        "name": "尼加拉瓜",
+        "flower": "萨库安约什",
+        "declaration": "通过立法令宣布为国花",
+        "history": "sacuanjoche 的名字来源于纳瓦特尔语 sacuan-xochitl，意思是黄色的花。它的五片白色花瓣，中心呈黄色，散发出甜美而持久的香味。它在旱季（十二月至四月）开花，同样装饰着花园、公园和墓地。鸡蛋花也被称为鸡蛋花，这个名字与一位意大利贵族同名，他首先配制了一种与其香味相匹配的香水。"
+      }
+    }
   }
 }

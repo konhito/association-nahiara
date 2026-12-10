@@ -143,7 +143,7 @@ function createGLBProxyPath(fileName) {
   return `/api/glb-proxy?url=${encodeURIComponent(`${S3_GLB_BASE}/${fileName}`)}`;
 }
 
-function CountryModelViewer({ modelUrls, title }) {
+function CountryModelViewer({ modelUrls, title, ui }) {
   const mountRef = useRef(null);
   const [modelState, setModelState] = useState("loading");
 
@@ -320,8 +320,8 @@ function CountryModelViewer({ modelUrls, title }) {
         <div style={{ padding: '0.8rem 1rem 1rem', borderTop: '1px solid #efefef' }}>
           <p style={{ margin: 0, fontSize: '0.8rem', color: '#7a7a7a' }}>
             {modelState === "loading"
-              ? "Loading the 3D model…"
-              : "3D model unavailable for this country right now."}
+              ? ui.loadingModel
+              : ui.missingModel}
           </p>
         </div>
       )}
@@ -331,26 +331,25 @@ function CountryModelViewer({ modelUrls, title }) {
 
 function ProfileContent() {
   const params = useParams();
-  const { locale } = useTranslation();
-  const lang = ['en', 'es', 'de'].includes(locale) ? locale : 'en';
+  const { locale, t, isLoading } = useTranslation();
+  if (isLoading) return null;
+  const { ui, countries } = t('archiveProfile');
   const c = COUNTRIES.find(x => x.slug === params.slug);
 
   if (!c) {
     return (
       <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '1rem', fontFamily: "'Inter', system-ui, sans-serif" }}>
-        <p style={{ fontSize: '0.875rem', color: '#aaa' }}>Profile not found or not yet published.</p>
+        <p style={{ fontSize: '0.875rem', color: '#aaa' }}>{ui.notFound}</p>
         <Link href="/archive" style={{ fontSize: '0.8125rem', color: '#2D6A4F', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-          <ArrowLeft size={13} /> Return to The Flower Archive
+          <ArrowLeft size={13} /> {ui.back}
         </Link>
       </div>
     );
   }
 
-  const name = c.name[lang] || c.name.en;
-  const flower = c.flower[lang] || c.flower.en;
-  const declaration = c.declaration?.[lang] || c.declaration?.en;
-  const history = c.history?.[lang] || c.history?.en;
+  const { name, flower, declaration, history } = countries[c.slug];
   const cs = conservationStyle[c.conservation] || conservationStyle.good;
+  const continent = t(`archive.continents.${c.continent}`);
   const modelFiles = MODEL_BY_SLUG[c.slug] || [];
   const modelUrls = modelFiles.map((fileName) => createGLBProxyPath(fileName));
 
@@ -364,7 +363,7 @@ function ProfileContent() {
   };
 
   return (
-    <main style={{ background: '#fff', fontFamily: "'Inter', system-ui, sans-serif", color: '#111', minHeight: '100vh' }}>
+    <main lang={locale} style={{ background: '#fff', fontFamily: "'Inter', system-ui, sans-serif", color: '#111', minHeight: '100vh' }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(sd) }} />
 
       {/* Nav */}
@@ -376,7 +375,7 @@ function ProfileContent() {
         padding: '0 clamp(1rem, 4vw, 2rem)', minHeight: '3.25rem', gap: '1rem', flexWrap: 'wrap',
       }}>
         <Link href="/archive" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.8125rem', color: '#666', textDecoration: 'none', fontWeight: 500 }}>
-          <ArrowLeft size={13} strokeWidth={2} /> The Flower Archive
+          <ArrowLeft size={13} strokeWidth={2} /> {ui.archive}
         </Link>
         <span style={{ fontSize: '0.6875rem', fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#aaa', fontFamily: 'monospace' }}>
           {c.san}
@@ -388,7 +387,7 @@ function ProfileContent() {
         {/* Header */}
         <header style={{ padding: '4rem 0 3rem', borderBottom: '1px solid #111' }}>
           <p style={{ fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#2D6A4F', marginBottom: '1.25rem' }}>
-            {c.continent} · Series {c.series} · Volume {c.volume}
+            {continent === `archive.continents.${c.continent}` ? c.continent : continent} · {ui.series} {c.series} · {ui.volume} {c.volume}
           </p>
           <h1 style={{
             fontFamily: "'Outfit', 'Inter', sans-serif",
@@ -401,14 +400,14 @@ function ProfileContent() {
           <p style={{ fontSize: '1rem', color: '#888', fontStyle: 'italic', margin: 0 }}><em>{c.scientific}</em></p>
         </header>
 
-        {modelUrls.length > 0 && <CountryModelViewer modelUrls={modelUrls} title={`${name} · ${flower}`} />}
+        {modelUrls.length > 0 && <CountryModelViewer modelUrls={modelUrls} title={`${name} · ${flower}`} ui={ui} />}
 
         {/* Meta row */}
         <dl className="mb-12 grid grid-cols-1 divide-y divide-neutral-200 border-b border-neutral-200 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {[
-            { label: 'Conservation', value: cs.label, color: cs.color },
-            { label: 'Declaration', value: declaration },
-            { label: 'SAN Code', value: c.san, mono: true },
+            { label: ui.conservation, value: ui[c.conservation], color: cs.color },
+            { label: ui.declaration, value: declaration },
+            { label: ui.code, value: c.san, mono: true },
           ].map(({ label, value, color, mono }) => (
             <div key={label} className="min-w-0 py-4 sm:px-4 sm:first:pl-0">
               <dt className="mb-1 text-xs font-semibold text-neutral-600">{label}</dt>
@@ -417,15 +416,15 @@ function ProfileContent() {
           ))}
         </dl>
 
-        {/* Three-language names */}
+        {/* Country and flower names */}
         <section style={{ marginBottom: '3rem' }}>
-          <h2 className="mb-4 text-sm font-semibold text-neutral-700">Country and flower names</h2>
+          <h2 className="mb-4 text-sm font-semibold text-neutral-700">{ui.names}</h2>
           <div className="grid grid-cols-1 divide-y divide-neutral-200 border border-neutral-200 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-            {['es', 'en', 'de'].map((l) => (
+            {Array.from(new Set(['es', 'en', 'de', locale])).map((l) => (
               <div key={l} lang={l} className="min-w-0 break-words p-4">
                 <p className="mb-1 text-xs font-semibold text-neutral-600">{l.toUpperCase()}</p>
-                <p className="mb-0.5 text-[0.9375rem] font-semibold">{c.name[l]}</p>
-                <p className="text-sm text-neutral-600">{c.flower[l]}</p>
+                <p className="mb-0.5 text-[0.9375rem] font-semibold">{l === locale ? name : c.name[l]}</p>
+                <p className="text-sm text-neutral-600">{l === locale ? flower : c.flower[l]}</p>
               </div>
             ))}
           </div>
@@ -434,19 +433,19 @@ function ProfileContent() {
         {/* History */}
         {history && (
           <section style={{ marginBottom: '3rem' }}>
-            <h2 className="mb-4 text-sm font-semibold text-neutral-700">Flower History</h2>
+            <h2 className="mb-4 text-sm font-semibold text-neutral-700">{ui.history}</h2>
             <p style={{ fontSize: '1.0625rem', lineHeight: 1.8, color: '#222' }}>{history}</p>
             <p style={{ fontSize: '0.75rem', color: '#666', marginTop: '2rem', paddingTop: '1.5rem', borderTop: '1px solid #f0f0f0' }}>
-              Editorial text · Nur Hosen · Asociación Internacional en Defensa de las Flores
+              {ui.credit}
             </p>
           </section>
         )}
 
         {/* Philatelic */}
         <section style={{ marginBottom: '3rem', padding: '2rem', background: '#fafafa', border: '1px dashed #e0e0e0' }}>
-          <h2 className="mb-3 text-sm font-semibold text-neutral-700">Philatelic Stamp</h2>
+          <h2 className="mb-3 text-sm font-semibold text-neutral-700">{ui.stamp}</h2>
           <p style={{ fontSize: '0.875rem', color: '#666', lineHeight: 1.6 }}>
-            Image pending rights verification. Only public domain or licensed stamps are published in The Flower Archive.
+            {ui.stampNote}
           </p>
         </section>
 
@@ -455,14 +454,14 @@ function ProfileContent() {
           <section style={{ marginBottom: '4rem', display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
             {c.series && (
               <div style={{ padding: '1rem 1.5rem', border: '1px solid #e5e5e5', fontSize: '0.8125rem' }}>
-                <p style={{ fontSize: '0.6125rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#666', marginBottom: '0.25rem' }}>Card Game</p>
-                <p style={{ fontWeight: 600, color: '#111' }}>Series {c.series}</p>
+                <p style={{ fontSize: '0.6125rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#666', marginBottom: '0.25rem' }}>{ui.game}</p>
+                <p style={{ fontWeight: 600, color: '#111' }}>{ui.series} {c.series}</p>
               </div>
             )}
             {c.volume && (
               <div style={{ padding: '1rem 1.5rem', border: '1px solid #e5e5e5', fontSize: '0.8125rem' }}>
-                <p style={{ fontSize: '0.6125rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#666', marginBottom: '0.25rem' }}>Book</p>
-                <p style={{ fontWeight: 600, color: '#111' }}>Volume {c.volume}</p>
+                <p style={{ fontSize: '0.6125rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#666', marginBottom: '0.25rem' }}>{ui.book}</p>
+                <p style={{ fontWeight: 600, color: '#111' }}>{ui.volume} {c.volume}</p>
               </div>
             )}
           </section>
@@ -471,7 +470,7 @@ function ProfileContent() {
         {/* Back */}
         <div style={{ borderTop: '1px solid #e5e5e5', padding: '2rem 0', marginBottom: '2rem' }}>
           <Link href="/archive" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.8125rem', color: '#2D6A4F', textDecoration: 'none', fontWeight: 600 }}>
-            <ArrowLeft size={13} strokeWidth={2} /> Return to The Flower Archive
+            <ArrowLeft size={13} strokeWidth={2} /> {ui.back}
           </Link>
         </div>
       </div>

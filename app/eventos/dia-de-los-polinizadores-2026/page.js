@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { cookies } from "next/headers";
+import { pageLocale } from "../../../lib/pageLocale";
 import { Baskervville } from "next/font/google";
 import {
   ArrowLeft,
@@ -676,10 +676,8 @@ function LanguageColumn({ lang, copy, sharedCopy }) {
   );
 }
 
-export default async function PollinatorsEventPage() {
-  const cookieStore = await cookies();
-  const requestedLocale = cookieStore.get("NEXT_LOCALE")?.value;
-  const locale = requestedLocale && eventMessages[requestedLocale] ? requestedLocale : "en";
+export default async function PollinatorsEventPage({ searchParams }) {
+  const locale = await pageLocale(searchParams);
   const pageCopy = eventMessages[locale];
   const sharedCopy = {
     ...enCopy.shared,

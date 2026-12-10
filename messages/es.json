@@ -45,6 +45,170 @@
         "name": "Cactus de Navidad",
         "summary": "Los cactus de Navidad pertenecen al género Schlumbergera, originario de Brasil. Tienen tallos aplanados y segmentados, con flores que nacen en sus extremos."
       }
+    },
+    "controls": {
+      "rotateLeft": "Girar a la izquierda",
+      "resetView": "Centrar la vista",
+      "rotateRight": "Girar a la derecha",
+      "find": "Buscar por flor o constelación",
+      "example": "Por ejemplo, Orión",
+      "noMatches": "No se encontraron coincidencias.",
+      "region": "Región de la lámina",
+      "anchor": "Anclaje celeste",
+      "licence": "Licencia de los datos",
+      "orchid": "Orquídea epífita de bosques tropicales húmedos, desde el sureste de México hasta Honduras."
+    },
+    "sky": {
+      "UMa": {
+        "title": "Osa Mayor",
+        "name": "Acebo",
+        "note": "El Carro es un asterismo formado por siete estrellas de la Osa Mayor.",
+        "region": "Europa templada"
+      },
+      "Ori": {
+        "title": "Orión",
+        "name": "Rosa de Navidad",
+        "note": "Tres estrellas casi alineadas marcan el cinturón de Orión.",
+        "region": "Europa Central"
+      },
+      "Cas": {
+        "title": "Casiopea",
+        "name": "Muérdago",
+        "note": "Sus cinco estrellas más reconocibles dibujan una W o una M, según su orientación.",
+        "region": "Europa y Asia"
+      },
+      "UMi": {
+        "title": "Osa Menor",
+        "name": "Viola de las nieves",
+        "note": "Polaris, situada cerca del polo norte celeste, marca el extremo del mango del Carro Menor.",
+        "region": "Alpes (Europa)"
+      },
+      "Aur": {
+        "title": "Auriga",
+        "name": "Campanilla de invierno",
+        "note": "Capella es la estrella más brillante del Cochero.",
+        "region": "Pirineos al Cáucaso"
+      },
+      "Tau": {
+        "title": "Tauro",
+        "name": "Ciclamen silvestre",
+        "note": "En Tauro aparecen Aldebarán y las Pléyades, un cúmulo abierto de estrellas.",
+        "region": "Mediterráneo oriental"
+      },
+      "Per": {
+        "title": "Perseo",
+        "name": "Madroño",
+        "note": "Las Perseidas parecen irradiar desde la región del cielo que ocupa Perseo.",
+        "region": "Cuenca mediterránea"
+      },
+      "And": {
+        "title": "Andrómeda",
+        "name": "Narciso blanco de papel",
+        "note": "Andrómeda da nombre a la galaxia M31, visible a simple vista bajo cielos oscuros.",
+        "region": "Mediterráneo y norte de África"
+      },
+      "Gem": {
+        "title": "Géminis",
+        "name": "Camelia de invierno",
+        "note": "Cástor y Pólux señalan las cabezas de los gemelos.",
+        "region": "Japón"
+      },
+      "CMa": {
+        "title": "Can Mayor",
+        "name": "Ciruelo de invierno",
+        "note": "Sirio, la estrella más brillante del cielo nocturno, forma parte del Can Mayor.",
+        "region": "China"
+      },
+      "Leo": {
+        "title": "Leo",
+        "name": "Flor de Pascua",
+        "note": "Régulo marca la base de la Hoz, el asterismo que dibuja la cabeza del león.",
+        "region": "México y Centroamérica"
+      },
+      "Vir": {
+        "title": "Virgo",
+        "name": "Orquídea de Nochebuena",
+        "note": "Espiga, o Spica, es la estrella más brillante de Virgo.",
+        "region": "Mesoamérica"
+      },
+      "Cyg": {
+        "title": "Cisne",
+        "name": "Sampaguita",
+        "note": "Deneb señala un extremo de la Cruz del Norte, dentro del Cisne.",
+        "region": "Filipinas e India"
+      },
+      "Peg": {
+        "title": "Pegaso",
+        "name": "Gulmohar de invierno",
+        "note": "El Gran Cuadrado de Pegaso comparte una de sus estrellas con Andrómeda.",
+        "region": "India e Indochina"
+      },
+      "Aqr": {
+        "title": "Acuario",
+        "name": "Lirio de fuego",
+        "note": "La tradición representa a Acuario como un portador de agua.",
+        "region": "África tropical"
+      },
+      "Psc": {
+        "title": "Piscis",
+        "name": "Orquídea de Navidad",
+        "note": "En la figura tradicional, dos peces aparecen unidos por un cordón.",
+        "region": "Venezuela y Colombia"
+      },
+      "Sgr": {
+        "title": "Sagitario",
+        "name": "Amarilis",
+        "note": "El centro de la Vía Láctea se encuentra en la dirección de Sagitario.",
+        "region": "Centroamérica y Sudamérica"
+      },
+      "Sco": {
+        "title": "Escorpio",
+        "name": "Cactus de Navidad",
+        "note": "Antares, una supergigante roja, destaca en el corazón de Escorpio.",
+        "region": "Sureste de Brasil"
+      },
+      "Lyr": {
+        "title": "Lira",
+        "name": "Cactus de Pascua de bosque",
+        "note": "Vega es la estrella más brillante de Lira y uno de los vértices del Triángulo de Verano.",
+        "region": "Sureste de Brasil"
+      },
+      "Eri": {
+        "title": "Erídano",
+        "name": "Trompetero de fuego",
+        "note": "El río celeste Erídano serpentea desde las cercanías de Orión hasta Achernar.",
+        "region": "Brasil, Paraguay y Argentina"
+      },
+      "Phe": {
+        "title": "Fénix",
+        "name": "Protea de Navidad",
+        "note": "Fénix es una constelación austral cuya estrella más brillante se llama Ankaa.",
+        "region": "Sudáfrica"
+      },
+      "Pav": {
+        "title": "Pavo",
+        "name": "Orquídea cometa",
+        "note": "Pavo es una constelación austral representada como un pavo real.",
+        "region": "Madagascar"
+      },
+      "Cru": {
+        "title": "Cruz del Sur",
+        "name": "Pohutukawa",
+        "note": "El eje largo de la Cruz del Sur ayuda a localizar aproximadamente el polo sur celeste.",
+        "region": "Nueva Zelanda"
+      },
+      "Cen": {
+        "title": "Centauro",
+        "name": "Arbusto de Navidad australiano",
+        "note": "Centauro alberga a Alfa Centauri, el sistema estelar más cercano al Sol.",
+        "region": "Australia oriental"
+      },
+      "Car": {
+        "title": "Quilla",
+        "name": "Campanas de Navidad",
+        "note": "En Quilla brilla Canopo, la segunda estrella más brillante del cielo nocturno.",
+        "region": "Australia oriental"
+      }
     }
   },
   "landing": {
@@ -447,7 +611,7 @@
     "eyebrow": "Evento publico · 21 de junio de 2026",
     "title": "Dia de Todos los Polinizadores",
     "subtitle": "\"Dibuja la flor y su polinizador\"",
-    "intro": "Universo Nahiara · Asociacion Internacional en Defensa de las Flores (Proveneya & Nahiara)",
+    "intro": "Universo Nahiara · Asociación Internacional en Defensa de las Flores (Proveneya & Nahiara)",
     "body": "Una jornada para celebrar a los polinizadores del mundo. En la actividad central, \"Dibuja la flor y su polinizador\", ninas, ninos y familias dibujan una flor y el polinizador que la visita, descubriendo el vinculo entre ambos y por que cuidarlos. Arte, ciencia y biodiversidad unidos en un enfoque STE(A)M, desde el asombro y no desde la alarma.",
     "audienceLabel": "Publico",
     "audienceValue": "Gratis - No requiere inscripcion",
@@ -493,7 +657,7 @@
       "factLocationLabel": "Lugar",
       "factAudienceLabel": "Publico",
       "factLocationPrimary": "La Blanca, Sardina del Sur",
-      "factLocationSecondary": "Santa Lucia de Tirajana, Gran Canaria",
+      "factLocationSecondary": "Santa Lucía de Tirajana, Gran Canaria",
       "factAudiencePrimary": "Abierto a todos los publicos",
       "factAudienceSecondary": "Entrada libre",
       "factAudienceDetail": "Gratis - No requiere inscripcion",
@@ -533,8 +697,7 @@
       "aquamundiCta": "Abrir aquamundi.org",
       "posterAlt": "Cartel del evento Dibuja la flor y su polinizador",
       "pollinatorAlt": "Abeja polinizadora",
-      "flowerAlt": "Ilustracion floral representativa"
-      ,
+      "flowerAlt": "Ilustracion floral representativa",
       "eventDayLabel": "Dia del evento",
       "eventDayTitle": "La Blanca en plena floracion",
       "eventDayBody": "Una memoria visual del Dia de Todos los Polinizadores en La Blanca: familias, ninas, ninos, visitas institucionales y el mural colectivo de flores y polinizadores creado el 21 de junio de 2026.",
@@ -718,7 +881,7 @@
       "location": {
         "label": "Lugar",
         "primary": "Parque El Canario",
-        "secondary": "AA.VV. Vereda El Canario, Santa Lucia de Tirajana"
+        "secondary": "AA.VV. Vereda El Canario, Santa Lucía de Tirajana"
       },
       "gathering": {
         "label": "Encuentro",
@@ -933,5 +1096,243 @@
     "themes": "Botánica del solsticio, coevolución y polinizadores, arte clásico y participación ciudadana.",
     "accessLabel": "Acceso y programa",
     "access": "Entrada gratuita y actividades para familias."
+  },
+  "eventsDirectory": {
+    "title": "Eventos y talleres",
+    "description": "Arte, flores y acción comunitaria en Gran Canaria.",
+    "home": "Inicio",
+    "view": "Ver actividades",
+    "poster": "Cartel del evento",
+    "pending": "Fotografías pendientes",
+    "reportGallery": "Crónica y galería",
+    "dedicated": "Páginas de eventos",
+    "open": "Abrir página",
+    "forumReport": "Crónica del foro",
+    "report": "La jornada",
+    "archive": "Ver el archivo completo y los detalles originales",
+    "weekend": "Obras del 10 y 11 de octubre",
+    "gallery": "Galería",
+    "openImage": "Abrir imagen",
+    "artwork": "Obra",
+    "image": "Imagen",
+    "mediaPending": "Las fotografías y las obras de esta jornada se incorporarán cuando estén disponibles.",
+    "boothPending": "Pendientes: fotografías del puesto y de las exposiciones con pinzas.",
+    "source": "Carpeta original de la Asociación",
+    "all": "Ver todos los eventos",
+    "language": "Idioma",
+    "events": "Eventos",
+    "community": {
+      "draw-your-countrys-flower": {
+        "title": "Dibuja la flor de tu país",
+        "location": "Vecindario, Gran Canaria",
+        "report": "Familias y niños participaron en un taller de dibujo comunitario dedicado a las flores de sus países."
+      },
+      "flower-and-pollinator": {
+        "title": "Dibuja la flor de tu país y su polinizador",
+        "location": "Parque El Canario, Gran Canaria",
+        "report": "En el Parque El Canario, las personas participantes dibujaron flores y sus polinizadores. La crónica de la jornada reúne las fotografías del taller y los dibujos realizados."
+      },
+      "world-pollinators-day": {
+        "title": "Día de los Polinizadores · Declaración de la Asociación",
+        "location": "La Blanca, Gran Canaria",
+        "report": "La Asociación declaró su Día de Todos los Polinizadores el 21 de junio. La jornada reunió a familias en torno a las flores, los polinizadores y un mural colectivo."
+      },
+      "solidarity-drawing-la-karpa": {
+        "title": "Dibujo solidario en el Mercado del Coleccionismo",
+        "location": "La Karpa, Vecindario, Gran Canaria",
+        "report": "La Asociación realizó una actividad de dibujo solidario en el Mercado del Coleccionismo para recaudar fondos para las víctimas de terremotos en Venezuela y Colombia. La galería recoge las láminas compartidas por la Asociación."
+      },
+      "santo-domingo-market": {
+        "title": "Mercadillo de ropa de segunda mano y arreglos florales",
+        "location": "Plaza de Santo Domingo, Vegueta, Las Palmas de Gran Canaria",
+        "report": "La Asociación participó en el mercadillo de Plaza de Santo Domingo con ropa de segunda mano y arreglos florales. Las obras del fin de semana del 10 y 11 de octubre se presentan juntas, sin atribuir cada lámina a un día concreto."
+      },
+      "patas-por-vegueta": {
+        "title": "Patas por Vegueta",
+        "location": "Plaza de Santo Domingo, Vegueta, Las Palmas de Gran Canaria",
+        "report": "Los talleres de dibujo unieron las flores y la protección animal en Patas por Vegueta. La galería compartida contiene obras del 10 y 11 de octubre; la carpeta original no separa ambos días."
+      },
+      "limpieza-dia-mundial-del-suelo-2026": {
+        "title": "Limpieza costera por el Día Mundial del Suelo",
+        "location": "Pozo Izquierdo / Salinas de Tenefé, Santa Lucía de Tirajana, Gran Canaria",
+        "report": "Con motivo del Día Mundial del Suelo, la Asociación se unió a Fénix Canarias y Rebuscando para retirar plásticos y otros residuos del litoral de Pozo Izquierdo y del entorno de las Salinas de Tenefé, unas salinas del siglo XVIII declaradas Bien de Interés Cultural. El viento y las mareas arrastran residuos por esta costa. Retirarlos contribuye a proteger el suelo, las flores autóctonas y sus polinizadores, además de la vida marina."
+      }
+    },
+    "features": {
+      "/events/flores-de-navidad": {
+        "title": "Las Flores de la Navidad en el Mundo",
+        "location": "Plaza de Balos · 18 y 23 diciembre / December 2026"
+      },
+      "/dia-de-todas-las-flores": {
+        "title": "Día de Todas las Flores",
+        "location": "21 diciembre / December 2026"
+      },
+      "/events/circular-monday-2026": {
+        "title": "Circular Monday en Gran Canaria",
+        "location": "Gran Canaria · 23 noviembre 2026"
+      },
+      "/alianzas-academicas-e-institucionales/foro-canario-cambio-climatico-2026/cronica": {
+        "title": "Foro Canario de Cambio Climático",
+        "location": "Telde · 4–5 noviembre 2026"
+      },
+      "/eventos/frankfurt-buchmesse-2025": {
+        "title": "Feria del Libro de Frankfurt",
+        "location": "Frankfurt · 2025"
+      },
+      "/eventos/estambul-istanbul-book-fair-2025": {
+        "title": "Feria del Libro de Estambul",
+        "location": "Estambul · 2025"
+      },
+      "/eventos/leo-xiv-gran-canaria": {
+        "title": "Encuentro con León XIV",
+        "location": "Gran Canaria"
+      },
+      "/sant-jordi-2026": {
+        "title": "Sant Jordi 2026",
+        "location": "Barcelona · 2026"
+      },
+      "/galeria-dibujos": {
+        "title": "Galería global de dibujos",
+        "location": "Comunidad internacional"
+      }
+    },
+    "cleanup": {
+      "activity": "La jornada",
+      "coast": "Las salinas y su litoral",
+      "partners": "Entidades colaboradoras",
+      "protection": "Decreto de protección de las salinas",
+      "fao": "Día Mundial del Suelo (FAO)",
+      "photos": "Crónica en imágenes",
+      "intro": "El 5 de diciembre, la Asociación Proveneya & Nahiara se unió a Fénix Canarias y Rebuscando para retirar plásticos, cordeles y otros residuos del litoral de Pozo Izquierdo y del entorno de las Salinas de Tenefé. La jornada conmemoró el Día Mundial del Suelo, que se celebra cada 5 de diciembre para dar a conocer el papel del suelo en los ecosistemas.",
+      "history": "Las Salinas de Tenefé se construyeron en el siglo XVIII. En sus estanques poco profundos, el sol y el viento favorecen la evaporación del agua de mar hasta que cristaliza la sal. En 2005, el Gobierno de Canarias declaró las salinas Bien de Interés Cultural en la categoría de Sitio Etnológico.",
+      "habitat": "En este litoral conviven el saladar, la roca volcánica y plantas adaptadas a la sal. Sus flores ofrecen alimento a los insectos polinizadores, y las zonas húmedas sirven de refugio a aves costeras. El viento y las mareas pueden llevar residuos de la orilla al mar y devolverlos a tierra. Retirarlos ayuda a cuidar ambos hábitats.",
+      "captions": [
+        "Participantes repartidos por el litoral de Pozo Izquierdo.",
+        "Participantes reunidos antes de recorrer el litoral.",
+        "El grupo recorre el camino junto a la zona de limpieza.",
+        "Participantes en el terreno junto a un contenedor azul.",
+        "Bolsas reunidas junto a un edificio.",
+        "Fragmentos de plástico y cordeles recogidos durante la jornada.",
+        "Un participante junto a un panel interpretativo de las salinas.",
+        "Participantes reunidos en una sala durante la jornada.",
+        "Vista de los estanques de las Salinas de Tenefé.",
+        "Dos participantes junto a los estanques de las salinas.",
+        "Litoral rocoso bajo los aerogeneradores de Pozo Izquierdo."
+      ]
+    },
+    "christmas": {
+      "title": "Las Flores de la Navidad en el Mundo y sus Guardianes Polinizadores",
+      "description": "Exposición botánica y Árbol Botánico Iluminado en Plaza de Balos, el 18 y el 23 de diciembre de 2026.",
+      "date": "18 y 23 de diciembre de 2026 · Plaza de Balos",
+      "intro": "Una exposición de 25 láminas botánicas de cinco continentes, un taller familiar y el encendido de El Árbol Botánico Iluminado.",
+      "scheduleLink": "Ver horarios y ubicación",
+      "scheduleTitle": "Programa en Plaza de Balos",
+      "pollinators": "Las flores y sus polinizadores",
+      "plates": "Las láminas, inspiradas en el naturalismo clásico, recorren las tradiciones del solsticio y muestran la relación de las plantas con aves, abejas, mariposas y polillas.",
+      "how": "Cuando un animal visita una flor para buscar néctar o polen, puede llevarse granos adheridos al cuerpo. Al visitar otra flor de la misma especie, puede depositarlos y contribuir a que la planta produzca semillas.",
+      "forest": "Cómo funciona la polinización (Servicio Forestal de EE. UU., en inglés)",
+      "tree": "El Árbol Botánico Iluminado",
+      "explore": "Explorar el Árbol Botánico Iluminado en línea",
+      "municipal": "Consultar también la programación navideña del municipio",
+      "dayOne": "17:30–20:00 · Exposición botánica y taller familiar de láminas A5.",
+      "dayTwo": "18:00–20:00 · Montaje y encendido oficial de El Árbol Botánico Iluminado."
+    },
+    "circular": {
+      "title": "Circular Monday en Gran Canaria",
+      "gallery": "Crónica en imágenes",
+      "partnerships": "Alianzas",
+      "meeting": "Encuentro con Miguel Ángel Morcuende Hurtado",
+      "closePhoto": "Miguel Ángel Morcuende Hurtado con el libro de Nahiara y el juego de cartas sobre la mesa.",
+      "officialReport": "Crónica oficial",
+      "officialRole": "Ficha institucional",
+      "captions": [
+        "Representación de la Asociación Nahiara junto a su presidenta, Norma Elizabeth Yanes Álvarez.",
+        "Apertura de la jornada por Mariano H. Zapata, consejero de Transición Ecológica y Energía.",
+        "Presentación sobre economía circular en Canarias.",
+        "Presentación de iniciativas durante la jornada.",
+        "Inicio de la mesa de debate sobre los retos de la economía circular.",
+        "Intervención durante la mesa de debate.",
+        "Intercambio de experiencias durante el debate.",
+        "Presentación de una iniciativa de aprovechamiento de residuos.",
+        "Intervención de cierre de la segunda edición de Circular Monday."
+      ],
+      "report": "La Asociación Nahiara, representada por su presidenta, Norma Elizabeth Yanes Álvarez, y su equipo, participó en la segunda edición de Circular Monday. La jornada reunió a empresas, administraciones y profesionales para compartir propuestas de reutilización de materiales, reducción de residuos y consumo responsable en Canarias.",
+      "position": "Director general del Medio Natural de la Consejería de Transición Ecológica y Energía del Gobierno de Canarias (antes Dirección General de Espacios Naturales y Biodiversidad).",
+      "meetingBody": "Al cierre de la jornada, Morcuende, acompañado por una integrante de su equipo, examinó el libro Nahiara y los Guardianes de las Flores y el juego educativo de cartas trilingüe de la Asociación. El encuentro abrió una vía de diálogo con la dirección general responsable de los espacios naturales protegidos y la conservación de la biodiversidad autóctona, ámbitos vinculados a nuestra labor educativa sobre las flores y los polinizadores."
+    }
+  },
+  "archiveProfile": {
+    "ui": {
+      "notFound": "Perfil sin publicar o no encontrado.",
+      "back": "Volver al Archivo de Flores",
+      "archive": "El Archivo de Flores",
+      "series": "Serie",
+      "volume": "Volumen",
+      "conservation": "Conservación",
+      "declaration": "Declaración",
+      "code": "Código SAN",
+      "names": "Nombres del país y la flor",
+      "history": "Historia de la flor",
+      "credit": "Texto editorial · Nur Hosen · Asociación Internacional en Defensa de las Flores",
+      "stamp": "Sello postal",
+      "stampNote": "Imagen pendiente de verificar los derechos. El Archivo de Flores publica sellos de dominio público o con licencia.",
+      "game": "Juego de cartas",
+      "book": "Libro",
+      "loadingModel": "Cargando el modelo 3D…",
+      "missingModel": "El modelo 3D no está disponible en este momento.",
+      "good": "Buen estado",
+      "vulnerable": "Vulnerable",
+      "endangered": "En peligro"
+    },
+    "countries": {
+      "spain": {
+        "name": "España",
+        "flower": "Clavel",
+        "declaration": "Declarada por decreto real",
+        "history": "El clavel, símbolo de pasión y orgullo en la cultura española, ha sido la flor nacional desde tiempos inmemoriales. Su presencia es omnipresente en las festividades populares, desde la Feria de Abril de Sevilla hasta las corridas de toros. La variedad más cultivada en España, el clavel mediterráneo, crece en las laderas soleadas del sur y es exportada a todo el mundo."
+      },
+      "germany": {
+        "name": "Alemania",
+        "flower": "Aciano",
+        "declaration": "Declarada por ley federal",
+        "history": "El aciano azul fue adoptado como símbolo nacional durante el siglo XIX, vinculado a la monarquía prusiana. La reina Luisa de Prusia tejía acianos en sus coronas durante la retirada napoleónica. Hoy es emblema del movimiento conservacionista alemán."
+      },
+      "peru": {
+        "name": "Perú",
+        "flower": "Cantuta",
+        "declaration": "Declarada flor nacional por Ley N.° 16687",
+        "history": "La cantuta, llamada \"la flor sagrada de los Incas\", era considerada divina por el Tahuantinsuyo. Sus flores tubulares de colores rojo, amarillo y blanco representan los colores de la wiphala. Crece en los valles interandinos entre 2.500 y 3.800 metros de altitud."
+      },
+      "scotland": {
+        "name": "Escocia",
+        "flower": "Cardo",
+        "declaration": "Emblema heráldico nacional desde el siglo XV",
+        "history": "Según la leyenda, invasores nórdicos que atacaban un campamento escocés pisaron cardos descalzos y sus gritos despertaron a los defensores. El cardo pasó a ser símbolo de resistencia. Aparece en la moneda escocesa y en la Orden del Cardo."
+      },
+      "pakistan": {
+        "name": "Pakistán",
+        "flower": "Jazmín",
+        "declaration": "Declarado flor nacional oficial",
+        "history": "El jazmín blanco es inseparable de la cultura paquistaní: sus guirnaldas adornan bodas, recepciones y templos. Su fragancia, más intensa al caer la noche, simboliza la hospitalidad y la pureza. En el subcontinente indio, ha sido cultivado durante más de tres mil años."
+      },
+      "jamaica": {
+        "name": "Jamaica",
+        "flower": "Palo Santo",
+        "declaration": "Emblema nacional desde la independencia de 1962",
+        "history": "El Palo Santo produce una de las maderas más duras del mundo. Sus flores azul-violeta pueden florecer durante siglos; el árbol puede vivir más de 1.000 años. Su resina fue históricamente utilizada como remedio. Hoy está en peligro de extinción por la sobrexplotación maderera."
+      },
+      "tanzania": {
+        "name": "Tanzania",
+        "flower": "Gloriosa Superba",
+        "declaration": "Declarada flor nacional oficial de Tanzania",
+        "history": "La Gloriosa superba es una de las flores más extraordinarias del mundo: sus pétalos ondulados de color rojo y amarillo se curvan hacia atrás como llamas. Toda la planta contiene colchicina. En Tanzania crece silvestre en los bosques costeros."
+      },
+      "nicaragua": {
+        "name": "Nicaragua",
+        "flower": "Sacuanjoche",
+        "declaration": "Declarada flor nacional por decreto legislativo",
+        "history": "El sacuanjoche toma su nombre del náhuatl sacuan-xochitl, flor amarilla. Sus cinco pétalos blancos con centro amarillo desprenden una fragancia dulce y persistente. Florece en la estación seca, de diciembre a abril."
+      }
+    }
   }
 }

@@ -831,7 +831,7 @@ ${t("landing.visionText")}
           </div>
         </section>
 
-        <ChristmasFlowersAnnouncement locale={locale} content={messages.christmasFlowers} />
+        <ChristmasFlowersAnnouncement locale={locale} content={messages.christmasFlowers} schedule={messages.eventsDirectory.christmas} />
 
         <section
           id="reader-perspectives"

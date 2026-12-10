@@ -71,8 +71,92 @@
     "plateII": "Tavola II.",
     "featureEvent": "Evento in Evidenza",
     "scientixListingLink": "Questo evento e presente nel calendario degli eventi Scientix (European Schoolnet)",
-    "readerPerspectives": { "label": "Reader perspectives", "title": "A Universal Story Across Four Continents", "description": "Early draft chapters of the Nahiara Universe were shared with independent readers from diverse cultural backgrounds, professions, and generations. Their genuine impressions confirm the story’s resonance beyond borders.", "sourceLabel": "Read the full bilingual reader dossier", "cards": [ { "role": "Beta Reader · Retired University Professor (Switzerland)", "quote": "I read all the chapters without stopping. It made me think deeply: intriguing and very real. What humanity is doing to the earth is heartbreaking, and this story awakens that necessary reflection. The concise chapter structure works wonderfully." }, { "role": "Beta Reader · Theatre Sound & Lighting Specialist (Asian heritage / Resident in Europe)", "quote": "It has strong potential and a powerful message. The way Nahiara adapts her presence in each land is fascinating. The emergence of the Shadow transforms the whole momentum and pulls you straight in: I read it all in one sitting." }, { "role": "Beta Reader · Culinary Professional (Western culture)", "quote": "These chapters are beautiful, filled with emotion and wisdom. The words have a wonderful ability to transport you and make each landscape feel completely alive. It leaves you with a strong urge to keep exploring and learning more." }, { "role": "Beta Reader · Resident in Asia", "quote": "Nahiara stands as an ancient essence protecting the world’s flowers alongside the guardians of hope. The pace is steady, keeping the curiosity alive after every single chapter. A story I would definitely recommend." } ] },
-    "bethLordTestimonial": { "label": "Community voices", "title": "A recommendation from Frankfurt", "quote": "“It is absolutely marvelous and beautiful. It starts off like a simple poem, but it builds many layers so you barely recognize that you are being engaged in planetary and universal themes. This is one of the rare few books that, upon finishing, left me with the enduring conviction that the world needed this book long before it existed — and that now that it does, it can no longer do without it.”", "role": "Writer and Literary Reviewer (United States)", "website": "Visit bethlord.com", "instagram": "Beth Lord on Instagram", "imageAlt": "Beth Lord signing books at her official Frankfurt Book Fair booth, with the Nahiara book and promotional materials displayed on the desk." },     "homepage": { "associationLogo": "Association logo", "heroEyebrow": "International Flower Defense", "pollinatorsClockAria": "Open Pollinator Corridors", "pollinatorsClock": "Pollinator Corridors", "forumEyebrow": "1st Canary Islands Climate Change Forum · 4–5 November · Telde", "forumTitle": "Climate Change doesn’t play alone.", "forumTitleEn": "(El Cambio Climático no juega solo.)", "forumSubtitle": "You too are a guardian.", "forumSubtitleEn": "(Tú también eres un guardián.)", "forumRegistration": "Registration closed. See you on 4 and 5 November at Finca La Suerte Grande (Telde)!", "officialSource": "Official source", "forumCta": "View forum information", "climateForumTestimonial": { "label": "Canary Islands Climate Change Forum", "title": "Science that inspires protection", "quote": "“It bridges science and emotion. It does not simply explain climate change; it makes one feel it. It does not ask readers to worry; it inspires them to protect.”", "role": "Writer, Literary Reviewer & Educator (USA)", "imageAlt": "Beth Lord testimonial graphic for the I Canary Islands Climate Change Forum." }, "eventPosterLabel": "Locandina dell’evento", "recentEventsLabel": "Le ultime tre attività", "recentEventsTitle": "Attività recenti", "recentEventsDescription": "Arte, fiori, impollinatori e tutela della costa a Gran Canaria.", "recentEventsCta": "Vedi tutti gli eventi e le gallerie", "santJordiLabel": "CULTURAL EVENT", "santJordiTitle": "Sant Jordi 2026", "santJordiDescription": "A Barcelona gathering for literature, roses, and community, with event photography and a press area from Nahiara Association.", "santJordiCta": "View Sant Jordi →", "pressLabel": "Press", "openLabel": "Open", "eventLabel": "Evento", "frankfurtTitle": "Frankfurter Buchmesse", "frankfurtDate": "Oct 2025", "istanbulTitle": "Istanbul Book Fair", "istanbulDate": "Dec 2025", "territoriesLabel": "Territories", "exploreLabel": "Explore", "emailLabel": "Email", "whatsappLabel": "WhatsApp", "logoAlt": "Nahiara logo", "youtubeLabel": "YouTube", "instagramPending": "URL pending — confirm", "contentComingSoon": "Content coming soon", "legalNotice": "Legal Notice", "privacyPolicy": "Privacy Policy", "cookieSettings": "Cookie settings", "contactLabel": "Contact", "privacyAcceptance": "I have read and accept the", "footerDescription": "International Association for the Defense of Flowers. Where humanity blooms, nature is reborn.", "copyright": "International Association for the Defense of Flowers" },
+    "readerPerspectives": {
+      "label": "Reader perspectives",
+      "title": "A Universal Story Across Four Continents",
+      "description": "Early draft chapters of the Nahiara Universe were shared with independent readers from diverse cultural backgrounds, professions, and generations. Their genuine impressions confirm the story’s resonance beyond borders.",
+      "sourceLabel": "Read the full bilingual reader dossier",
+      "cards": [
+        {
+          "role": "Beta Reader · Retired University Professor (Switzerland)",
+          "quote": "I read all the chapters without stopping. It made me think deeply: intriguing and very real. What humanity is doing to the earth is heartbreaking, and this story awakens that necessary reflection. The concise chapter structure works wonderfully."
+        },
+        {
+          "role": "Beta Reader · Theatre Sound & Lighting Specialist (Asian heritage / Resident in Europe)",
+          "quote": "It has strong potential and a powerful message. The way Nahiara adapts her presence in each land is fascinating. The emergence of the Shadow transforms the whole momentum and pulls you straight in: I read it all in one sitting."
+        },
+        {
+          "role": "Beta Reader · Culinary Professional (Western culture)",
+          "quote": "These chapters are beautiful, filled with emotion and wisdom. The words have a wonderful ability to transport you and make each landscape feel completely alive. It leaves you with a strong urge to keep exploring and learning more."
+        },
+        {
+          "role": "Beta Reader · Resident in Asia",
+          "quote": "Nahiara stands as an ancient essence protecting the world’s flowers alongside the guardians of hope. The pace is steady, keeping the curiosity alive after every single chapter. A story I would definitely recommend."
+        }
+      ]
+    },
+    "bethLordTestimonial": {
+      "label": "Community voices",
+      "title": "A recommendation from Frankfurt",
+      "quote": "“It is absolutely marvelous and beautiful. It starts off like a simple poem, but it builds many layers so you barely recognize that you are being engaged in planetary and universal themes. This is one of the rare few books that, upon finishing, left me with the enduring conviction that the world needed this book long before it existed — and that now that it does, it can no longer do without it.”",
+      "role": "Writer and Literary Reviewer (United States)",
+      "website": "Visit bethlord.com",
+      "instagram": "Beth Lord on Instagram",
+      "imageAlt": "Beth Lord signing books at her official Frankfurt Book Fair booth, with the Nahiara book and promotional materials displayed on the desk."
+    },
+    "homepage": {
+      "associationLogo": "Association logo",
+      "heroEyebrow": "Difesa internazionale dei fiori",
+      "pollinatorsClockAria": "Open Pollinator Corridors",
+      "pollinatorsClock": "Pollinator Corridors",
+      "forumEyebrow": "1st Canary Islands Climate Change Forum · 4–5 November · Telde",
+      "forumTitle": "Il cambiamento climatico non agisce da solo.",
+      "forumTitleEn": "(El Cambio Climatico no juega solo.)",
+      "forumSubtitle": "You too are a guardian.",
+      "forumSubtitleEn": "(Tu sei anche un guardiano.)",
+      "forumRegistration": "La registrazione è chiusa. Ci vediamo il 4 e 5 novembre alla Finca La Suerte Grande (Telde)!",
+      "officialSource": "Official source",
+      "forumCta": "View forum information",
+      "climateForumTestimonial": {
+        "label": "Forum sui cambiamenti climatici delle Isole Canarie",
+        "title": "La scienza che ispira protezione",
+        "quote": "\"Collega scienza ed emozione. Non spiega semplicemente il cambiamento climatico; lo fa sentire. Non chiede ai lettori di preoccuparsi; li ispira a proteggersi.\"",
+        "role": "Scrittore, revisore letterario ed educatore (USA)",
+        "imageAlt": "Beth Lord testimonial graphic for the I Canary Islands Climate Change Forum."
+      },
+      "eventPosterLabel": "Locandina dell’evento",
+      "recentEventsLabel": "Le ultime tre attività",
+      "recentEventsTitle": "Attività recenti",
+      "recentEventsDescription": "Arte, fiori, impollinatori e tutela della costa a Gran Canaria.",
+      "recentEventsCta": "Vedi tutti gli eventi e le gallerie",
+      "santJordiLabel": "CULTURAL EVENT",
+      "santJordiTitle": "Sant Jordi 2026",
+      "santJordiDescription": "A Barcelona gathering for literature, roses, and community, with event photography and a press area from Nahiara Association.",
+      "santJordiCta": "View Sant Jordi →",
+      "pressLabel": "Press",
+      "openLabel": "Open",
+      "eventLabel": "Evento",
+      "frankfurtTitle": "Frankfurter Buchmesse",
+      "frankfurtDate": "Oct 2025",
+      "istanbulTitle": "Istanbul Book Fair",
+      "istanbulDate": "Dec 2025",
+      "territoriesLabel": "Territories",
+      "exploreLabel": "Explore",
+      "emailLabel": "Email",
+      "whatsappLabel": "WhatsApp",
+      "logoAlt": "Nahiara logo",
+      "youtubeLabel": "YouTube",
+      "instagramPending": "URL pending — confirm",
+      "contentComingSoon": "Content coming soon",
+      "legalNotice": "Legal Notice",
+      "privacyPolicy": "Privacy Policy",
+      "cookieSettings": "Cookie settings",
+      "contactLabel": "Contact",
+      "privacyAcceptance": "Ho letto e accetto l",
+      "footerDescription": "Associazione Internazionale per la Difesa dei Fiori. Dove l’umanità fiorisce, la natura rinasce.",
+      "copyright": "International Association for the Defense of Flowers",
+      "forumPosterAlt": "Poster del seminario sui cambiamenti climatici dell'Asociación Nahiara"
+    },
     "recentEvents": {
       "heading": "Eventi recenti",
       "intro": "Un accesso breve agli ultimi incontri pubblici, laboratori e pagine comunitarie di Universo Nahiara.",
@@ -220,7 +304,7 @@
       "factLocationLabel": "Luogo",
       "factAudienceLabel": "Pubblico",
       "factLocationPrimary": "La Blanca, Sardina del Sur",
-      "factLocationSecondary": "Santa Lucia de Tirajana, Gran Canaria",
+      "factLocationSecondary": "Santa Lucia di Tirajana, Gran Canaria",
       "factAudiencePrimary": "Aperto a tutti",
       "factAudienceSecondary": "Ingresso libero",
       "factAudienceDetail": "Gratuito - non e richiesta iscrizione",
@@ -260,7 +344,46 @@
       "aquamundiCta": "Apri aquamundi.org",
       "posterAlt": "Poster dell'evento Disegna il fiore e il suo impollinatore",
       "pollinatorAlt": "Ape impollinatrice",
-      "flowerAlt": "Illustrazione floreale rappresentativa"
+      "flowerAlt": "Illustrazione floreale rappresentativa",
+      "eventDayLabel": "Giorno dell'evento",
+      "eventDayTitle": "La Blanca, in piena fioritura",
+      "eventDayBody": "Una testimonianza visiva della Giornata di tutti gli impollinatori a La Blanca: famiglie, bambini, visitatori istituzionali e il murale collettivo di fiori e impollinatori realizzato il 21 giugno 2026.",
+      "eventDayPhotos": [
+        {
+          "caption": "La Blanca abbraccia la Giornata di tutti gli impollinatori - 21 giugno 2026 - Sardina del Sur, Santa Lucia de Tirajana",
+          "secondary": "La Blanca abbraccia la Giornata di tutti gli impollinatori - 21 giugno 2026 - Sardina del Sur, Santa Lucia de Tirajana"
+        },
+        {
+          "caption": "Disegna il fiore del tuo Paese e il tuo impollinatore preferito - Tutte le età, tutte le origini, un unico mondo condiviso",
+          "secondary": "Disegna il fiore del tuo Paese e il tuo impollinatore preferito - Tutte le età, tutte le origini, un unico mondo condiviso"
+        },
+        {
+          "caption": "Workshop sui fiori di carta - Gioco di carte Guardiani dei fiori come riferimento - Il giorno di tutti gli impollinatori",
+          "secondary": "Workshop sui fiori di carta - Gioco di carte Guardiani dei fiori come riferimento - Il giorno di tutti gli impollinatori"
+        },
+        {
+          "caption": "Visita istituzionale - Il Sindaco di Santa Lucia de Tirajana e l'Assessore alla Partecipazione Cittadina con il Consiglio Direttivo dell'Associazione - Presenti anche: Alexandra, membro dell'Assemblea dei Giovani Cittadini sugli Impollinatori della Commissione Europea; i giovani come lei danno voce reale e visibilità a iniziative come questa - 21 giugno 2026",
+          "secondary": "Visita istituzionale - Il Sindaco di Santa Lucia de Tirajana e l'Assessore alla Partecipazione Cittadina con il Consiglio Direttivo dell'Associazione - Presenti anche: Alexandra, membro dell'Assemblea dei Giovani Cittadini sugli Impollinatori della Commissione Europea; i giovani come lei danno voce reale e visibilità a iniziative come questa - 21 giugno 2026"
+        },
+        {
+          "caption": "Alexandra, membro dell'Assemblea dei Giovani Cittadini sugli Impollinatori della Commissione Europea, con Matias Gonzalez, creatore di Universo Nahiara - Alexandra ha dipinto la lucertola delle Canarie, impollinatore documentato della flora endemica delle Isole Canarie, e ha ricevuto il Diploma di Guardiana dei Fiori - 21 giugno 2026",
+          "secondary": "Alexandra, membro dell'Assemblea dei Giovani Cittadini sugli Impollinatori della Commissione Europea, con Matias Gonzalez, creatore di Universo Nahiara - Alexandra ha dipinto la lucertola delle Canarie, impollinatore documentato della flora endemica delle Isole Canarie, e ha ricevuto il Diploma di Guardiana dei Fiori - 21 giugno 2026"
+        },
+        {
+          "caption": "Chiusura della Giornata di Tutti gli Impollinatori - Il Consiglio Direttivo dell'Associazione Internazionale per la Difesa dei Fiori accanto al murale collettivo di fiori e impollinatori da tutto il mondo - La Blanca, Sardina del Sur - 21 giugno 2026 - Tutte le opere saranno presto disponibili al link dedicato",
+          "secondary": "Chiusura della Giornata di Tutti gli Impollinatori - Il Consiglio Direttivo dell'Associazione Internazionale per la Difesa dei Fiori accanto al murale collettivo di fiori e impollinatori da tutto il mondo - La Blanca, Sardina del Sur - 21 giugno 2026 - Tutte le opere saranno presto disponibili al link dedicato"
+        }
+      ],
+      "artworkGalleryLabel": "Opere d'arte per bambini",
+      "artworkGalleryTitle": "Quarantuno fogli, un giardino in movimento",
+      "artworkGalleryBody": "I disegni ora si muovono come un tavolo espositivo: tre opere in mostra, numerate a partire dal primo foglio, con la nota curatoriale custodita accanto a ciascuna immagine. Passa il mouse per mettere in pausa il filmato.",
+      "artworkPlateLabel": "Piatto",
+      "artworkDateLocation": "21 giugno 2026 - La Blanca",
+      "artworkUnknownAuthor": "Autore da confermare",
+      "artworkFooterTitle": "Disegna il fiore del tuo paese",
+      "archiveLabel": "Archivio eventi",
+      "archiveTitle": "Altri momenti da La Blanca",
+      "archiveBody": "Fotografie aggiuntive dalla cartella eventi condivisa, conservate come un archivio visivo compatto accanto alla storia principale della giornata."
     }
   },
   "submitArtwork": {
@@ -531,5 +654,697 @@
     "themes": "Botanica del solstizio, coevoluzione e impollinatori, arte classica e partecipazione civica.",
     "accessLabel": "Accesso e programma",
     "access": "Ingresso gratuito e attività per le famiglie. Date e luogo da confermare."
+  },
+  "botanicalTree": {
+    "title": "L'albero botanico illuminato",
+    "titleLead": "Gli Illuminati",
+    "titleAccent": "Albero botanico",
+    "description": "Un'installazione botanica interattiva dell'Universo Nahiara.",
+    "loading": "Illuminare l'albero botanico",
+    "rotate": "Ruota l'albero e il cielo. Trascina o utilizza i tasti freccia.",
+    "pause": "Metti in pausa il movimento",
+    "resume": "Riprendere il movimento",
+    "intro": "Apri i piatti botanici per rivelare un fiore nascosto tra le stelle.",
+    "constellations": "Costellazioni botaniche",
+    "discovered": "Scoperto",
+    "discoveredItem": "{name}, scoperto",
+    "progress": "{count} su {total} scoperti",
+    "bloom": "Il fiore è in fiore",
+    "guide": "Guida sul campo",
+    "guideTitle": "Guida al campo botanico",
+    "closeGuide": "Chiudi la guida sul campo",
+    "finish": "Finitura legno",
+    "pine": "Pino ambrato",
+    "carved": "Crescita incisa",
+    "smoked": "Legno affumicato",
+    "save": "Salva cartolina",
+    "saving": "Creazione della cartolina…",
+    "saveError": "Impossibile salvare la cartolina. Riprova.",
+    "speciesLabel": "Specie",
+    "closeReading": "Chiudi il pannello di lettura",
+    "plateEnglish": "Piatto botanico inglese",
+    "plateSpanish": "Tavola botanica originale · Spagnola",
+    "viewPlate": "Visualizza la piastra a grandezza naturale",
+    "readingLanguage": "Linguaggio di lettura",
+    "sample": "Testo di lettura del prototipo",
+    "plateAlt": "Tavola botanica di {name}",
+    "species": {
+      "holly": {
+        "name": "Agrifoglio",
+        "summary": "L'agrifoglio è un albero o arbusto sempreverde con foglie lucide, spesso spinose. Le sue bacche rosse possono rimanere sui rami durante l'inverno."
+      },
+      "rose": {
+        "name": "Rosa di Natale",
+        "summary": "La rosa di Natale è un elleboro. I suoi fiori pallidi possono aprirsi durante i mesi più freddi, a seconda del clima."
+      },
+      "cactus": {
+        "name": "Cactus di Natale",
+        "summary": "I cactus di Natale appartengono alla Schlumbergera, un genere originario del Brasile. I loro steli sono piatti e segmentati, con fiori che compaiono sulle punte."
+      }
+    },
+    "controls": {
+      "rotateLeft": "Ruota a sinistra",
+      "resetView": "Reimposta vista",
+      "rotateRight": "Ruota a destra",
+      "find": "Trova un fiore o una costellazione",
+      "example": "Ad esempio, Orione",
+      "noMatches": "Nessuna voce corrispondente.",
+      "region": "Regione indicata sulla targa",
+      "anchor": "Ancora celeste",
+      "licence": "Licenza dati",
+      "orchid": "Un'orchidea epifita delle foreste tropicali umide, originaria del Messico sudorientale fino all'Honduras."
+    },
+    "sky": {
+      "UMa": {
+        "title": "Orsa Maggiore",
+        "name": "Agrifoglio",
+        "note": "L'Orsa Maggiore è uno schema a sette stelle all'interno dell'Orsa Maggiore.",
+        "region": "Europa temperata"
+      },
+      "Ori": {
+        "title": "Orione",
+        "name": "Rosa di Natale",
+        "note": "Tre stelle quasi allineate segnano la Cintura di Orione.",
+        "region": "Europa centrale"
+      },
+      "Cas": {
+        "title": "Cassiopea",
+        "name": "Vischio",
+        "note": "Le sue cinque stelle più conosciute formano una W o una M, a seconda del suo orientamento.",
+        "region": "Europa e Asia"
+      },
+      "UMi": {
+        "title": "Orsa Minore",
+        "name": "Viola alpina",
+        "note": "Polaris, vicino al polo nord celeste, segna l'estremità del manico del Piccolo Carro.",
+        "region": "Alpi europee"
+      },
+      "Aur": {
+        "title": "Auriga",
+        "name": "Bucaneve",
+        "note": "Capella è la stella più luminosa di Auriga, l'Auriga.",
+        "region": "Pirenei al Caucaso"
+      },
+      "Tau": {
+        "title": "Toro",
+        "name": "Ciclamino selvatico",
+        "note": "Il Toro contiene Aldebaran e le Pleiadi, un ammasso stellare aperto.",
+        "region": "Mediterraneo orientale"
+      },
+      "Per": {
+        "title": "Perseo",
+        "name": "Corbezzolo",
+        "note": "Le meteore delle Perseidi sembrano irradiarsi dalla parte di cielo occupata da Perseo.",
+        "region": "Bacino del Mediterraneo"
+      },
+      "And": {
+        "title": "Andromeda",
+        "name": "Narciso bianco carta",
+        "note": "Andromeda dà il nome alla galassia M31, visibile ad occhio nudo sotto i cieli bui.",
+        "region": "Mediterraneo e Nord Africa"
+      },
+      "Gem": {
+        "title": "Gemelli",
+        "name": "Camelia invernale",
+        "note": "Castore e Polluce segnano le teste dei gemelli.",
+        "region": "Giappone"
+      },
+      "CMa": {
+        "title": "Canis Maggiore",
+        "name": "Dolce inverno",
+        "note": "Sirio, la stella più luminosa del cielo notturno, appartiene al Canis Major.",
+        "region": "Cina"
+      },
+      "Leo": {
+        "title": "Leone",
+        "name": "Stella di Natale",
+        "note": "Regolo segna la base della falce, il motivo a stella che forma la testa del leone.",
+        "region": "Messico e America Centrale"
+      },
+      "Vir": {
+        "title": "Vergine",
+        "name": "Orchidea della vigilia di Natale",
+        "note": "Spica è la stella più luminosa della Vergine.",
+        "region": "Mesoamerica"
+      },
+      "Cyg": {
+        "title": "Cigno",
+        "name": "Gelsomino arabo",
+        "note": "Deneb segna un'estremità della Croce del Nord, uno schema all'interno del Cigno.",
+        "region": "Filippine e India"
+      },
+      "Peg": {
+        "title": "Pegaso",
+        "name": "Albero di orchidee viola",
+        "note": "Un angolo della Grande Piazza di Pegaso è una stella di Andromeda.",
+        "region": "India e Indocina"
+      },
+      "Aqr": {
+        "title": "Acquario",
+        "name": "Giglio di fiamma",
+        "note": "L’Acquario è tradizionalmente raffigurato come un portatore d’acqua.",
+        "region": "Africa tropicale"
+      },
+      "Psc": {
+        "title": "Pesci",
+        "name": "Orchidea di Natale",
+        "note": "La figura tradizionale mostra due pesci uniti da una corda.",
+        "region": "Venezuela e Colombia"
+      },
+      "Sgr": {
+        "title": "Sagittario",
+        "name": "Amarillide",
+        "note": "Il centro della Via Lattea si trova in direzione del Sagittario.",
+        "region": "Centro e Sud America"
+      },
+      "Sco": {
+        "title": "Scorpione",
+        "name": "Cactus di Natale",
+        "note": "Antares, una supergigante rossa, svetta nel cuore dello Scorpione.",
+        "region": "Brasile sud-orientale"
+      },
+      "Lyr": {
+        "title": "Lira",
+        "name": "Cactus di Pasqua",
+        "note": "Vega è la stella più luminosa della Lira e un angolo del Triangolo estivo.",
+        "region": "Brasile sud-orientale"
+      },
+      "Eri": {
+        "title": "Eridano",
+        "name": "Vite di fiamma",
+        "note": "Il fiume celeste Eridanus si snoda dal vicino Orione ad Achernar.",
+        "region": "Brasile, Paraguay e Argentina"
+      },
+      "Phe": {
+        "title": "Fenice",
+        "name": "Protea di Natale",
+        "note": "Phoenix è una costellazione meridionale la cui stella più luminosa è Ankaa.",
+        "region": "Sud Africa"
+      },
+      "Pav": {
+        "title": "Pavone",
+        "name": "Orchidea cometa",
+        "note": "Pavone è una costellazione meridionale rappresentata come un pavone.",
+        "region": "Madagascar"
+      },
+      "Cru": {
+        "title": "Punto cruciale",
+        "name": "Pohutukawa",
+        "note": "L'asse lungo della Croce del Sud aiuta a localizzare approssimativamente il polo celeste sud.",
+        "region": "Nuova Zelanda"
+      },
+      "Cen": {
+        "title": "Centauro",
+        "name": "Cespuglio di Natale australiano",
+        "note": "Centaurus contiene Alpha Centauri, il sistema stellare più vicino al Sole.",
+        "region": "Australia orientale"
+      },
+      "Car": {
+        "title": "Carina",
+        "name": "Campane di Natale",
+        "note": "Carina contiene Canopo, la seconda stella più luminosa nel cielo notturno.",
+        "region": "Australia orientale"
+      }
+    }
+  },
+  "archive": {
+    "navLabel": "L'archivio dei fiori",
+    "backToArchive": "Torna all'Archivio dei Fiori",
+    "eyebrow": "Associazione Internazionale per la Difesa de las Flores",
+    "title": "L'archivio dei fiori",
+    "subtitle": "Il riferimento mondiale sui fiori nazionali: storia, dichiarazione ufficiale, rappresentanza filatelica e stato di conservazione. Tutti i 195 paesi.",
+    "statCountries": "Paesi indicizzati",
+    "statProfiles": "Pubblicati i profili completi",
+    "statSeries": "Lancia la raccolta",
+    "launchLabel": "Serie 001: Paesi di lancio",
+    "allCountries": "Tutti i 195 paesi",
+    "searchPlaceholder": "Cerca per paese, fiore o SAN...",
+    "filterAll": "Tutti i profili",
+    "filterComplete": "Completo",
+    "filterPending": "In preparazione",
+    "contentPending": "Contenuto in preparazione",
+    "viewProfile": "Visualizza profilo",
+    "noResults": "Nessun paese corrisponde alla tua ricerca.",
+    "footerNote": "L'Archivio dei Fiori è una pubblicazione continua dell'Asociación Internacional en Defensa de las Flores. Nuovi profili vengono pubblicati settimanalmente.",
+    "declarationLabel": "Dichiarazione ufficiale",
+    "conservationLabel": "Conservazione",
+    "cardGameLabel": "Gioco di carte",
+    "bookLabel": "Prenota",
+    "historyLabel": "Storia dei fiori",
+    "stampLabel": "Timbro filatelico",
+    "stampPending": "Immagine del timbro in attesa di verifica del dominio pubblico o dello stato di licenza.",
+    "notFound": "Profilo non trovato",
+    "notFoundDesc": "Questo profilo paese non esiste ancora o è ancora in fase di preparazione da parte della nostra redazione.",
+    "returnToArchive": "Ritorna all'Archivio dei Fiori"
+  },
+  "guardianes2026": {
+    "artworks": {
+      "1": {
+        "curatorial": "Kimberly veste il suo calabrone di blu intenso e conserva una calda terracotta per la sua testa, dove due enormi occhi verdi ben svegli scrutano. Il colore sfugge qua e là dal contorno, con la felice fretta di chi dipinge e poi si precipita a continuare a giocare, ed è proprio quella libertà che lo rende suo."
+      },
+      "2": {
+        "curatorial": "Al centro, un grande fiore rosso apre i suoi petali con un'intensità sfolgorante, circondato da un fogliame sfumato di lavanda e malva che lo avvolge come un'ombra morbida. Sotto, un fiore turchese rompe la calda armonia con una nota fresca e inaspettata."
+      },
+      "3": {
+        "curatorial": "Amberly non ha scelto un colore: li ha scelti tutti. I suoi petali si illuminano di blu, viola, arancione e rosa attorno a un cuore giallo, e una rosa rosso intenso fa capolino tra le foglie verdi. L'intero pezzo pulsa come un arcobaleno che ha deciso di sbocciare."
+      },
+      "4": {
+        "curatorial": "La falena si sviluppa in perfetta simmetria, ogni ala risponde all'altra in un mosaico di rosa, verde, blu e viola incastonati come vetrate colorate. La testa dorata e il torace granato raccolgono il calore dell'intera composizione."
+      },
+      "5": {
+        "curatorial": "Da un intero campo di dalie, Ranime ne sceglie solo una da far fiorire in giallo, lasciando che il resto riposi in grigio matita come un'eco silenziosa. Da un lato, un tratto rosso appare come un sussurro di colore che osa mostrarsi."
+      },
+      "6": {
+        "curatorial": "Ines riempie di vita l'intera pagina: un fiore giallo e uno rosa aperti tra foglie verdi, circondati da spirali e scarabocchi che danzano sulla carta. Un sole giallo veglia da un angolo e una fascia d'erba verde chiude il disegno, come se la gioia non potesse stare nei margini."
+      },
+      "7": {
+        "curatorial": "Davinia stende tre fiori di ibisco rosso corallo, modellando ogni petalo con sottili venature che donano loro volume e un dolce tremore. Le foglie, di un verde pacato, sorreggono i fiori con la disinvoltura di chi conosce il suo giardino."
+      },
+      "8": {
+        "curatorial": "Theylor accende il suo ibisco in un rosa intenso attraversato da tratti rossi che sembrano movimento, mentre le colonne dorate degli stami si innalzano al centro di ogni fiore. Attorno a loro, alcuni segni rossi sciolti lasciano la sensazione di un fiore colto a metà gesto."
+      },
+      "9": {
+        "curatorial": "Raquel disegna una rosa di un rosa pallido e luminoso, con il cuore giallo aperto all'aria, e accanto raccoglie un grappolo di boccioli in arancione, rosso, viola e oro. Le foglie, in verdi naturali e sfumati, incorniciano la scena con delicatezza botanica."
+      },
+      "10": {
+        "curatorial": "Catalina accende due girasoli, i cui petali gialli circondano cuori di un granato profondo, quasi notturno. I boccioli verdi e il gambo rossastro aggiungono una forza terrosa a un fiore che sembra sempre rivolto verso la luce."
+      },
+      "11": {
+        "curatorial": "Paula fa girare un grande fiore, i cui petali si spostano dal giallo al verde lime, al rosso e all'arancione attorno a un cuore scuro e denso. Lo circonda di foglie marroni, blu intenso e viola e sparge nell'aria piccoli riccioli di colore, come se il fiore sprigionasse scintille."
+      },
+      "12": {
+        "curatorial": "Martina veste il suo girasole di petali che si alternano tra il rosa, il panna e l'azzurro, incorniciandone il centro con un anello dorato che custodisce un cuore viola. Lascia il gambo e le foglie in grigio matita, in modo che tutta la luce rimanga in alto, nel fiore."
+      },
+      "13": {
+        "curatorial": "Un loto si apre in bianco con i bordi appena sfumati di rosa, reggendo al centro una corona di petali rossi attorno ad un punto giallo brillante. Sotto di essa, una foglia verde fluttuante sostiene la scena sull'acqua."
+      },
+      "14": {
+        "curatorial": "Theylor dipinge la sua coccinella di un rosa rossastro punteggiato di grandi macchie nere, lasciando sulla sua testa una faccina sorridente. Due antenne dalla punta gialla e qualche zampetta grigia completano questo piccolo guardiano del giardino."
+      },
+      "15": {
+        "curatorial": "Yarely apre una ninfea dai petali bianchi e rosa attorno a un cuore giallo, poggiato su foglie verdi. Tutt'intorno, pochi tratti blu disegnano l'acqua, come uno stagno immaginato in fretta."
+      },
+      "16": {
+        "curatorial": "Melanie stende una grande rosa dal colore rosso rosato, modellando ogni petalo con morbide venature che gli danno corpo, e corona la scena con un bocciolo di corallo sul punto di schiudersi. Le foglie, di un verde tenero, abbracciano tranquillamente il fiore."
+      },
+      "17": {
+        "curatorial": "Violeta costruisce un volto con ritagli di ogni colore - blu, verde, rosso e viola - che si incastrano come un mosaico vivente. Lo incornicia con fiori color corallo, rosa e blu, finché il volto e il giardino sembrano essere la stessa cosa."
+      },
+      "18": {
+        "curatorial": "Neyzan non ripete un solo colore: ogni petalo del suo fiore è diverso - rosso accanto al blu, verde accanto al giallo, arancione accanto al rosa - in una ruota che non smette mai di girare. Il fusto verde lo sorregge dal basso con un paio di foglie serene."
+      },
+      "19": {
+        "curatorial": "Laia illumina un'ala della sua farfalla di verde, rosso, blu e giallo, e lascia l'altra quasi vuota, come un invito ad andare avanti. La testolina arancione sorride al centro, e il disegno resta aperto, a metà tra il colore e la carta."
+      },
+      "20": {
+        "curatorial": "L'Elba sceglie il giallo per un solo fiore e lascia il resto della ninfea in grigi matita, come un giardino addormentato da cui si risveglia un solo fiore. In basso, una pozza blu raccoglie il riflesso e tra le foglie compaiono alcuni tocchi di verde e rosso."
+      },
+      "21": {
+        "curatorial": "Un girasole accende i suoi petali superiori in arancione e rosso e li lascia scendere verso un giallo tenue, mentre il resto del fiore e i boccioli vicini rimangono in grigio matita. Il centro, lavorato in grafite, sostiene quella sfumatura di fuoco come un sole mezzo sorto."
+      },
+      "22": {
+        "curatorial": "Una rosa si divide in due mondi: la metà inferiore arde in un rosso pieno e sonoro, mentre quella superiore resta intatta nel bianco del contorno. Il contrasto trasforma il fiore in un gesto congelato nell'istante stesso dello schiudersi."
+      },
+      "23": {
+        "curatorial": "Il colibrì riunisce tutti i colori in un piccolo corpo: testa e dorso in un caldo marrone, un'ala blu e l'altra rosa, la gola verde e la coda gialla, con il becco fiammeggiante di rosso. Un piccolo impollinatore vestito a festa."
+      },
+      "24": {
+        "curatorial": "Yurena stende un mazzo di ibisco nei toni del rosso e del corallo, modellando ogni petalo con venature che vanno dal rosa pallido al rosso brillante. Le foglie, di un verde fresco e seghettato, incorniciano i fiori con l'energia di un intero giardino."
+      },
+      "25": {
+        "curatorial": "Valeria apre una grande gerbera di petali gialli attorno ad un cuore verde fresco e luminoso. Ai suoi piedi, un bocciolo rosso e rosa si erge sullo stelo, come una promessa che non osa ancora aprirsi."
+      },
+      "27": {
+        "curatorial": "Catalina tinge la metà superiore della sua dalia di un blu vibrante e lascia la metà inferiore nel bianco della carta, disegnata solo con linee. In alto compaiono un paio di foglie verdi e il fiore resta sospeso tra il colore e il contorno."
+      },
+      "28": {
+        "curatorial": "Martina circonda la sua grande gerbera rossa di cuori, stelle e puntini che danzano su tutta la pagina, come se il fiore non riuscisse a stare fermo. Il centro lilla e il gambo turchese completano una pagina che respira pura gioia."
+      },
+      "29": {
+        "curatorial": "Candela riserva il colore per il cuore del suo fiore: un'esplosione di blu, turchese, viola e rosa al centro, mentre i petali esterni rimangono bianchi e grigi. Il fiore conserva il suo fuoco più vivo proprio nel mezzo."
+      },
+      "30": {
+        "curatorial": "Janat dipinge il suo ibisco più grande in un viola intenso bordato di rosso, accompagnandolo con fiori rosa e gialli tra foglie verdi. I colori sconfinano qua e là nel contorno, con la spontaneità di chi dipinge a modo suo."
+      },
+      "31": {
+        "curatorial": "Laia stende una grande rosa rossa dai petali densi e vibranti, coronata da un bocciolo che riprende lo stesso rosso brillante. Le foglie, di un verde intenso e sfumato, sorreggono il fiore con eleganza."
+      },
+      "32": {
+        "curatorial": "Due girasoli si accendono di giallo intenso attorno a cuori di un caldo granato, mentre il resto del grappolo rimane grigio grafite. Il contrasto fa brillare i due fiori colorati come se contenessero tutta la luce dell'insieme."
+      },
+      "33": {
+        "curatorial": "L'India lascia la sua rosa quasi interamente nel bianco del contorno e conserva il colore per due foglie, illuminate di un verde vivido. Il fiore attende, disegnato nei minimi dettagli, pronto a ricevere il suo colore quando arriverà il momento."
+      },
+      "34": {
+        "curatorial": "Riham accende il suo fiore centrale di un rosso intenso con un cuore giallo e colora un'unica foglia di verde con venature rossastre. Il resto del bouquet rimane in linee grigie, come un giardino che si sta ancora risvegliando nei colori."
+      },
+      "35": {
+        "curatorial": "Naymar veste un intero foglio di impollinatori - ape, farfalla, calabrone, colibrì, coccinella, falena, scarabeo e pipistrello - dando a ciascuno la propria tavolozza: gialli e blu, coralli, ori e viola. Una piccola collezione in cui ogni creatura del giardino riceve il suo colore."
+      }
+    },
+    "navHome": "Casa",
+    "navPollinators": "Giornata degli impollinatori",
+    "facts": {
+      "date": {
+        "label": "Data",
+        "primary": "19 giugno 2026",
+        "secondary": "Martedì, dalle 18:30"
+      },
+      "location": {
+        "label": "Posizione",
+        "primary": "Parco El Canario",
+        "secondary": "AA.VV. Vereda El Canario, Santa Lucia de Tirajana"
+      },
+      "gathering": {
+        "label": "Raccolta",
+        "primary": "Per tutte le età",
+        "secondary": "Arte, gioco e biodiversità"
+      }
+    },
+    "hero": {
+      "title": "Guardiani dei fiori",
+      "subtitle": "Nahiara e i guardiani dei fiori",
+      "description": "Un pomeriggio di creatività, gioco e comunità che celebra insieme fiori e impollinatori.",
+      "badge": "Evento",
+      "posterLabel": "Locandina dell'evento",
+      "posterTime": "Dalle 18:30",
+      "posterAlt": "Locandina dell'evento Nahiara e i Guardiani dei Fiori",
+      "posterCaption": "Il manifesto ufficiale fissa la memoria visiva dell'evento."
+    },
+    "story": {
+      "label": "Memoria degli eventi",
+      "title": "Una piazza pubblica trasformata in un giardino condiviso",
+      "body1": "Nahiara e AA.VV. Vereda El Canario ha riunito bambini e famiglie per imparare facendo: disegnando, giocando, identificando i fiori e celebrando coloro che proteggono la biodiversità.",
+      "body2": "La mostra di disegni e il murale collettivo hanno lasciato una testimonianza visibile di un pomeriggio dedicato alla tradizione, alla cultura e alla comunità."
+    },
+    "artwork": {
+      "label": "Opere dal 19 giugno",
+      "title": "Una tavola di colore che preserva il pomeriggio",
+      "intro": "La serie completa mantiene l'ordine ricevuto e rispetta la varietà del laboratorio: fogli di impollinatori, studi floreali e composizioni fantasiose.",
+      "plate": "Piatto",
+      "work": "Lavoro",
+      "imageAlt": "Opere d'arte di Nahiara e i guardiani dei fiori",
+      "unknownAuthor": "Autore non indicato",
+      "dateLocation": "19 giugno 2026 - Parco El Canario",
+      "digitizedWorks": "opere digitalizzate"
+    },
+    "photos": {
+      "label": "Giorno dell'evento",
+      "title": "Parco El Canario in fiore",
+      "intro": "Una testimonianza visiva dell'incontro: famiglie, tavolo da gioco, disegni, diplomi e il murale collettivo di fiori e impollinatori realizzato il 19 giugno 2026.",
+      "imageAlt": "Fotografia dell'evento Nahiara e i Guardiani dei Fiori",
+      "captionTitle": "Nahiara e i guardiani dei fiori",
+      "captionDate": "Parque El Canario - 19 giugno 2026"
+    },
+    "close": {
+      "label": "Organizzato da",
+      "title": "Universo Nahiara",
+      "body": "Nahiara e le Guardiane dei Fiori, in collaborazione con AA.VV. Comune di Vereda El Canario e Santa Lucia de Tirajana.",
+      "info": "Informazioni",
+      "website": "Sito web"
+    }
+  },
+  "forumCanario": {
+    "metadataTitle": "Il cambiamento climatico non agisce da solo. | Associazione Nahiara",
+    "metadataDescription": "Anche tu sei un guardiano. Un laboratorio per bambini dai 5 anni in su al 1° Forum sui Cambiamenti Climatici delle Isole Canarie, il 4 e 5 novembre a Telde.",
+    "back": "Alleanze e collaborazioni",
+    "officialRegistration": "Registrazione al forum fino al 28 ottobre",
+    "age": "Dai 5 anni in su",
+    "dates": "4 e 5 novembre",
+    "place": "Telde",
+    "titleLine1": "Cambiamento climatico",
+    "titleLine2": "non gioca da solo.",
+    "eventName": "L'Asociación Nahiara ha partecipato al 1° Forum sui Cambiamenti Climatici delle Isole Canarie",
+    "organizerCredit": "Forum organizzato dal Governo delle Isole Canarie e Oficinas Verdes",
+    "subtitle": "Anche tu sei un guardiano.",
+    "eventDetails": "La nostra associazione ha partecipato al 1° Forum sui cambiamenti climatici delle Isole Canarie il 4 e 5 novembre 2026 a Telde.",
+    "sourceShort": "Fonte ufficiale",
+    "sourceFull": "Fonte: programma ufficiale del Forum",
+    "scheduleLabel": "Date del forum",
+    "openVenueMap": "Visualizza la sede su Google Maps",
+    "venue": "Finca La Suerte Grande · Telde",
+    "workshopLabel": "Officina",
+    "workshopName": "Cambio climatico per i bambini",
+    "registrationLabel": "Registrazione",
+    "registrationDeadline": "La registrazione è chiusa",
+    "officialForm": "Modulo ufficiale del forum",
+    "posterLabel": "Locandina di Nahiara",
+    "posterAlt": "Manifesto illustrato di Nahiara con un tajinaste rosso, un'ape scura, il Monte Teide e il Roque Nublo: laboratorio per bambini sul cambiamento climatico il 4 e 5 novembre a Telde; iscrizioni entro il 28 ottobre",
+    "landscapeCaption": "Paesaggio illustrativo con il Monte Teide e il Roque Nublo.",
+    "teideSourceLabel": "Fonte: Monte Teide",
+    "nubloSourceLabel": "Fonte: Roque Nublo",
+    "participationLabel": "La nostra partecipazione",
+    "participationHeading": "Uno spazio per imparare insieme",
+    "participationText": "L'Asociación Nahiara ha preso parte al 1° Forum sui cambiamenti climatici delle Isole Canarie, tenutosi il 4 e 5 novembre 2026 presso la Finca La Suerte Grande a Telde.",
+    "familiesLabel": "Per le famiglie",
+    "familiesText": "Il programma del Forum prevedeva in entrambi i giorni un seminario sui cambiamenti climatici per bambini dai 5 anni in su.",
+    "howToLabel": "Come partecipare",
+    "howToHeading": "La registrazione è chiusa",
+    "registrationInstruction": "La registrazione è chiusa. L'Asociación Nahiara parteciperà il 4 e 5 novembre presso la Finca La Suerte Grande a Telde.",
+    "step1": "Apri il modulo di registrazione ufficiale del Forum.",
+    "step2": "Seleziona “Sì” per la domanda del workshop “Cambio climático para niños”.",
+    "step3": "Gli organizzatori invieranno via email le informazioni e i documenti necessari per i bambini.",
+    "openRegistration": "La registrazione è chiusa",
+    "officialFormLink": "Link al modulo ufficiale sul nostro sito",
+    "footer": "Asociación Nahiara · Il cambiamento climatico non gioca da solo.",
+    "backToCollaborations": "Torniamo alle collaborazioni"
+  },
+  "eventsDirectory": {
+    "title": "Eventi e laboratori",
+    "description": "Esplora laboratori comunitari, attività di conservazione e solidarietà a Gran Canaria.",
+    "home": "Home",
+    "view": "Visualizza le attività",
+    "poster": "Locandina dell'evento",
+    "pending": "Fotografie a seguire",
+    "reportGallery": "Rapporto e galleria",
+    "dedicated": "Approfondimenti sugli eventi",
+    "open": "Apri pagina",
+    "forumReport": "Rapporto del Foro",
+    "report": "La giornata",
+    "archive": "Archivio completo e dettagli originali",
+    "weekend": "Opere del 10 e 11 ottobre",
+    "gallery": "Galleria",
+    "openImage": "Apri l'immagine",
+    "artwork": "Opera d'arte",
+    "image": "Immagine",
+    "mediaPending": "Fotografie e opere d'arte verranno aggiunte quando disponibili.",
+    "boothPending": "Devono ancora essere aggiunte le fotografie dello stand e dell'esposizione delle mollette.",
+    "source": "Cartella originale dell’associazione",
+    "all": "Esplora tutti gli eventi",
+    "language": "Lingua",
+    "events": "Eventi",
+    "community": {
+      "draw-your-countrys-flower": {
+        "title": "Disegna il fiore del tuo paese",
+        "location": "Vecindario, Gran Canaria",
+        "report": "Famiglie e bambini hanno preso parte ad un laboratorio comunitario di disegno celebrando i fiori dei loro paesi."
+      },
+      "flower-and-pollinator": {
+        "title": "Disegna il fiore del tuo paese e il suo impollinatore",
+        "location": "Parque El Canario, Gran Canaria",
+        "report": "Al Parque El Canario, i partecipanti hanno disegnato fiori e i loro impollinatori. L'archivio dell'evento raccoglie le fotografie del workshop e i disegni realizzati."
+      },
+      "world-pollinators-day": {
+        "title": "Giornata mondiale degli impollinatori · Dichiarazione dell'associazione",
+        "location": "La Blanca, Gran Canaria",
+        "report": "Il 21 giugno l'Associazione ha proclamato la Giornata di tutti gli impollinatori. L'incontro ha riunito le famiglie attorno a fiori, impollinatori e un murale collettivo."
+      },
+      "solidarity-drawing-la-karpa": {
+        "title": "Disegno di solidarietà al Mercado del Coleccionismo",
+        "location": "La Karpa, Vecindario, Gran Canaria",
+        "report": "L'Associazione ha svolto un'attività di raccolta solidale presso il Mercado del Coleccionismo, raccogliendo fondi per le vittime del terremoto in Venezuela e Colombia. La Galleria presenta le opere realizzate e condivise dall'Associazione."
+      },
+      "santo-domingo-market": {
+        "title": "Mercatino di abiti usati e fiori",
+        "location": "Plaza de Santo Domingo, Vegueta, Las Palmas de Gran Canaria",
+        "report": "L'Associazione ha partecipato al mercatino delle pulci di Plaza de Santo Domingo con abiti di seconda mano e addobbi floreali. Le opere del fine settimana dal 10 all'11 ottobre vengono presentate insieme; i singoli lavori non sono stati assegnati ad un giorno specifico."
+      },
+      "patas-por-vegueta": {
+        "title": "Patas por Vegueta",
+        "location": "Plaza de Santo Domingo, Vegueta, Las Palmas de Gran Canaria",
+        "report": "Laboratori di disegno hanno unito i fiori e la protezione degli animali a Patas por Vegueta. La galleria condivisa contiene opere del 10 e 11 ottobre; la cartella di origine non separa i due giorni."
+      },
+      "limpieza-dia-mundial-del-suelo-2026": {
+        "title": "Giornata Mondiale del Suolo per la pulizia delle coste",
+        "location": "Pozo Izquierdo / Salinas de Tenefé, Santa Lucía de Tirajana, Gran Canaria",
+        "report": "In occasione della Giornata mondiale del suolo, l'Associazione si è unita a Fénix Canarias e Rebuscando per rimuovere la plastica e altri rifiuti dalla costa intorno a Pozo Izquierdo e alle Salinas de Tenefé, una salina del XVIII secolo protetta come sito di interesse culturale. Il vento e le maree trasportano i rifiuti lungo questa costa. Rimuoverlo aiuta a proteggere i suoli costieri, i fiori autoctoni e i loro impollinatori, nonché la vita marina."
+      }
+    },
+    "features": {
+      "/events/flores-de-navidad": {
+        "title": "Fiori di Natale nel mondo",
+        "location": "Plaza de Balos · 18 e 23 dicembre / dicembre 2026"
+      },
+      "/dia-de-todas-las-flores": {
+        "title": "Giorno di tutti i fiori",
+        "location": "21 dicembre / dicembre 2026"
+      },
+      "/events/circular-monday-2026": {
+        "title": "Lunedì circolare a Gran Canaria",
+        "location": "Gran Canaria · 23 novembre 2026"
+      },
+      "/alianzas-academicas-e-institucionales/foro-canario-cambio-climatico-2026/cronica": {
+        "title": "Forum sui cambiamenti climatici delle Isole Canarie",
+        "location": "Telde · 4–5 novembre 2026"
+      },
+      "/eventos/frankfurt-buchmesse-2025": {
+        "title": "Fiera del Libro di Francoforte",
+        "location": "Francoforte · 2025"
+      },
+      "/eventos/estambul-istanbul-book-fair-2025": {
+        "title": "Fiera del Libro di Istanbul",
+        "location": "Istanbul · 2025"
+      },
+      "/eventos/leo-xiv-gran-canaria": {
+        "title": "Incontro con Leone XIV",
+        "location": "Gran Canaria"
+      },
+      "/sant-jordi-2026": {
+        "title": "Sant Jordi 2026",
+        "location": "Barcellona · 2026"
+      },
+      "/galeria-dibujos": {
+        "title": "Galleria di disegni globale",
+        "location": "Comunità internazionale"
+      }
+    },
+    "cleanup": {
+      "activity": "La pulizia",
+      "coast": "Le saline e la costa",
+      "partners": "Organizzazioni che collaborano",
+      "protection": "Decreto tutela saline",
+      "fao": "Giornata Mondiale del Suolo (FAO)",
+      "photos": "Cronaca fotografica",
+      "intro": "Il 5 dicembre, l’Associazione Proveneya & Nahiara si è unita a Fénix Canarias e Rebuscando per rimuovere plastica, spago e altri rifiuti dalla costa di Pozo Izquierdo e intorno alle Salinas de Tenefé. La pulizia ha segnato la Giornata mondiale del suolo, che si tiene ogni 5 dicembre per aumentare la consapevolezza del ruolo svolto dal suolo negli ecosistemi.",
+      "history": "Le saline di Tenefé furono costruite nel XVIII secolo. Negli stagni poco profondi, il sole e il vento aiutano a far evaporare l'acqua di mare finché il sale non cristallizza. Nel 2005, il governo delle Isole Canarie ha designato la salina come Bene di Interesse Culturale nella categoria Sito Etnologico.",
+      "habitat": "Lungo questa costa si incontrano paludi salmastre, rocce vulcaniche e vegetazione resistente al sale. I loro fiori nutrono gli insetti impollinatori e le zone umide forniscono rifugio agli uccelli costieri. Il vento e le maree possono trasportare i rifiuti dalla riva al mare e viceversa. Rimuoverlo aiuta a proteggere entrambi gli habitat.",
+      "captions": [
+        "I partecipanti si sono sparsi lungo la costa a Pozo Izquierdo.",
+        "I partecipanti si riuniscono prima di uscire lungo la costa.",
+        "Il gruppo segue la strada accanto all'area di pulizia.",
+        "Partecipanti sul campo accanto a un contenitore blu.",
+        "Borse raccolte accanto a un edificio.",
+        "Frammenti di plastica e pezzi di cordone raccolti durante la pulizia.",
+        "Un partecipante accanto a un pannello informativo presso la salina.",
+        "I partecipanti si riuniscono all'interno durante l'evento.",
+        "Una vista sugli stagni delle saline di Tenefé.",
+        "Due partecipanti accanto agli stagni salati.",
+        "Costa rocciosa sotto le turbine eoliche a Pozo Izquierdo."
+      ]
+    },
+    "christmas": {
+      "title": "I fiori di Natale nel mondo e i loro guardiani impollinatori",
+      "description": "Mostra botanica e Albero Botanico illuminato in Plaza de Balos, il 18 e 23 dicembre 2026.",
+      "date": "18 e 23 dicembre 2026 · Plaza de Balos",
+      "intro": "Una mostra di 25 stampe botaniche provenienti dai cinque continenti, un laboratorio familiare e l'illuminazione dell'Albero Botanico Illuminato.",
+      "scheduleLink": "Vedi orari e luogo",
+      "scheduleTitle": "Programma in Plaza de Balos",
+      "pollinators": "Fiori e loro impollinatori",
+      "plates": "Le stampe, ispirate al naturalismo classico, esplorano le tradizioni del solstizio e mostrano la relazione delle piante con uccelli, api, farfalle e falene.",
+      "how": "Quando un animale visita un fiore per cercare il nettare o il polline, può portare dei grani attaccati al suo corpo. Visitando un altro fiore della stessa specie, potrai depositarli e aiutare la pianta a produrre semi.",
+      "forest": "Come funziona l'impollinazione (servizio forestale degli Stati Uniti)",
+      "tree": "L'albero botanico illuminato",
+      "explore": "Esplora online l'albero botanico illuminato",
+      "municipal": "Consulta anche la programmazione natalizia del Comune",
+      "dayOne": "17:30–20:00 · Mostra botanica e laboratorio familiare di fogli A5.",
+      "dayTwo": "18:00–20:00 · Montaggio e illuminazione ufficiale dell'Albero Botanico Illuminato."
+    },
+    "circular": {
+      "title": "Lunedì circolare a Gran Canaria",
+      "gallery": "Cronaca fotografica",
+      "partnerships": "Partenariati",
+      "meeting": "Incontro con Miguel Ángel Morcuende Hurtado",
+      "closePhoto": "Miguel Ángel Morcuende Hurtado con il libro Nahiara e il gioco di carte sul tavolo.",
+      "officialReport": "Rapporto ufficiale dell'evento",
+      "officialRole": "Ruolo ufficiale",
+      "captions": [
+        "La delegazione dell'Associazione Nahiara con la sua presidente, Norma Elizabeth Yanes Álvarez.",
+        "Intervento di apertura di Mariano H. Zapata, Assessore Regionale alla Transizione Ecologica e all'Energia.",
+        "Presentazione sull'economia circolare nelle Isole Canarie.",
+        "Una presentazione delle iniziative dell'evento.",
+        "Apertura di un panel sulle sfide dell’economia circolare.",
+        "Un oratore si rivolge al pannello.",
+        "I relatori condividono le loro esperienze.",
+        "Una presentazione sulla valorizzazione dei rifiuti.",
+        "Conclusioni della seconda edizione di Circular Monday."
+      ],
+      "report": "L'Associazione Nahiara, rappresentata dalla sua presidente, Norma Elizabeth Yanes Álvarez, e il suo team, hanno partecipato alla seconda edizione di Circular Monday. Imprese, istituzioni pubbliche e professionisti hanno condiviso modi per riutilizzare i materiali, ridurre i rifiuti e incoraggiare il consumo responsabile nelle Isole Canarie.",
+      "position": "Direttore Generale dell'Ambiente Naturale, Assessorato Regionale alla Transizione Ecologica e all'Energia, Governo delle Isole Canarie (già Direzione generale degli spazi naturali e della biodiversità).",
+      "meetingBody": "Al termine dell’evento, Morcuende e un membro del suo team hanno recensito il libro dell’Associazione Nahiara e i guardiani dei fiori e il suo gioco di carte educativo trilingue. L'incontro ha aperto un dialogo con l'ufficio responsabile delle aree naturali protette e della conservazione della biodiversità autoctona, lavoro che si collega direttamente con la nostra missione educativa sui fiori e sugli impollinatori."
+    }
+  },
+  "archiveProfile": {
+    "ui": {
+      "notFound": "Profilo non trovato o non ancora pubblicato.",
+      "back": "Ritorna all'Archivio dei fiori",
+      "archive": "L'archivio dei fiori",
+      "series": "Serie",
+      "volume": "Volume",
+      "conservation": "Conservazione",
+      "declaration": "Dichiarazione",
+      "code": "Codice SAN",
+      "names": "Nomi di paesi e fiori",
+      "history": "Storia dei fiori",
+      "credit": "Testo editoriale · Nur Hosen · Asociación Internacional en Defensa de las Flores",
+      "stamp": "Francobollo",
+      "stampNote": "Immagine in attesa di verifica dei diritti. L'Archivio dei Fiori pubblica francobolli di pubblico dominio o con licenza.",
+      "game": "Gioco di carte",
+      "book": "Prenota",
+      "loadingModel": "Caricamento del modello 3D…",
+      "missingModel": "Il modello 3D non è al momento disponibile.",
+      "good": "Buona reputazione",
+      "vulnerable": "Vulnerabile",
+      "endangered": "In pericolo"
+    },
+    "countries": {
+      "spain": {
+        "name": "Spagna",
+        "flower": "Garofano",
+        "declaration": "Dichiarato con regio decreto",
+        "history": "Il garofano, simbolo della passione e dell'orgoglio della cultura spagnola, è da tempo immemorabile il fiore nazionale. La sua presenza è onnipresente nelle feste popolari, dalla Fiera d'Aprile di Siviglia alle corride. La varietà più coltivata in Spagna, il garofano mediterraneo, cresce sui pendii soleggiati del sud ed è esportato in tutto il mondo. Il suo nome deriva dal latino caro, carne, in riferimento al suo originale colore rosa carne prima che secoli di coltivazione selettiva producessero l'intero spettro ora disponibile."
+      },
+      "germany": {
+        "name": "Germania",
+        "flower": "Fiordaliso",
+        "declaration": "Dichiarato dalla legge federale",
+        "history": "Il fiordaliso blu venne adottato come simbolo nazionale nel corso del XIX secolo, legato alla monarchia prussiana. La regina Luisa di Prussia intrecciò fiordalisi nelle sue corone durante la ritirata napoleonica. Oggi è un emblema del movimento ambientalista tedesco. Un tempo comune nei campi di grano, l’agricoltura intensiva lo ha portato quasi all’estinzione: la sua rinascita è ora considerata un indicatore dello stato di salute della biodiversità agricola."
+      },
+      "peru": {
+        "name": "Perù",
+        "flower": "Cantuta",
+        "declaration": "Dichiarato fiore nazionale dalla legge n. 16687",
+        "history": "La cantuta, chiamata \"il fiore sacro degli Incas\", era considerata divina dai Tahuantinsuyo. I suoi fiori tubolari rossi, gialli e bianchi rappresentano i colori della wiphala, la bandiera andina. Cresce nelle valli interandine tra i 2.500 e i 3.800 metri di altitudine. A causa della perdita di habitat e dell’invasione agricola, è ora classificato come vulnerabile dalla IUCN."
+      },
+      "scotland": {
+        "name": "Scozia",
+        "flower": "Cardo",
+        "declaration": "Emblema araldico nazionale dal XV secolo",
+        "history": "Secondo la leggenda, gli invasori norreni che tentarono un attacco notturno ad un accampamento scozzese camminarono a piedi nudi sui cardi; le loro grida svegliarono i difensori. Il cardo è diventato un simbolo di resilienza. Appare sulla valuta scozzese e nell'Ordine del Cardo, la più alta onorificenza scozzese. La specie registrata in araldica è Onopordum acanthium, anche se alcuni storici sostengono che l'originale fosse Cirsium vulgare."
+      },
+      "pakistan": {
+        "name": "Pakistan",
+        "flower": "Gelsomino",
+        "declaration": "Fiore nazionale dichiarato ufficiale",
+        "history": "Il gelsomino bianco è inseparabile dalla cultura pakistana: le sue ghirlande adornano matrimoni, ricevimenti e santuari. Il suo profumo, più intenso al calar della sera, simboleggia l'ospitalità e la purezza. Nel subcontinente indiano è coltivato da più di tremila anni. La pianta è anche fondamentale per gli attar, i tradizionali profumi concentrati, prodotti in città come Kannauj."
+      },
+      "jamaica": {
+        "name": "Giamaica",
+        "flower": "Lignum Vitae",
+        "declaration": "Emblema nazionale dall'indipendenza nel 1962",
+        "history": "Lignum Vitae - \"legno della vita\" - produce uno dei legni più duri e densi del mondo. I suoi fiori blu-viola sbocciano da secoli; l'albero può vivere più di 1.000 anni. La sua resina era storicamente utilizzata come trattamento per la sifilide. Oggi è in pericolo a causa del disboscamento eccessivo nei Caraibi. Lo stemma della Giamaica raffigura l'albero, rendendo la sua conservazione una questione di identità nazionale."
+      },
+      "tanzania": {
+        "name": "Tanzania",
+        "flower": "Gloriosa Superba",
+        "declaration": "Fiore nazionale dichiarato ufficiale della Tanzania",
+        "history": "Gloriosa superba è uno dei fiori più straordinari del mondo: i suoi petali ondulati rossi e gialli si curvano all'indietro come fiamme. Una pianta rampicante, l'intera pianta contiene colchicina - un composto utilizzato nella medicina moderna per la gotta - che la rende altamente tossica se ingerita. In Tanzania cresce spontaneamente nelle foreste costiere ed è utilizzata da secoli nella medicina tradizionale."
+      },
+      "nicaragua": {
+        "name": "Nicaragua",
+        "flower": "Sacuanjoche",
+        "declaration": "Dichiarato fiore nazionale con decreto legislativo",
+        "history": "Il sacuanjoche prende il nome dal nahuatl sacuan-xochitl, che significa fiore giallo. I suoi cinque petali bianchi con il centro giallo emanano un profumo dolce e persistente. Fiorisce nella stagione secca, da dicembre ad aprile, e adorna allo stesso modo giardini, parchi e cimiteri. La Plumeria rubra è anche chiamata frangipani, nome che condivide con il nobile italiano che per primo compose un profumo per abbinarlo al suo profumo."
+      }
+    }
   }
 }

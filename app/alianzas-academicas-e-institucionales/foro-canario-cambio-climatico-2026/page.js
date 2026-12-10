@@ -1,10 +1,8 @@
+import { dictionaries, pageLocale } from "../../../lib/pageLocale";
 import Image from "next/image";
 import Link from "next/link";
 import { Baskervville } from "next/font/google";
-import { cookies } from "next/headers";
 import { ArrowLeft, ArrowUpRight, CalendarDays, MapPin, Users } from "lucide-react";
-import esMessages from "../../../messages/es.json";
-import enMessages from "../../../messages/en.json";
 
 const displayFont = Baskervville({ subsets: ["latin"], weight: ["400"] });
 const venueMap = "https://maps.google.com/?q=Finca+La+Suerte+Grande+Telde";
@@ -16,13 +14,13 @@ const poster = "/events/foro-canario-2026/poster-v9.png";
 const englishPoster = "/events/foro-canario-2026/poster-en-v1.png";
 
 export const metadata = {
-  title: esMessages.forumCanario.metadataTitle,
-  description: esMessages.forumCanario.metadataDescription,
+  title: dictionaries.es.forumCanario.metadataTitle,
+  description: dictionaries.es.forumCanario.metadataDescription,
   alternates: { canonical: pageUrl },
   openGraph: {
-    title: `${esMessages.forumCanario.titleLine1} ${esMessages.forumCanario.titleLine2}`,
-    description: esMessages.forumCanario.metadataDescription,
-    images: [{ url: poster, width: 1080, height: 1350, alt: esMessages.forumCanario.posterAlt }],
+    title: `${dictionaries.es.forumCanario.titleLine1} ${dictionaries.es.forumCanario.titleLine2}`,
+    description: dictionaries.es.forumCanario.metadataDescription,
+    images: [{ url: poster, width: 1080, height: 1350, alt: dictionaries.es.forumCanario.posterAlt }],
   },
 };
 
@@ -30,9 +28,9 @@ function Source({ label }) {
   return <a href={source} target="_blank" rel="noreferrer" className="ml-2 font-semibold text-[#0f5b48] underline decoration-[#d6b56d] underline-offset-4 hover:text-[#13352d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f5b48]">{label}</a>;
 }
 
-export default async function ForoCanarioPage() {
-  const locale = (await cookies()).get("NEXT_LOCALE")?.value;
-  const copy = locale === "es" ? esMessages.forumCanario : enMessages.forumCanario;
+export default async function ForoCanarioPage({ searchParams }) {
+  const locale = await pageLocale(searchParams);
+  const copy = dictionaries[locale].forumCanario;
   return (
     <main className="min-h-screen bg-[#f5f1e8] text-[#102a23]">
       <section className="relative overflow-hidden bg-[#072c26] text-[#f7f4ec]">

@@ -2,27 +2,25 @@ import Image from "next/image";
 
 export const christmasPoster = "/events/flores-de-navidad/cartel-2026.webp";
 
-export function ChristmasSchedule() {
+export function ChristmasSchedule({ locale, copy }) {
+  const date = new Intl.DateTimeFormat(locale, { dateStyle: 'full', timeZone: 'UTC' });
+  const schedule = [['2026-12-18', copy.dayOne], ['2026-12-23', copy.dayTwo]];
   return (
-    <div lang="es" className="space-y-4 rounded-md border border-[#d6b56d]/50 p-5">
+    <div lang={locale} className="space-y-4 rounded-md border border-[#d6b56d]/50 p-5">
       <p>
         <a href="https://maps.app.goo.gl/TDce5hkLryivHvD16?g_st=awb" className="font-semibold decoration-[#d6b56d] underline-offset-4 underline">
           Plaza de Balos (Santa Lucía de Tirajana, Gran Canaria)
         </a>
       </p>
-      <div>
-        <h3 className="font-semibold">Día 1 — <time dateTime="2026-12-18">Viernes, 18 de diciembre de 2026</time></h3>
-        <p>De 17:30 a 20:00 h — Exposición botánica y taller familiar de láminas A5.</p>
-      </div>
-      <div>
-        <h3 className="font-semibold">Día 2 — <time dateTime="2026-12-23">Miércoles, 23 de diciembre de 2026</time></h3>
-        <p>De 18:00 a 20:00 h — Montaje y encendido oficial de El Árbol Botánico Iluminado.</p>
-      </div>
+      {schedule.map(([day, label]) => <div key={day}>
+        <h3 className="font-semibold"><time dateTime={day}>{date.format(new Date(day))}</time></h3>
+        <p>{label}</p>
+      </div>)}
     </div>
   );
 }
 
-export default function ChristmasFlowersAnnouncement({ locale, content }) {
+export default function ChristmasFlowersAnnouncement({ locale, content, schedule }) {
   return (
     <section
       lang={locale}
@@ -52,7 +50,7 @@ export default function ChristmasFlowersAnnouncement({ locale, content }) {
           <p>{content.intro}</p>
           <p>{content.exhibition}</p>
           <p>{content.tree}</p>
-          <ChristmasSchedule />
+          <ChristmasSchedule locale={locale} copy={schedule} />
 
           <div className="rounded-md border border-[#f4d58c]/40 p-5">
             <h3 className="mb-3 font-serif text-xl">{content.summaryTitle}</h3>

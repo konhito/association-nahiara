@@ -1,44 +1,50 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Baskervville } from "next/font/google";
-import spanish from "../../../messages/es.json";
+import { dictionaries, pageLocale, withPageLocale } from "../../../lib/pageLocale";
+import EventLanguages from "../EventLanguages";
 import { ChristmasSchedule, christmasPoster } from "../../components/ChristmasFlowersAnnouncement";
 
 const displayFont = Baskervville({ subsets: ["latin"], weight: "400", display: "swap" });
-const title = "Las Flores de la Navidad en el Mundo y sus Guardianes Polinizadores";
-const description = "Exposición botánica y Árbol Botánico Iluminado en Plaza de Balos, el 18 y el 23 de diciembre de 2026.";
+const path = '/events/flores-de-navidad';
 
-export const metadata = {
-  title: title + " | Asociación Nahiara",
-  description,
-  alternates: { canonical: "https://www.asociacionnahiara.org/events/flores-de-navidad" },
-  openGraph: { title, description, images: [christmasPoster] },
-};
+export async function generateMetadata({ searchParams }) {
+  const { title, description } = dictionaries[await pageLocale(searchParams)].eventsDirectory.christmas;
+  return {
+    title: title + " | Asociación Nahiara", description,
+    alternates: { canonical: `https://www.asociacionnahiara.org${path}` },
+    openGraph: { title, description, images: [christmasPoster] },
+  };
+}
 
-export default function ChristmasFlowersEventPage() {
+export default async function ChristmasFlowersEventPage({ searchParams }) {
+  const locale = await pageLocale(searchParams);
+  const { eventsDirectory, christmasFlowers } = dictionaries[locale];
+  const copy = eventsDirectory.christmas;
   return (
-    <main lang="es" className="bg-[#f5f1e8] text-[#13352d]">
+    <main lang={locale} className="bg-[#f5f1e8] text-[#13352d]">
       <header className="bg-[#13352d] text-[#fbf8f0]">
         <div className="mx-auto max-w-6xl px-6 pb-8 pt-6 sm:px-10 md:pb-12">
-          <nav aria-label="Eventos" className="border-b border-[#d6b56d]/35 pb-5 text-sm">
-            <Link href="/events" className="underline underline-offset-4">← Eventos y talleres</Link>
+          <nav aria-label={eventsDirectory.events} className="border-b border-[#d6b56d]/35 pb-5 text-sm">
+            <Link href={withPageLocale("/events", locale)} className="underline underline-offset-4">← {eventsDirectory.title}</Link>
           </nav>
+          <div className="pt-5"><EventLanguages locale={locale} href={path} label={eventsDirectory.language} /></div>
           <div className="grid items-center gap-8 pt-8 lg:grid-cols-[1.3fr_1fr] lg:gap-14 lg:pt-12">
             <div>
-              <p className="font-semibold text-[#efd092]">18 y 23 de diciembre de 2026 · Plaza de Balos</p>
+              <p className="font-semibold text-[#efd092]">{copy.date}</p>
               <h1 className={displayFont.className + " mt-4 text-balance text-[clamp(2.25rem,5vw,4.75rem)] leading-[1.08] tracking-tight"}>
-                {title}
+                {copy.title}
               </h1>
               <p className="mt-5 text-lg leading-relaxed text-[#e4dcc9]">
-                Una exposición de 25 láminas botánicas de cinco continentes, un taller familiar y el encendido de El Árbol Botánico Iluminado.
+                {copy.intro}
               </p>
               <a href="#programa" className="mt-6 inline-block font-semibold text-[#efd092] underline underline-offset-4">
-                Ver horarios y ubicación
+                {copy.scheduleLink}
               </a>
             </div>
             <Image
               src={christmasPoster}
-              alt={spanish.christmasFlowers.posterAlt}
+              alt={christmasFlowers.posterAlt}
               width={1414}
               height={2000}
               sizes="(min-width: 1024px) 380px, (min-width: 640px) 384px, calc(100vw - 48px)"
@@ -56,21 +62,21 @@ export default function ChristmasFlowersEventPage() {
 
       <div className="mx-auto max-w-6xl px-6 pb-16 sm:px-10">
         <section id="programa" aria-labelledby="programa-heading" className="scroll-mt-6 border-b border-[#cbb787] py-10">
-          <h2 id="programa-heading" className={displayFont.className + " mb-5 text-3xl sm:text-4xl"}>Programa en Plaza de Balos</h2>
-          <ChristmasSchedule />
+          <h2 id="programa-heading" className={displayFont.className + " mb-5 text-3xl sm:text-4xl"}>{copy.scheduleTitle}</h2>
+          <ChristmasSchedule locale={locale} copy={copy} />
         </section>
         <section aria-labelledby="exposicion-heading" className="grid gap-8 pt-10 md:grid-cols-2 md:gap-12">
           <div className="space-y-4 leading-relaxed">
-            <h2 id="exposicion-heading" className={displayFont.className + " text-3xl"}>Las flores y sus polinizadores</h2>
-            <p>Las láminas, inspiradas en el naturalismo clásico, recorren las tradiciones del solsticio y muestran la relación de las plantas con aves, abejas, mariposas y polillas.</p>
-            <p>Cuando un animal visita una flor para buscar néctar o polen, puede llevarse granos adheridos al cuerpo. Al visitar otra flor de la misma especie, puede depositarlos y contribuir a que la planta produzca semillas.</p>
-            <p><a className="underline underline-offset-4" href="https://www.fs.usda.gov/managing-land/wildflowers/pollinators/what-is-pollination">Cómo funciona la polinización (Servicio Forestal de EE. UU., en inglés)</a></p>
+            <h2 id="exposicion-heading" className={displayFont.className + " text-3xl"}>{copy.pollinators}</h2>
+            <p>{copy.plates}</p>
+            <p>{copy.how}</p>
+            <p><a className="underline underline-offset-4" href="https://www.fs.usda.gov/managing-land/wildflowers/pollinators/what-is-pollination">{copy.forest}</a></p>
           </div>
           <div className="space-y-4 leading-relaxed">
-            <h2 className={displayFont.className + " text-3xl"}>El Árbol Botánico Iluminado</h2>
-            <p>{spanish.christmasFlowers.tree}</p>
-            <p><Link className="underline underline-offset-4" href="/arbol-botanico-iluminado?lang=es">Explorar el Árbol Botánico Iluminado en línea</Link></p>
-            <p><a className="underline underline-offset-4" href="https://www.santaluciagc.com/santa-lucia-de-tirajana-el-hogar-de-la-navidad/">Consultar también la programación navideña del municipio</a></p>
+            <h2 className={displayFont.className + " text-3xl"}>{copy.tree}</h2>
+            <p>{christmasFlowers.tree}</p>
+            <p><Link className="underline underline-offset-4" href={withPageLocale("/arbol-botanico-iluminado", locale)}>{copy.explore}</Link></p>
+            <p><a className="underline underline-offset-4" href="https://www.santaluciagc.com/santa-lucia-de-tirajana-el-hogar-de-la-navidad/">{copy.municipal}</a></p>
           </div>
         </section>
       </div>

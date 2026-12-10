@@ -8,7 +8,7 @@ import constellations from "./constellations.json";
 import { species } from "./species";
 import { downloadPostcard, flowerPetals } from "./postcard";
 
-const languages = { en: "English", es: "Español", de: "Deutsch", zh: "中文", ru: "Русский", ar: "العربية" };
+const languages = { en: "English", es: "Español", de: "Deutsch", fr: "Français", it: "Italiano", zh: "中文", ru: "Русский", ar: "العربية" };
 const assets = "/botanical-tree";
 const discoveryKey = "nahiara-botanical-discoveries-v1";
 const constellationCodes = new Set(constellations.map(({ code }) => code));
@@ -22,16 +22,16 @@ const starlight = [
   [89, 43, -1, 8, 3], [21, 58, -7, 10, 2], [65, 60, -3, 8, 2],
 ];
 
-function PlateCoordinates({ item, locale }) {
+function PlateCoordinates({ item, locale, copy }) {
   const [hours, minutes, declination] = item.anchor;
   return (
     <dl className="botanical-coordinates" lang={locale}>
       <div>
-        <dt>{locale === "es" ? "Región de la lámina" : "Region shown on the plate"}</dt>
-        <dd>{item.exhibitRegion[locale]}</dd>
+        <dt>{copy.controls.region}</dt>
+        <dd>{copy.sky[item.code].region}</dd>
       </div>
       <div>
-        <dt>{locale === "es" ? "Anclaje celeste" : "Celestial anchor"}</dt>
+        <dt>{copy.controls.anchor}</dt>
         <dd>RA {hours}h {String(minutes).padStart(2, "0")}m · Dec {declination > 0 ? "+" : ""}{declination}°</dd>
       </div>
     </dl>
@@ -60,7 +60,7 @@ export default function Exhibit({ locale, copy, readings }) {
   const [guideOpen, setGuideOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [postcardState, setPostcardState] = useState("idle");
-  const spanish = locale === "es";
+
   const search = normalizeSearch(query.trim());
   const guideEntries = search
     ? constellations.filter(({ en, es, name, nameEn, latin }) =>
@@ -194,8 +194,8 @@ export default function Exhibit({ locale, copy, readings }) {
   }
 
   const nameFor = (item) => copy.species[item.id].name;
-  const artwork = (item, thumbnail = false, imageLocale = locale) => `${assets}/${imageLocale === "en" ? "en/" : ""}${item.id}${thumbnail ? "-small" : ""}.webp`;
-  const imageLocale = language === "en" || language === "es" ? language : locale;
+  const artwork = (item, thumbnail = false, imageLocale = locale === "es" ? "es" : "en") => `${assets}/${imageLocale === "en" ? "en/" : ""}${item.id}${thumbnail ? "-small" : ""}.webp`;
+  const imageLocale = language === "es" ? "es" : language === "en" ? "en" : locale === "es" ? "es" : "en";
   const reading = entry && (readings[language]?.[entry.id] || {
     name: entry.readings[language][0], summary: entry.readings[language][1],
   });
@@ -204,7 +204,7 @@ export default function Exhibit({ locale, copy, readings }) {
   async function savePostcard() {
     setPostcardState("saving");
     try {
-      await downloadPostcard(discovered.slice(-3).map((code) => constellations.find((item) => item.code === code)), locale, copy, sceneStatus === "ready" ? motion.current?.drawPostcard : undefined);
+      await downloadPostcard(discovered.slice(-3).map((code) => constellations.find((item) => item.code === code)), copy, sceneStatus === "ready" ? motion.current?.drawPostcard : undefined);
       setPostcardState("idle");
     } catch {
       setPostcardState("error");
@@ -292,7 +292,7 @@ export default function Exhibit({ locale, copy, readings }) {
       <section ref={orbit} className="botanical-orbit" aria-label={copy.constellations}>
         {constellations.map((item) => {
           const existing = species.find((entry) => entry.id === item.species);
-          const title = locale === "es" ? item.es : item.en;
+          const title = copy.sky[item.code].title;
           const plate = existing ? artwork(existing, true) : item.plate && assets + "/" + item.plate + "-small.webp";
           return (
             <button key={item.code} data-constellation={item.code} data-species={item.species}
@@ -330,13 +330,13 @@ export default function Exhibit({ locale, copy, readings }) {
           {sceneStatus === "ready" && (
             <div className="botanical-orbit-controls" role="group" aria-label={copy.rotate}>
               <button type="button" className="botanical-control"
-                aria-label={spanish ? "Girar a la izquierda" : "Rotate left"}
+                aria-label={copy.controls.rotateLeft}
                 onClick={() => motion.current?.turn(-1)}><ChevronLeft size={17} aria-hidden="true" /></button>
               <button type="button" className="botanical-control"
-                aria-label={spanish ? "Centrar la vista" : "Reset view"}
+                aria-label={copy.controls.resetView}
                 onClick={() => motion.current?.resetView()}><RotateCcw size={15} aria-hidden="true" /></button>
               <button type="button" className="botanical-control"
-                aria-label={spanish ? "Girar a la derecha" : "Rotate right"}
+                aria-label={copy.controls.rotateRight}
                 onClick={() => motion.current?.turn(1)}><ChevronRight size={17} aria-hidden="true" /></button>
             </div>
           )}
@@ -354,12 +354,12 @@ export default function Exhibit({ locale, copy, readings }) {
           <button type="button" className="botanical-control botanical-close" aria-label={copy.closeGuide} onClick={() => guide.current.close()}><X size={20} /></button>
           <h2 id="botanical-guide-title">{copy.guideTitle}</h2>
           <label className="botanical-guide-search">
-            <span>{spanish ? "Buscar por flor o constelación" : "Find a flower or constellation"}</span>
+            <span>{copy.controls.find}</span>
             <input type="search" value={query} onChange={(event) => setQuery(event.target.value)}
-              placeholder={spanish ? "Por ejemplo, Orión" : "For example, Orion"} />
+              placeholder={copy.controls.example} />
           </label>
         </header>
-        {guideEntries.length === 0 && <p role="status">{spanish ? "No se encontraron coincidencias." : "No matching entries."}</p>}
+        {guideEntries.length === 0 && <p role="status">{copy.controls.noMatches}</p>}
         <ul>
           {guideOpen && guideEntries.map((item) => {
             const existing = species.find((entry) => entry.id === item.species);
@@ -371,7 +371,7 @@ export default function Exhibit({ locale, copy, readings }) {
                   openSky(item, guideTrigger.current);
                 }}>
                   {plate && <Image unoptimized src={plate} alt="" width={128} height={180} />}
-                  <span>{spanish ? item.es : item.en}<em>{spanish ? item.name : item.nameEn} · <i>{item.latin}</i></em></span>
+                  <span>{copy.sky[item.code].title}<em>{copy.sky[item.code].name} · <i>{item.latin}</i></em></span>
                   {discovered.includes(item.code) ? <span aria-label={copy.discovered}>✦</span> : <ArrowUpRight size={16} aria-hidden="true" />}
                 </button>
               </li>
@@ -381,7 +381,7 @@ export default function Exhibit({ locale, copy, readings }) {
         <p className="botanical-sky-credit">
           <a href="https://github.com/ofrohn/d3-celestial">d3-celestial · J2000</a>
           {" · "}
-          <a href={assets + "/celestial-license.txt"}>{locale === "es" ? "Licencia de los datos" : "Data license"}</a>
+          <a href={assets + "/celestial-license.txt"}>{copy.controls.licence}</a>
         </p>
         <div className="botanical-guide-actions">{collectionControls}</div>
       </dialog>
@@ -392,10 +392,10 @@ export default function Exhibit({ locale, copy, readings }) {
             onClick={() => skyDialog.current.close()}><X size={20} /></button>
         </div>
         {skyEntry && <>
-          <h2 id="sky-entry-title">{locale === "es" ? skyEntry.es : skyEntry.en}</h2>
-          <p>{spanish ? skyEntry.name : skyEntry.nameEn} · <i>{skyEntry.latin}</i></p>
-          <p>{skyEntry.skyNote[locale]}</p>
-          <PlateCoordinates item={skyEntry} locale={locale} />
+          <h2 id="sky-entry-title">{copy.sky[skyEntry.code].title}</h2>
+          <p>{copy.sky[skyEntry.code].name} · <i>{skyEntry.latin}</i></p>
+          <p>{copy.sky[skyEntry.code].note}</p>
+          <PlateCoordinates item={skyEntry} locale={locale} copy={copy} />
           {skyEntry.plate ? (
             <a href={assets + "/" + skyEntry.plate + ".webp"} target="_blank" rel="noreferrer">
               <Image src={assets + "/" + skyEntry.plate + ".webp"} alt={skyEntry.name}
@@ -404,7 +404,7 @@ export default function Exhibit({ locale, copy, readings }) {
             </a>
           ) : null}
           {skyEntry.code === "Vir" && <p className="botanical-sky-credit">
-            {spanish ? "Orquídea epífita de bosques tropicales húmedos, desde el sureste de México hasta Honduras." : "An epiphytic orchid of wet tropical forests, native from southeastern Mexico to Honduras."}
+            {copy.controls.orchid}
             {" "}<a href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:220014-2">Kew Science</a>
             {" · "}<a href={orchidCredit}>Edwards’s Botanical Register, 1846</a>
           </p>}
@@ -438,10 +438,10 @@ export default function Exhibit({ locale, copy, readings }) {
                 <p>{reading.summary}</p>
               </article>
               <p lang={locale} className="botanical-sky-credit">
-                <strong>{constellationFor.get(entry.id)[locale]}</strong>{" · "}
-                {constellationFor.get(entry.id).skyNote[locale]}
+                <strong>{copy.sky[constellationFor.get(entry.id).code].title}</strong>{" · "}
+                {copy.sky[constellationFor.get(entry.id).code].note}
               </p>
-              <PlateCoordinates item={constellationFor.get(entry.id)} locale={locale} />
+              <PlateCoordinates item={constellationFor.get(entry.id)} locale={locale} copy={copy} />
             </section>
           </div>
         )}

@@ -45,6 +45,170 @@
         "name": "Christmas cactus",
         "summary": "Christmas cacti belong to Schlumbergera, a genus native to Brazil. Their stems are flat and segmented, with flowers appearing at the tips."
       }
+    },
+    "controls": {
+      "rotateLeft": "Rotate left",
+      "resetView": "Reset view",
+      "rotateRight": "Rotate right",
+      "find": "Find a flower or constellation",
+      "example": "For example, Orion",
+      "noMatches": "No matching entries.",
+      "region": "Region shown on the plate",
+      "anchor": "Celestial anchor",
+      "licence": "Data licence",
+      "orchid": "An epiphytic orchid of wet tropical forests, native from southeastern Mexico to Honduras."
+    },
+    "sky": {
+      "UMa": {
+        "title": "Ursa Major",
+        "name": "Holly",
+        "note": "The Big Dipper is a seven-star pattern within Ursa Major.",
+        "region": "Temperate Europe"
+      },
+      "Ori": {
+        "title": "Orion",
+        "name": "Christmas rose",
+        "note": "Three nearly aligned stars mark Orion’s Belt.",
+        "region": "Central Europe"
+      },
+      "Cas": {
+        "title": "Cassiopeia",
+        "name": "Mistletoe",
+        "note": "Its five best-known stars form a W or an M, depending on its orientation.",
+        "region": "Europe and Asia"
+      },
+      "UMi": {
+        "title": "Ursa Minor",
+        "name": "Alpine violet",
+        "note": "Polaris, near the north celestial pole, marks the end of the Little Dipper’s handle.",
+        "region": "European Alps"
+      },
+      "Aur": {
+        "title": "Auriga",
+        "name": "Snowdrop",
+        "note": "Capella is the brightest star in Auriga, the Charioteer.",
+        "region": "Pyrenees to the Caucasus"
+      },
+      "Tau": {
+        "title": "Taurus",
+        "name": "Wild cyclamen",
+        "note": "Taurus contains Aldebaran and the Pleiades, an open star cluster.",
+        "region": "Eastern Mediterranean"
+      },
+      "Per": {
+        "title": "Perseus",
+        "name": "Strawberry tree",
+        "note": "The Perseid meteors appear to radiate from the part of the sky occupied by Perseus.",
+        "region": "Mediterranean Basin"
+      },
+      "And": {
+        "title": "Andromeda",
+        "name": "Paperwhite narcissus",
+        "note": "Andromeda gives its name to the galaxy M31, which is visible to the naked eye under dark skies.",
+        "region": "Mediterranean and North Africa"
+      },
+      "Gem": {
+        "title": "Gemini",
+        "name": "Winter camellia",
+        "note": "Castor and Pollux mark the heads of the twins.",
+        "region": "Japan"
+      },
+      "CMa": {
+        "title": "Canis Major",
+        "name": "Wintersweet",
+        "note": "Sirius, the brightest star in the night sky, belongs to Canis Major.",
+        "region": "China"
+      },
+      "Leo": {
+        "title": "Leo",
+        "name": "Poinsettia",
+        "note": "Regulus marks the base of the Sickle, the star pattern forming the lion’s head.",
+        "region": "Mexico and Central America"
+      },
+      "Vir": {
+        "title": "Virgo",
+        "name": "Christmas Eve orchid",
+        "note": "Spica is the brightest star in Virgo.",
+        "region": "Mesoamerica"
+      },
+      "Cyg": {
+        "title": "Cygnus",
+        "name": "Arabian jasmine",
+        "note": "Deneb marks one end of the Northern Cross, a pattern within Cygnus.",
+        "region": "Philippines and India"
+      },
+      "Peg": {
+        "title": "Pegasus",
+        "name": "Purple orchid tree",
+        "note": "One corner of the Great Square of Pegasus is a star in Andromeda.",
+        "region": "India and Indochina"
+      },
+      "Aqr": {
+        "title": "Aquarius",
+        "name": "Flame lily",
+        "note": "Aquarius is traditionally depicted as a water bearer.",
+        "region": "Tropical Africa"
+      },
+      "Psc": {
+        "title": "Pisces",
+        "name": "Christmas orchid",
+        "note": "The traditional figure shows two fish joined by a cord.",
+        "region": "Venezuela and Colombia"
+      },
+      "Sgr": {
+        "title": "Sagittarius",
+        "name": "Amaryllis",
+        "note": "The centre of the Milky Way lies in the direction of Sagittarius.",
+        "region": "Central and South America"
+      },
+      "Sco": {
+        "title": "Scorpius",
+        "name": "Christmas cactus",
+        "note": "Antares, a red supergiant, stands out at the heart of Scorpius.",
+        "region": "Southeastern Brazil"
+      },
+      "Lyr": {
+        "title": "Lyra",
+        "name": "Easter cactus",
+        "note": "Vega is Lyra’s brightest star and one corner of the Summer Triangle.",
+        "region": "Southeastern Brazil"
+      },
+      "Eri": {
+        "title": "Eridanus",
+        "name": "Flame vine",
+        "note": "The celestial river Eridanus winds from near Orion to Achernar.",
+        "region": "Brazil, Paraguay and Argentina"
+      },
+      "Phe": {
+        "title": "Phoenix",
+        "name": "Christmas protea",
+        "note": "Phoenix is a southern constellation whose brightest star is Ankaa.",
+        "region": "South Africa"
+      },
+      "Pav": {
+        "title": "Pavo",
+        "name": "Comet orchid",
+        "note": "Pavo is a southern constellation represented as a peacock.",
+        "region": "Madagascar"
+      },
+      "Cru": {
+        "title": "Crux",
+        "name": "Pōhutukawa",
+        "note": "The long axis of the Southern Cross helps locate the approximate south celestial pole.",
+        "region": "New Zealand"
+      },
+      "Cen": {
+        "title": "Centaurus",
+        "name": "Australian Christmas bush",
+        "note": "Centaurus contains Alpha Centauri, the closest star system to the Sun.",
+        "region": "Eastern Australia"
+      },
+      "Car": {
+        "title": "Carina",
+        "name": "Christmas bells",
+        "note": "Carina contains Canopus, the second-brightest star in the night sky.",
+        "region": "Eastern Australia"
+      }
     }
   },
   "landing": {
@@ -930,5 +1094,243 @@
     "themes": "Solstice botany, coevolution and pollinators, classical art and civic participation.",
     "accessLabel": "Admission and programme",
     "access": "Free admission and family activities."
+  },
+  "eventsDirectory": {
+    "title": "Events & workshops",
+    "description": "Explore community workshops, conservation and solidarity activities in Gran Canaria.",
+    "home": "Home",
+    "view": "View activities",
+    "poster": "Event poster",
+    "pending": "Photographs to follow",
+    "reportGallery": "Report & gallery",
+    "dedicated": "Event features",
+    "open": "Open page",
+    "forumReport": "Forum report",
+    "report": "The activity",
+    "archive": "Full archive and original details",
+    "weekend": "Weekend artwork",
+    "gallery": "Gallery",
+    "openImage": "Open image",
+    "artwork": "Artwork",
+    "image": "Image",
+    "mediaPending": "Photographs and artwork will be added when available.",
+    "boothPending": "Booth and clothespin-display photographs are still to be added.",
+    "source": "Association source folder",
+    "all": "Explore all events",
+    "language": "Language",
+    "events": "Events",
+    "community": {
+      "draw-your-countrys-flower": {
+        "title": "Draw your country’s flower",
+        "location": "Vecindario, Gran Canaria",
+        "report": "Families and children took part in a community drawing workshop celebrating the flowers of their countries."
+      },
+      "flower-and-pollinator": {
+        "title": "Draw your country’s flower and its pollinator",
+        "location": "Parque El Canario, Gran Canaria",
+        "report": "At Parque El Canario, participants drew flowers and their pollinators. The event archive brings together the workshop photographs and completed drawings."
+      },
+      "world-pollinators-day": {
+        "title": "World Pollinators Day · Association declaration",
+        "location": "La Blanca, Gran Canaria",
+        "report": "The Association declared its Day of All Pollinators on 21 June. The gathering brought families together around flowers, pollinators and a collective mural."
+      },
+      "solidarity-drawing-la-karpa": {
+        "title": "Solidarity drawing at Mercado del Coleccionismo",
+        "location": "La Karpa, Vecindario, Gran Canaria",
+        "report": "The Association held a solidarity drawing activity at Mercado del Coleccionismo, raising funds for earthquake victims in Venezuela and Colombia. The gallery presents the completed artworks shared by the Association."
+      },
+      "santo-domingo-market": {
+        "title": "Second-hand clothing and flower market",
+        "location": "Plaza de Santo Domingo, Vegueta, Las Palmas de Gran Canaria",
+        "report": "The Association participated in the flea market at Plaza de Santo Domingo with second-hand clothing and floral arrangements. Artworks from the October 10–11 weekend are presented together; individual works have not been assigned to a specific day."
+      },
+      "patas-por-vegueta": {
+        "title": "Patas por Vegueta",
+        "location": "Plaza de Santo Domingo, Vegueta, Las Palmas de Gran Canaria",
+        "report": "Drawing workshops brought flowers and animal protection together at Patas por Vegueta. The shared gallery contains artworks from October 10 and 11; the source folder does not separate the two days."
+      },
+      "limpieza-dia-mundial-del-suelo-2026": {
+        "title": "World Soil Day coastal cleanup",
+        "location": "Pozo Izquierdo / Salinas de Tenefé, Santa Lucía de Tirajana, Gran Canaria",
+        "report": "On World Soil Day, the Association joined Fénix Canarias and Rebuscando to remove plastic and other waste from the coast around Pozo Izquierdo and the Salinas de Tenefé, an 18th-century saltworks protected as a site of cultural interest. Wind and tides carry litter across this coastline. Removing it helps protect coastal soils, native flowers and their pollinators, as well as marine life."
+      }
+    },
+    "features": {
+      "/events/flores-de-navidad": {
+        "title": "Christmas Flowers Around the World",
+        "location": "Plaza de Balos · 18 y 23 diciembre / December 2026"
+      },
+      "/dia-de-todas-las-flores": {
+        "title": "Day of All Flowers",
+        "location": "21 diciembre / December 2026"
+      },
+      "/events/circular-monday-2026": {
+        "title": "Circular Monday in Gran Canaria",
+        "location": "Gran Canaria · 23 noviembre 2026"
+      },
+      "/alianzas-academicas-e-institucionales/foro-canario-cambio-climatico-2026/cronica": {
+        "title": "Canary Islands Climate Change Forum",
+        "location": "Telde · 4–5 noviembre 2026"
+      },
+      "/eventos/frankfurt-buchmesse-2025": {
+        "title": "Frankfurt Book Fair",
+        "location": "Frankfurt · 2025"
+      },
+      "/eventos/estambul-istanbul-book-fair-2025": {
+        "title": "Istanbul Book Fair",
+        "location": "Estambul · 2025"
+      },
+      "/eventos/leo-xiv-gran-canaria": {
+        "title": "Meeting with Leo XIV",
+        "location": "Gran Canaria"
+      },
+      "/sant-jordi-2026": {
+        "title": "Sant Jordi 2026",
+        "location": "Barcelona · 2026"
+      },
+      "/galeria-dibujos": {
+        "title": "Global drawing gallery",
+        "location": "Comunidad internacional"
+      }
+    },
+    "cleanup": {
+      "activity": "The cleanup",
+      "coast": "The saltworks and the coast",
+      "partners": "Collaborating organisations",
+      "protection": "Saltworks protection decree",
+      "fao": "World Soil Day (FAO)",
+      "photos": "Photo chronicle",
+      "intro": "On 5 December, the Proveneya & Nahiara Association joined Fénix Canarias and Rebuscando to remove plastic, discarded cord and other litter from the coast at Pozo Izquierdo and around the Salinas de Tenefé. The cleanup marked World Soil Day, held every 5 December to raise awareness of the role soil plays in ecosystems.",
+      "history": "The Salinas de Tenefé saltworks were built in the 18th century. In the shallow ponds, the sun and wind help evaporate seawater until the salt crystallises. In 2005, the Canary Islands government designated the saltworks an Asset of Cultural Interest in the Ethnological Site category.",
+      "habitat": "Salt marsh, volcanic rock and salt-tolerant vegetation meet along this coast. Their flowers feed pollinating insects, and wet areas provide shelter for coastal birds. Wind and tides can carry litter from shore to sea and back again. Removing it helps protect both habitats.",
+      "captions": [
+        "Participants spread out along the coast at Pozo Izquierdo.",
+        "Participants gather before heading out along the coast.",
+        "The group follows the road beside the cleanup area.",
+        "Participants in the field beside a blue container.",
+        "Bags gathered beside a building.",
+        "Plastic fragments and pieces of cord collected during the cleanup.",
+        "A participant beside an information panel at the saltworks.",
+        "Participants gather indoors during the event.",
+        "A view across the ponds at the Salinas de Tenefé saltworks.",
+        "Two participants beside the salt ponds.",
+        "Rocky coast below the wind turbines at Pozo Izquierdo."
+      ]
+    },
+    "christmas": {
+      "title": "Christmas Flowers Around the World and Their Pollinator Guardians",
+      "description": "Botanical exhibition and Illuminated Botanical Tree in Plaza de Balos, on December 18 and 23, 2026.",
+      "date": "December 18 and 23, 2026 · Plaza de Balos",
+      "intro": "An exhibition of 25 botanical prints from five continents, a family workshop and the lighting of The Illuminated Botanical Tree.",
+      "scheduleLink": "See hours and location",
+      "scheduleTitle": "Program in Plaza de Balos",
+      "pollinators": "Flowers and their pollinators",
+      "plates": "The prints, inspired by classical naturalism, explore the traditions of the solstice and show the relationship of plants with birds, bees, butterflies and moths.",
+      "how": "When an animal visits a flower to look for nectar or pollen, it may carry grains attached to its body. By visiting another flower of the same species, you can deposit them and help the plant produce seeds.",
+      "forest": "How Pollination Works (U.S. Forest Service)",
+      "tree": "The Illuminated Botanical Tree",
+      "explore": "Explore the Illuminated Botanical Tree online",
+      "municipal": "Also consult the municipality's Christmas programming",
+      "dayOne": "17:30–20:00 · Botanical exhibition and family workshop of A5 sheets.",
+      "dayTwo": "18:00–20:00 · Assembly and official lighting of The Illuminated Botanical Tree."
+    },
+    "circular": {
+      "title": "Circular Monday in Gran Canaria",
+      "gallery": "Photo chronicle",
+      "partnerships": "Partnerships",
+      "meeting": "Meeting with Miguel Ángel Morcuende Hurtado",
+      "closePhoto": "Miguel Ángel Morcuende Hurtado with the Nahiara book and the card game on the table.",
+      "officialReport": "Official event report",
+      "officialRole": "Official role",
+      "captions": [
+        "The Nahiara Association delegation with its president, Norma Elizabeth Yanes Álvarez.",
+        "Opening remarks by Mariano H. Zapata, Regional Minister for Ecological Transition and Energy.",
+        "Presentation on the circular economy in the Canary Islands.",
+        "A presentation showcasing initiatives at the event.",
+        "Opening of a panel on circular economy challenges.",
+        "A speaker addresses the panel.",
+        "Panelists share their experiences.",
+        "A presentation on putting waste to use.",
+        "Closing remarks at the second edition of Circular Monday."
+      ],
+      "report": "The Nahiara Association, represented by its president, Norma Elizabeth Yanes Álvarez, and its team, took part in the second edition of Circular Monday. Businesses, public institutions and professionals shared ways to reuse materials, reduce waste and encourage responsible consumption in the Canary Islands.",
+      "position": "Director-General for the Natural Environment, Regional Ministry for Ecological Transition and Energy, Government of the Canary Islands (formerly the Directorate-General for Natural Spaces and Biodiversity).",
+      "meetingBody": "At the close of the event, Morcuende and a member of his team reviewed the Association’s book Nahiara and the Guardians of the Flowers and its trilingual educational card game. The meeting opened a dialogue with the office responsible for protected natural areas and native biodiversity conservation, work that connects directly with our educational mission around flowers and pollinators."
+    }
+  },
+  "archiveProfile": {
+    "ui": {
+      "notFound": "Profile not found or not yet published.",
+      "back": "Return to the Flower Archive",
+      "archive": "The Flower Archive",
+      "series": "Series",
+      "volume": "Volume",
+      "conservation": "Conservation",
+      "declaration": "Declaration",
+      "code": "SAN code",
+      "names": "Country and flower names",
+      "history": "Flower history",
+      "credit": "Editorial text · Nur Hosen · Asociación Internacional en Defensa de las Flores",
+      "stamp": "Postage stamp",
+      "stampNote": "Image pending rights verification. The Flower Archive publishes public-domain or licensed stamps.",
+      "game": "Card game",
+      "book": "Book",
+      "loadingModel": "Loading the 3D model…",
+      "missingModel": "The 3D model is currently unavailable.",
+      "good": "Good standing",
+      "vulnerable": "Vulnerable",
+      "endangered": "Endangered"
+    },
+    "countries": {
+      "spain": {
+        "name": "Spain",
+        "flower": "Carnation",
+        "declaration": "Declared by royal decree",
+        "history": "The carnation, a symbol of passion and pride in Spanish culture, has been the national flower since time immemorial. Its presence is ubiquitous in popular festivities, from the April Fair in Seville to the corridas. The most cultivated variety in Spain, the Mediterranean carnation, grows on the sunny slopes of the south and is exported worldwide. Its name derives from the Latin caro, flesh, a reference to its original pink-flesh colour before centuries of selective cultivation produced the full spectrum now available."
+      },
+      "germany": {
+        "name": "Germany",
+        "flower": "Cornflower",
+        "declaration": "Declared by federal law",
+        "history": "The blue cornflower was adopted as a national symbol during the 19th century, linked to the Prussian monarchy. Queen Louise of Prussia wove cornflowers into her crowns during the Napoleonic retreat. Today it is an emblem of the German conservation movement. Once common in wheat fields, intensive farming drove it to near-extinction — its resurgence is now tracked as an indicator of agricultural biodiversity health."
+      },
+      "peru": {
+        "name": "Peru",
+        "flower": "Cantuta",
+        "declaration": "Declared national flower by Law No. 16687",
+        "history": "The cantuta, called \"the sacred flower of the Incas,\" was considered divine by the Tahuantinsuyo. Its tubular red, yellow, and white flowers represent the colours of the wiphala, the Andean flag. It grows in inter-Andean valleys between 2,500 and 3,800 metres altitude. Due to habitat loss and agricultural encroachment, it is now classified as vulnerable by the IUCN."
+      },
+      "scotland": {
+        "name": "Scotland",
+        "flower": "Thistle",
+        "declaration": "National heraldic emblem since the 15th century",
+        "history": "According to legend, Norse invaders attempting a night attack on a Scottish camp stepped barefoot on thistles; their cries woke the defenders. The thistle became a symbol of resilience. It appears on Scottish currency and in the Order of the Thistle, Scotland's highest honour. The species recorded in heraldry is Onopordum acanthium, though some historians argue the original was Cirsium vulgare."
+      },
+      "pakistan": {
+        "name": "Pakistan",
+        "flower": "Jasmine",
+        "declaration": "Declared official national flower",
+        "history": "White jasmine is inseparable from Pakistani culture: its garlands adorn weddings, receptions, and shrines. Its fragrance, more intense at nightfall, symbolises hospitality and purity. In the Indian subcontinent, it has been cultivated for more than three thousand years. The plant is also central to the attars — traditional concentrated perfumes — produced in cities like Kannauj."
+      },
+      "jamaica": {
+        "name": "Jamaica",
+        "flower": "Lignum Vitae",
+        "declaration": "National emblem since independence in 1962",
+        "history": "Lignum Vitae — \"wood of life\" — produces one of the hardest, densest woods in the world. Its blue-violet flowers bloom for centuries; the tree can live more than 1,000 years. Its resin was historically used as a treatment for syphilis. Today it is endangered due to over-logging across the Caribbean. Jamaica's coat of arms depicts the tree, making its conservation a matter of national identity."
+      },
+      "tanzania": {
+        "name": "Tanzania",
+        "flower": "Gloriosa Superba",
+        "declaration": "Declared official national flower of Tanzania",
+        "history": "Gloriosa superba is one of the most extraordinary flowers in the world: its wavy red and yellow petals curve backwards like flames. A climbing plant, the entire plant contains colchicine — a compound used in modern medicine for gout — making it highly toxic if ingested. In Tanzania it grows wild in coastal forests and has been used in traditional medicine for centuries."
+      },
+      "nicaragua": {
+        "name": "Nicaragua",
+        "flower": "Sacuanjoche",
+        "declaration": "Declared national flower by legislative decree",
+        "history": "The sacuanjoche takes its name from the Nahuatl sacuan-xochitl, meaning yellow flower. Its five white petals with a yellow centre emit a sweet, persistent fragrance. It blooms in the dry season — December to April — and adorns gardens, parks, and cemeteries equally. Plumeria rubra is also called frangipani, a name it shares with the Italian nobleman who first compounded a perfume to match its scent."
+      }
+    }
   }
 }
