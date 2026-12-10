@@ -915,7 +915,7 @@ ${t("landing.visionText")}
         <section id="recent-events" aria-labelledby="community-events-title" className="mb-14 rounded-xl bg-[#10392d] px-6 py-8 text-white">
           <div className="mx-auto max-w-7xl">
             <div className="mb-8 flex flex-wrap items-end justify-between gap-6">
-              <div><p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-[#f4d485]">{locale === "es" ? "Últimas 3 actividades" : "Latest 3 activities"}</p><h2 id="community-events-title" className="font-serif text-3xl md:text-4xl">{homepage.recentEventsTitle}</h2><p className="mt-3 max-w-2xl leading-7">{homepage.recentEventsDescription}</p></div>
+              <div><p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-[#f4d485]">{homepage.recentEventsLabel}</p><h2 id="community-events-title" className="font-serif text-3xl md:text-4xl">{homepage.recentEventsTitle}</h2><p className="mt-3 max-w-2xl leading-7">{homepage.recentEventsDescription}</p></div>
               <Link href="/events" className="rounded-lg bg-[#f4d485] px-5 py-3 font-semibold text-[#10392d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{homepage.recentEventsCta} →</Link>
             </div>
             <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-6">

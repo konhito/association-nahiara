@@ -161,9 +161,11 @@
         "imageAlt": "Beth Lord testimonial graphic for the I Canary Islands Climate Change Forum."
       },
       "eventPosterLabel": "Event poster",
-      "recentEventsTitle": "Recent Activities / Events",
-      "recentEventsDescription": "Six community activities bringing art, flowers, pollinators and solidarity to Gran Canaria.",
-      "recentEventsCta": "View all events & galleries",
+
+      "recentEventsLabel": "Latest 3 activities",
+      "recentEventsTitle": "Recent activities",
+      "recentEventsDescription": "Art, flowers, pollinators and coastal conservation in Gran Canaria.",
+      "recentEventsCta": "View all events and galleries",
       "santJordiLabel": "CULTURAL EVENT",
       "santJordiTitle": "Sant Jordi 2026",
       "santJordiDescription": "A Barcelona gathering for literature, roses, and community, with event photography and a press area from Nahiara Association.",
