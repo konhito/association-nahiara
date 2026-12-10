@@ -480,7 +480,7 @@ function GuardianesContent() {
   if (isLoading) return <LoadingScreen />;
 
   return (
-    <main className="min-h-screen bg-[#f5f1e8] text-[#13352d]">
+    <main lang={locale} className="min-h-screen bg-[#f5f1e8] text-[#13352d]">
       <Hero t={t} />
       <EventStory t={t} />
       <EventPhotoSection t={t} />

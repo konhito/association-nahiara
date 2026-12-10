@@ -32,7 +32,7 @@ export default async function ForoCanarioPage({ searchParams }) {
   const locale = await pageLocale(searchParams);
   const copy = dictionaries[locale].forumCanario;
   return (
-    <main className="min-h-screen bg-[#f5f1e8] text-[#102a23]">
+    <main lang={locale} className="min-h-screen bg-[#f5f1e8] text-[#102a23]">
       <section className="relative overflow-hidden bg-[#072c26] text-[#f7f4ec]">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(196,140,70,0.16),transparent_28%),radial-gradient(circle_at_80%_35%,rgba(217,97,82,0.12),transparent_24%),radial-gradient(circle_at_bottom_left,rgba(114,148,100,0.16),transparent_28%)]" />
         <div aria-hidden="true" className="absolute right-[-8rem] top-[8rem] h-[28rem] w-[28rem] rounded-full border border-[#d6b56d]/15" />

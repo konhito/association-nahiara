@@ -728,7 +728,7 @@ export default async function PollinatorsEventPage({ searchParams }) {
   ];
 
   return (
-    <main className="min-h-screen bg-[#f5f1e8] text-[#102a23]">
+    <main lang={locale} className="min-h-screen bg-[#f5f1e8] text-[#102a23]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd) }}
