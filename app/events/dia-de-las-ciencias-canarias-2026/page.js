@@ -47,11 +47,27 @@ export default async function ScienceDayPage({ searchParams }) {
             <Image src={event.cover} width={1024} height={576} alt={copy.caption} sizes="(min-width: 1152px) 1072px, 100vw" className="h-auto w-full rounded-lg" priority />
             <figcaption className="mt-3 border-b border-[#cbb787]/65 pb-4 text-sm text-[#355148]">{copy.caption}</figcaption>
           </figure>
-          <div className="max-w-prose space-y-5 text-lg leading-relaxed text-[#355148]">
-            <p>{copy.report}</p>
-            <p>{copy.nature}</p>
-            <p>{copy.join}</p>
-            <p><a className="font-semibold underline underline-offset-4" href="https://www.cienciacanaria.es/dia-ciencias-canarias/">{copy.source} →</a></p>
+          <div className="grid items-start gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] md:gap-14">
+            <div className="max-w-prose space-y-5 text-lg leading-relaxed text-[#355148]">
+              <p>{copy.report}</p>
+              <p>{copy.nature}</p>
+              <p>{copy.join}</p>
+              <p><a className="font-semibold underline underline-offset-4" href="https://www.cienciacanaria.es/dia-ciencias-canarias/">{copy.source} →</a></p>
+            </div>
+            <section id="reel" aria-labelledby="reel-heading" className="mx-auto w-full max-w-sm">
+              <h2 id="reel-heading" className={`${display.className} mb-3 text-2xl`}>{copy.video}</h2>
+              <video
+                className="aspect-[9/16] w-full rounded-lg bg-[#13352d]"
+                src={`${path}/science-day-reel.mp4`}
+                poster={`${path}/reel-cover.webp`}
+                width={720}
+                height={1280}
+                controls
+                playsInline
+                preload="none"
+                aria-labelledby="reel-heading"
+              />
+            </section>
           </div>
         </div>
       </article>
