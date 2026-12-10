@@ -2,7 +2,6 @@
 import Link from 'next/link';
 import { Baskervville } from 'next/font/google';
 import { dictionaries, pageLocale, withPageLocale } from '../../../lib/pageLocale';
-import EventLanguages from '../EventLanguages';
 
 const display = Baskervville({ subsets: ['latin'], weight: '400' });
 
@@ -30,7 +29,6 @@ export default async function CircularMondayPage({ searchParams }) {
               <Link className="underline underline-offset-4" href={withPageLocale("/events", locale)}>← {page.events}</Link>
               <Link className="underline underline-offset-4" href={withPageLocale("/alianzas-academicas-e-institucionales", locale)}>{copy.partnerships}</Link>
             </nav>
-            <div className="pt-5"><EventLanguages locale={locale} href={folder} label={page.language} /></div>
             <p className="mt-10 text-sm font-semibold text-[#efd092]"><time dateTime="2026-11-23">{date}</time> · El Invernadero</p>
             <h1 className={`${display.className} mt-4 max-w-4xl text-balance text-[clamp(2.75rem,7vw,5.5rem)] leading-none tracking-tight`}>{copy.title}</h1>
           </div>

@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { Baskervville } from 'next/font/google';
 import { communityEvents } from '../../../lib/communityEvents.mjs';
 import { dictionaries, pageLocale, withPageLocale } from '../../../lib/pageLocale';
-import EventLanguages from '../EventLanguages';
 
 const display = Baskervville({ subsets: ['latin'], weight: '400' });
 const slug = 'limpieza-dia-mundial-del-suelo-2026';
@@ -47,7 +46,6 @@ export default async function WorldSoilDayCleanupPage({ searchParams }) {
               <Link className="underline underline-offset-4" href={withPageLocale("/events#activities", locale)}>← {page.events}</Link>
               <a className="underline underline-offset-4" href="#galeria">{page.gallery}</a>
             </nav>
-            <div className="pt-5"><EventLanguages locale={locale} href={`/events/${slug}`} label={page.language} /></div>
             <p className="mt-10 text-sm font-semibold text-[#efd092]">
               <time dateTime={event.date}>{date}</time>
               <span className="mt-2 block">{entry.location}</span>

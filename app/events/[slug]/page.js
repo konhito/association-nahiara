@@ -3,7 +3,6 @@ import path from 'node:path';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { communityEvents } from '../../../lib/communityEvents.mjs';
-import EventLanguages from '../EventLanguages';
 import { dictionaries, pageLocale, withPageLocale } from '../../../lib/pageLocale';
 import styles from '../events.module.css';
 
@@ -26,7 +25,6 @@ export default async function EventPage({ params, searchParams }) {
 
   return <main className={styles.page} lang={locale}><div className={styles.wrap}>
     <nav className={styles.nav} aria-label={copy.events}><Link href={withPageLocale('/', locale)}>Nahiara · {copy.home}</Link><Link href={withPageLocale('/events', locale)}>← {copy.events}</Link></nav>
-    <EventLanguages locale={locale} href={`/events/${slug}`} label={copy.language} />
     <header className={styles.hero}><h1>{entry.title}</h1><p><time dateTime={event.date}>{date.format(new Date(event.date))}</time><br/>{entry.location}</p></header>
     {event.cover && <figure><img className={styles.cover} src={event.cover} alt={entry.title}/>{event.poster && <figcaption>{copy.poster}</figcaption>}</figure>}
     <section className={styles.report} aria-label={copy.report}><div><h2>{copy.report}</h2><p>{entry.report}</p></div></section>

@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { Baskervville } from "next/font/google";
 import { dictionaries, pageLocale, withPageLocale } from "../../../lib/pageLocale";
-import EventLanguages from "../EventLanguages";
 import { ChristmasSchedule, christmasPoster } from "../../components/ChristmasFlowersAnnouncement";
 
 const displayFont = Baskervville({ subsets: ["latin"], weight: "400", display: "swap" });
@@ -28,7 +27,6 @@ export default async function ChristmasFlowersEventPage({ searchParams }) {
           <nav aria-label={eventsDirectory.events} className="border-b border-[#d6b56d]/35 pb-5 text-sm">
             <Link href={withPageLocale("/events", locale)} className="underline underline-offset-4">← {eventsDirectory.title}</Link>
           </nav>
-          <div className="pt-5"><EventLanguages locale={locale} href={path} label={eventsDirectory.language} /></div>
           <div className="grid items-center gap-8 pt-8 lg:grid-cols-[1.3fr_1fr] lg:gap-14 lg:pt-12">
             <div>
               <p className="font-semibold text-[#efd092]">{copy.date}</p>

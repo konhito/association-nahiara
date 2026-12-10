@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { communityEvents } from '../../lib/communityEvents.mjs';
 import { christmasPoster } from '../components/ChristmasFlowersAnnouncement';
-import EventLanguages from './EventLanguages';
 import { dictionaries, pageLocale, withPageLocale } from '../../lib/pageLocale';
 import styles from './events.module.css';
 
@@ -29,7 +28,6 @@ export default async function EventsPage({ searchParams }) {
   const link = (href) => withPageLocale(href, locale);
   return <main className={styles.page} lang={locale}><div className={styles.wrap}>
     <nav className={styles.nav} aria-label={copy.events}><Link href={link('/')}>Nahiara · {copy.home}</Link><a href="#activities">{copy.view}</a></nav>
-    <EventLanguages locale={locale} href="/events" label={copy.language} />
     <header className={styles.hero}><h1>{copy.title}</h1><p>{copy.description}</p></header>
     <div id="activities" className={styles.grid}>{communityEvents.toReversed().map((event) => {
       const entry = copy.community[event.slug];

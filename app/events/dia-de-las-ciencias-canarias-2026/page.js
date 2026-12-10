@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { Baskervville } from 'next/font/google';
 import { communityEvents } from '../../../lib/communityEvents.mjs';
 import { dictionaries, languageNames, pageLocale, withPageLocale } from '../../../lib/pageLocale';
-import EventLanguages from '../EventLanguages';
 
 const display = Baskervville({ subsets: ['latin'], weight: '400' });
 const slug = 'dia-de-las-ciencias-canarias-2026';
@@ -37,7 +36,6 @@ export default async function ScienceDayPage({ searchParams }) {
             <nav className="border-b border-[#d6b56d]/35 pb-5 text-sm" aria-label={page.events}>
               <Link className="underline underline-offset-4" href={withPageLocale('/events#activities', locale)}>← {page.events}</Link>
             </nav>
-            <div className="pt-5"><EventLanguages locale={locale} href={path} label={page.language} /></div>
             <p className="mt-6 text-sm font-semibold text-[#efd092]"><time dateTime={event.date}>{date}</time> · {copy.location}</p>
             <h1 className={`${display.className} mt-4 max-w-4xl text-balance text-[clamp(2.75rem,7vw,5.5rem)] leading-none tracking-tight`}>{copy.title}</h1>
           </div>
