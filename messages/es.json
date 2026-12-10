@@ -1122,6 +1122,16 @@
     "language": "Idioma",
     "events": "Eventos",
     "community": {
+      "dia-de-las-ciencias-canarias-2026": {
+        "title": "Día de las Ciencias Canarias",
+        "location": "Islas Canarias",
+        "report": "El 10 de diciembre celebramos el Día de las Ciencias Canarias y recordamos al ilustre físico lanzaroteño Blas Cabrera Felipe, que dedicó su vida a estudiar las fuerzas invisibles que conectan la materia.",
+        "nature": "En la naturaleza ocurre lo mismo. Aunque a primera vista parezcan mundos distintos, el mar y la tierra están profundamente conectados. La salud de nuestros suelos, nuestras flores y nuestros polinizadores sostiene el equilibrio del océano, y el océano, a su vez, sostiene la vida en tierra.",
+        "join": "Desde Proveneya & Nahiara y AquaMundi.org nos sumamos a esta celebración promovida por el ITC y la ACIISI y defendemos una ciencia que nos ayude a ver el planeta como un hogar compartido.",
+        "caption": "Ilustración de la conexión entre el Atlántico, el suelo costero, las flores y los polinizadores en Gran Canaria.",
+        "source": "Programa oficial del Día de las Ciencias Canarias",
+        "date": "10 de diciembre de 2026"
+      },
       "draw-your-countrys-flower": {
         "title": "Dibuja la flor de tu país",
         "location": "Vecindario, Gran Canaria",

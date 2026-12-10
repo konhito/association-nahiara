@@ -1134,6 +1134,16 @@
     "language": "Langue",
     "events": "Événements",
     "community": {
+      "dia-de-las-ciencias-canarias-2026": {
+        "title": "Journée de la science aux îles Canaries",
+        "location": "Îles Canaries",
+        "report": "Le 10 décembre, nous célébrons la Journée de la science aux îles Canaries et rendons hommage au physicien Blas Cabrera Felipe, né à Lanzarote, qui a consacré sa vie à l'étude des forces invisibles qui relient la matière.",
+        "nature": "Dans la nature, c’est la même chose. La mer et la terre peuvent sembler être des mondes différents, mais elles sont profondément liées. La santé de nos sols, de nos fleurs et de nos pollinisateurs entretient l’océan, et l’océan, à son tour, entretient la vie sur terre.",
+        "join": "Proveneya & Nahiara et AquaMundi.org se joignent à cette célébration promue par l'ITC et l'ACIISI, défendant la science qui nous aide à voir la planète comme une seule maison commune.",
+        "caption": "Illustration des liens entre l'Atlantique, les sols côtiers, les fleurs sauvages et les pollinisateurs de Gran Canaria.",
+        "source": "Programme officiel de la Journée de la Science",
+        "date": "10 décembre 2026"
+      },
       "draw-your-countrys-flower": {
         "title": "Dessine la fleur de ton pays",
         "location": "Vecindario, Grande Canarie",
