@@ -317,6 +317,7 @@ body:has(.botanical-exhibit) :is(.wildfire-banner, .pollinator-report-banner) {
 }
 .botanical-guide li button:hover { background: #23342d; }
 .botanical-guide li img { width: 40px; height: auto; }
+.botanical-guide-mark { text-align: center; color: var(--gold); }
 .botanical-guide li em { display: block; color: var(--muted); font: italic .87rem Georgia, serif; }
 .botanical-guide li button > :last-child { color: var(--gold); }
 .botanical-dialog[open]:not([data-flight]) { animation: botanical-arrive .2s ease-out; }

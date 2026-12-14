@@ -14,7 +14,6 @@ const discoveryKey = "nahiara-botanical-discoveries-v1";
 const constellationCodes = new Set(constellations.map(({ code }) => code));
 const constellationFor = new Map(constellations.filter(({ species }) => species).map((item) => [item.species, item]));
 const normalizeSearch = (value) => value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
-const orchidCredit = "https://commons.wikimedia.org/wiki/File:Brassavola_digbyana_-_Edwards_vol_32_(NS_9)_pl_53_(1846).jpg";
 const starlight = [
   [14, 15, -3, 6, 2], [28, 10, -5, 8, 2], [39, 14, -1, 7, 3],
   [44, 8, -4, 9, 2], [57, 18, -2, 6, 3], [62, 11, -7, 9, 2],
@@ -370,7 +369,7 @@ export default function Exhibit({ locale, copy, readings }) {
                   guide.current.close();
                   openSky(item, guideTrigger.current);
                 }}>
-                  {plate && <Image unoptimized src={plate} alt="" width={128} height={180} />}
+                  {plate ? <Image unoptimized src={plate} alt="" width={128} height={180} /> : <span className="botanical-guide-mark" aria-hidden="true">✧</span>}
                   <span>{copy.sky[item.code].title}<em>{copy.sky[item.code].name} · <i>{item.latin}</i></em></span>
                   {discovered.includes(item.code) ? <span aria-label={copy.discovered}>✦</span> : <ArrowUpRight size={16} aria-hidden="true" />}
                 </button>
@@ -406,7 +405,6 @@ export default function Exhibit({ locale, copy, readings }) {
           {skyEntry.code === "Vir" && <p className="botanical-sky-credit">
             {copy.controls.orchid}
             {" "}<a href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:220014-2">Kew Science</a>
-            {" · "}<a href={orchidCredit}>Edwards’s Botanical Register, 1846</a>
           </p>}
         </>}
       </dialog>
