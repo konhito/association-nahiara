@@ -6,7 +6,7 @@ import styles from './events.module.css';
 
 const dedicatedEventPages = [
   { href: '/events/flores-de-navidad', image: christmasPoster, poster: true },
-  { href: '/dia-de-todas-las-flores', image: '/events/day-of-all-flowers/poster.webp', poster: true },
+  { href: '/dia-de-todas-las-flores', image: '/events/day-of-all-flowers/poster.jpeg', poster: true },
   { href: '/events/circular-monday-2026', image: '/events/circular-monday-2026/01.webp' },
   { href: '/alianzas-academicas-e-institucionales/foro-canario-cambio-climatico-2026/cronica', image: '/events/foro-canario-2026/gallery/panel.webp' },
   { href: '/eventos/frankfurt-buchmesse-2025', image: '/Frankfurt 2025/WhatsApp Image 2026-04-26 at 14.52.38 (3).jpeg' },

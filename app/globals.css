@@ -588,7 +588,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .pollinator-report-banner {
   align-items: center;
-  background: #f8fbf6 url('/pollinator-report-banner.png') right center / auto 100% no-repeat;
+  background: #f8fbf6 url('/pollinator-report-banner.webp') right center / auto 100% no-repeat;
   color: #164d31;
   display: flex;
   font-size: clamp(0.78rem, 1.25vw, 0.95rem);

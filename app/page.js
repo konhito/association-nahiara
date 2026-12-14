@@ -681,11 +681,6 @@ ${t("landing.visionText")}
               <Logo3D key="main-logo" />
             </figure>
 
-            {/* Eyebrow */}
-            <p className="type-eyebrow" style={entrance(1)}>
-              {homepage.heroEyebrow}
-            </p>
-
             {/* Main Heading */}
             <h1
               className="type-display text-[var(--foreground)]"

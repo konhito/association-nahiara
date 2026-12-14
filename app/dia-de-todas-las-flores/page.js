@@ -14,7 +14,7 @@ export const metadata = {
   title,
   description,
   alternates: { canonical: route },
-  openGraph: { title, description, images: [`${assets}/poster.webp`] },
+  openGraph: { title, description, images: [`${assets}/poster.jpeg`] },
 };
 
 export default function DayOfAllFlowersPage() {
@@ -41,7 +41,7 @@ export default function DayOfAllFlowersPage() {
         <figure className="mx-auto w-full max-w-md">
           <div className="rounded-xl border border-[#cbb787] bg-[#ebe2cd] p-2 sm:p-3">
             <Image
-              src={`${assets}/poster.webp`}
+              src={`${assets}/poster.jpeg`}
               width={1264}
               height={1264}
               sizes="(min-width: 768px) 40vw, (min-width: 500px) 448px, 100vw"
