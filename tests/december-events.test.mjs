@@ -25,7 +25,8 @@ test('December radio and Schamann events are published with local assets', async
   assert.match(schamann, /Christmas Flowers Around the World/);
   assert.match(schamann, /UCAPOL/);
   assert.match(schamann, /Polvareda/);
-  assert.match(schamann, /waveField/);
+  assert.match(schamann, /heroWave/);
+  assert.doesNotMatch(schamann, /waveField/);
 
   await Promise.all([
     access(new URL('public/events/familias-peludos-schamann-2026/poster.jpeg', root)),
