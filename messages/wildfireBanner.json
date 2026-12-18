@@ -1,7 +1,7 @@
 {
   "en": {
     "date": "20 November 2026",
-    "details": "November update",
+    "details": "Report details",
     "close": "Close update",
     "groups": [
       {
@@ -34,7 +34,7 @@
   },
   "es": {
     "date": "20 de noviembre de 2026",
-    "details": "Actualización de noviembre",
+    "details": "Detalles del informe",
     "close": "Cerrar actualización",
     "groups": [
       {
@@ -67,7 +67,7 @@
   },
   "fr": {
     "date": "20 novembre 2026",
-    "details": "Point de novembre",
+    "details": "Détails du rapport",
     "close": "Fermer",
     "groups": [
       {
@@ -100,7 +100,7 @@
   },
   "de": {
     "date": "20. November 2026",
-    "details": "November-Update",
+    "details": "Berichtsdetails",
     "close": "Update schließen",
     "groups": [
       {
@@ -133,7 +133,7 @@
   },
   "it": {
     "date": "20 novembre 2026",
-    "details": "Aggiornamento di novembre",
+    "details": "Dettagli del rapporto",
     "close": "Chiudi aggiornamento",
     "groups": [
       {
@@ -166,7 +166,7 @@
   },
   "zh": {
     "date": "2026年11月20日",
-    "details": "11月更新",
+    "details": "报告详情",
     "close": "关闭更新",
     "groups": [
       {

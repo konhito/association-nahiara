@@ -5,6 +5,8 @@ import { dictionaries, pageLocale, withPageLocale } from '../../lib/pageLocale';
 import styles from './events.module.css';
 
 const dedicatedEventPages = [
+  { href: '/events/familias-peludos-schamann-2026', image: '/events/familias-peludos-schamann-2026/poster.jpeg', poster: true, title: 'Las flores de Navidad llegan a Schamann', location: '20 December 2026 · Parque del Canódromo, Schamann' },
+  { href: '/events/la-maleta-16-diciembre-2026', image: '/events/la-maleta-2026-12-16/matias-gonzalez.jpg', title: 'La Maleta · 16 December 2026', location: 'La Radio Canaria · Complete programme' },
   { href: '/events/flores-de-navidad', image: christmasPoster, poster: true },
   { href: '/dia-de-todas-las-flores', image: '/events/day-of-all-flowers/poster.jpeg', poster: true },
   { href: '/events/circular-monday-2026', image: '/events/circular-monday-2026/01.webp' },
@@ -41,7 +43,7 @@ export default async function EventsPage({ searchParams }) {
     <section className="mt-16" aria-labelledby="dedicated-events-heading">
       <h2 id="dedicated-events-heading">{copy.dedicated}</h2>
       <div className={styles.grid}>{dedicatedEventPages.map((event) => {
-        const entry = copy.features[event.href];
+        const entry = copy.features[event.href] || event;
         return <Link className={styles.card} key={event.href} href={link(event.href)}>
           <img className={`${styles.image} ${event.poster ? styles.poster : ''}`} src={event.image} alt="" loading="lazy"/>
           <h2>{entry.title}</h2><p>{entry.location}</p>
