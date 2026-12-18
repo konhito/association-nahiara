@@ -4,18 +4,37 @@ import { parseFirms, pageFeed } from '../../../lib/fireFeed';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
-const FIRMS_URL = 'https://firms.modaps.eosdis.nasa.gov/data/active_fire/suomi-npp-viirs-c2/csv/SUOMI_VIIRS_C2_Global_24h.csv';
+const FIRMS_FEEDS = [
+  { name: 'NOAA-20', url: 'https://firms.modaps.eosdis.nasa.gov/data/active_fire/noaa-20-viirs-c2/csv/J1_VIIRS_C2_Global_24h.csv' },
+  { name: 'NOAA-21', url: 'https://firms.modaps.eosdis.nasa.gov/data/active_fire/noaa-21-viirs-c2/csv/J2_VIIRS_C2_Global_24h.csv' },
+];
 let cached;
 let pending;
 
+async function fetchFirmsFeed({ name, url }) {
+  const response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(45000) });
+  if (!response.ok) throw new Error(`${name} FIRMS: ${response.status}`);
+  const csv = await response.text();
+  const currentDetections = parseFirms(csv).map(point => ({ ...point, dataSource: `NASA FIRMS ${name} VIIRS` }));
+  if (!currentDetections.length) throw new Error(`${name} FIRMS returned no detections`);
+  const observedTo = currentDetections.reduce((latest, point) => point.detectedAt > latest ? point.detectedAt : latest, '');
+  if (Date.now() - Date.parse(observedTo) > 48 * 60 * 60 * 1000) throw new Error(`${name} FIRMS data is stale`);
+  return { name, csv, currentDetections, sourceModifiedAt: response.headers.get('last-modified') };
+}
+
 async function fetchFeed() {
   try {
-    const response = await fetch(FIRMS_URL, { cache: 'no-store', signal: AbortSignal.timeout(45000) });
-    if (!response.ok) throw new Error('FIRMS: ' + response.status);
-    const csv = await response.text();
-    const currentDetections = parseFirms(csv);
+    const results = await Promise.allSettled(FIRMS_FEEDS.map(fetchFirmsFeed));
+    const feeds = results.filter(result => result.status === 'fulfilled').map(result => result.value);
+    if (!feeds.length) {
+      const reasons = results.map(result => result.reason?.message || 'unknown FIRMS error').join('; ');
+      throw new Error(reasons);
+    }
+    const currentDetections = feeds.flatMap(feed => feed.currentDetections);
     const times = currentDetections.map(p => p.detectedAt).sort();
-    return { currentDetections, source: 'FIRMS', status: 'NASA FIRMS Suomi-NPP VIIRS', version: createHash('sha256').update(csv).digest('hex'), updatedAt: new Date().toISOString(), observedFrom: times[0] || null, observedTo: times.at(-1) || null, sourceModifiedAt: response.headers.get('last-modified') };
+    const version = createHash('sha256').update(feeds.map(feed => `${feed.name}:${feed.csv}`).join('\n')).digest('hex');
+    const sourceModifiedAt = feeds.map(feed => feed.sourceModifiedAt).filter(Boolean).sort().at(-1) || null;
+    return { currentDetections, source: 'FIRMS', status: `NASA FIRMS ${feeds.map(feed => feed.name).join(' + ')} VIIRS`, version, updatedAt: new Date().toISOString(), observedFrom: times[0] || null, observedTo: times.at(-1) || null, sourceModifiedAt };
   } catch (error) {
     console.error('Atlas FIRMS unavailable', error);
     const response = await fetch('https://eonet.gsfc.nasa.gov/api/v3/events?category=wildfires&status=open&limit=100', { cache: 'no-store', signal: AbortSignal.timeout(10000) });

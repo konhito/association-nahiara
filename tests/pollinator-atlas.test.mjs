@@ -50,11 +50,16 @@ assert.doesNotMatch(styles, /\.fireMarker \{[^}]*transform:/);
 assert.match(styles, /\.fireFlame \{[^}]*animation:fire-pulse/);
 assert.match(map, /Live data/);
 assert.match(map, /Pollinator Corridor Atlas/);
+assert.match(map, /snapshot\.status/);
+assert.doesNotMatch(map, /Suomi-NPP/);
 assert.match(map, /instance\.flyTo/);
 assert.match(snapshotApi, /eonet\.gsfc\.nasa\.gov\/api\/v3\/events/);
 assert.match(snapshotApi, /NASA EONET fallback/);
-assert.match(snapshotApi, /SUOMI_VIIRS_C2_Global_24h\.csv/);
-assert.match(snapshotApi, /NASA FIRMS Suomi-NPP VIIRS/);
+assert.match(snapshotApi, /J1_VIIRS_C2_Global_24h\.csv/);
+assert.match(snapshotApi, /J2_VIIRS_C2_Global_24h\.csv/);
+assert.match(snapshotApi, /returned no detections/);
+assert.match(snapshotApi, /data is stale/);
+assert.doesNotMatch(snapshotApi, /SUOMI_VIIRS_C2_Global_24h\.csv/);
 
 assert.doesNotMatch(snapshotApi, /atlasStorage|readAtlasSnapshot|hasAtlasStorage/);
 assert.doesNotMatch(map, /MOCK_FIRE_SNAPSHOT/);
