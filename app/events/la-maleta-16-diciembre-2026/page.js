@@ -18,13 +18,13 @@ const chapters = [
 ];
 const images = [
   ['/events/la-maleta-2026-12-16/cristina-arribas.jpg', 'Cristina Arribas'],
-  ['/events/la-maleta-2026-12-16/laura-garcia-morales.png', 'Laura García Morales'],
-  ['/events/la-maleta-2026-12-16/matias-gonzalez.jpg', 'Matías González González'],
-  ['/events/la-maleta-2026-12-16/daniel-martin.jpeg', 'Daniel Martín'],
+  ['/events/la-maleta-2026-12-16/naturalezas-postales.png', 'Naturalezas Postales'],
+  ['/events/la-maleta-2026-12-16/laura-garcia-morales.jpg', 'Laura García Morales'],
+  ['/events/la-maleta-2026-12-16/matias-gonzalez.jpeg', 'Matías González González'],
   ['/events/la-maleta-2026-12-16/iluminado-candelaria.jpg', 'Iluminado de Candelaria'],
 ];
 
-export const metadata = { title: 'La Maleta · 16 December 2026', description: 'Complete chapter guide and media for La Maleta on La Radio Canaria, including the International Association for the Defense of Flowers.', alternates: { canonical: 'https://asociacionnahiara.org/events/la-maleta-16-diciembre-2026' }, openGraph: { images: ['/events/la-maleta-2026-12-16/matias-gonzalez.jpg'] } };
+export const metadata = { title: 'La Maleta · 16 December 2026', description: 'Complete chapter guide and media for La Maleta on La Radio Canaria, including the International Association for the Defense of Flowers.', alternates: { canonical: 'https://asociacionnahiara.org/events/la-maleta-16-diciembre-2026' }, openGraph: { images: ['/events/la-maleta-2026-12-16/matias-gonzalez.jpeg'] } };
 
 export default async function Page({ searchParams }) {
   const locale = await pageLocale(searchParams); const t = copy[locale] || copy.en; const link = (href) => withPageLocale(href, locale);

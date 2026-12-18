@@ -1,5 +1,6 @@
 .page { min-height: 100vh; background: #f4f0e6; color: #12372f; }
-.hero { padding: clamp(5rem, 10vw, 9rem) clamp(1.25rem, 6vw, 6rem) clamp(3rem, 7vw, 6rem); background: radial-gradient(circle at 80% 10%, rgba(221, 176, 80, .24), transparent 32%), #092f29; color: #f9f5ea; }
+.hero { position: relative; overflow: hidden; padding: clamp(5rem, 10vw, 9rem) clamp(1.25rem, 6vw, 6rem) clamp(3rem, 7vw, 6rem); background: radial-gradient(circle at 80% 10%, rgba(221, 176, 80, .24), transparent 32%), #092f29; color: #f9f5ea; }
+.heroInner { position: relative; z-index: 2; }
 .heroInner, .main { width: min(1120px, 100%); margin: 0 auto; }
 .back { color: #f3d78c; font-weight: 700; text-decoration: none; }
 .eyebrow { margin: 3.5rem 0 1rem; color: #f3d78c; font-size: .78rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
@@ -13,6 +14,27 @@
 .section > p { max-width: 72ch; font-size: 1.05rem; line-height: 1.8; }
 .posterGrid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
 .poster { width: 100%; max-height: 760px; object-fit: contain; background: #e7e2d8; box-shadow: 0 24px 70px rgba(28, 48, 40, .16); }
+.posterFrame { margin: 0; position: relative; }
+.posterFrame::before { content: ''; position: absolute; inset: -1rem 1rem 1rem -1rem; border: 1px solid rgba(140, 100, 44, .35); border-radius: 45% 55% 48% 52% / 55% 42% 58% 45%; z-index: 0; }
+.posterFrame .poster { position: relative; z-index: 1; }
+.botanicalHero { background: radial-gradient(circle at 76% 22%, rgba(231, 186, 91, .3), transparent 26%), radial-gradient(circle at 12% 84%, rgba(67, 129, 93, .32), transparent 30%), #092f29; }
+.waveField { position: absolute; inset: 0; opacity: .45; pointer-events: none; transform: rotate(-5deg) scale(1.12); }
+.waveField span { position: absolute; right: -12%; width: 66%; height: 42%; border: 2px solid rgba(243, 215, 140, .42); border-left-color: transparent; border-radius: 48% 52% 44% 56% / 58% 45% 55% 42%; }
+.waveField span:nth-child(1) { top: -19%; }
+.waveField span:nth-child(2) { top: -10%; right: -8%; }
+.waveField span:nth-child(3) { top: 0; right: -4%; }
+.waveField span:nth-child(4) { top: 10%; right: 0; }
+.waveField span:nth-child(5) { top: 20%; right: 4%; }
+.sectionKicker { margin-bottom: .8rem !important; color: #8c642c; font-size: .75rem !important; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.visitPanel { margin-top: 2rem; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid #c7c1af; background: rgba(255,255,255,.55); }
+.visitPanel h3 { margin: 0 0 .75rem; font: 600 1.4rem/1.2 Georgia, serif; }
+.visitPanel p { margin: 0; line-height: 1.7; }
+.programmeSection { margin-top: clamp(1rem, 4vw, 3rem); padding-top: clamp(3rem, 6vw, 5rem); border-top: 1px solid #bdc8bf; }
+.infoGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
+.infoCard { min-height: 220px; padding: clamp(1.4rem, 3vw, 2rem); background: #fff; border-top: 4px solid #c99c3b; box-shadow: 0 14px 40px rgba(28, 48, 40, .08); }
+.infoCard > span { color: #9d762d; font-size: .72rem; font-weight: 900; letter-spacing: .16em; }
+.infoCard h3 { margin: 2.3rem 0 .75rem; font: 600 1.4rem/1.2 Georgia, serif; }
+.infoCard p { margin: 0; color: #36564e; line-height: 1.65; }
 .programme { display: grid; gap: 1rem; margin-top: 2rem; }
 .chapter { display: grid; grid-template-columns: 5.5rem 9rem 1fr; gap: 1.25rem; align-items: start; padding: 1.25rem 0; border-top: 1px solid #bdc8bf; }
 .chapter time { color: #8c642c; font-weight: 800; }
@@ -25,5 +47,5 @@
 .player { width: 100%; min-height: 200px; border: 0; background: #fff; }
 .source { display: inline-flex; margin-top: 1rem; color: #174f3f; font-weight: 800; text-underline-offset: .25rem; }
 .note { border-left: 4px solid #c99c3b; padding: 1rem 1.25rem; background: #fff9e9; line-height: 1.65; }
-@media (max-width: 760px) { .posterGrid { grid-template-columns: 1fr; } .chapter { grid-template-columns: 4.5rem 1fr; } .chapter p { grid-column: 1 / -1; } }
+@media (max-width: 760px) { .posterGrid, .infoGrid { grid-template-columns: 1fr; } .chapter { grid-template-columns: 4.5rem 1fr; } .chapter p { grid-column: 1 / -1; } .waveField { opacity: .28; transform: rotate(-8deg) scale(1.35); } }
 

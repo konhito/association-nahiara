@@ -23,13 +23,16 @@ test('December radio and Schamann events are published with local assets', async
   assert.match(radio, /Matías González González/);
   assert.match(schamann, /UnSFxpWX8eWFmWAJA/);
   assert.match(schamann, /Christmas Flowers Around the World/);
+  assert.match(schamann, /UCAPOL/);
+  assert.match(schamann, /Polvareda/);
+  assert.match(schamann, /waveField/);
 
   await Promise.all([
     access(new URL('public/events/familias-peludos-schamann-2026/poster.jpeg', root)),
     access(new URL('public/events/la-maleta-2026-12-16/cristina-arribas.jpg', root)),
-    access(new URL('public/events/la-maleta-2026-12-16/laura-garcia-morales.png', root)),
-    access(new URL('public/events/la-maleta-2026-12-16/matias-gonzalez.jpg', root)),
-    access(new URL('public/events/la-maleta-2026-12-16/daniel-martin.jpeg', root)),
+    access(new URL('public/events/la-maleta-2026-12-16/naturalezas-postales.png', root)),
+    access(new URL('public/events/la-maleta-2026-12-16/laura-garcia-morales.jpg', root)),
+    access(new URL('public/events/la-maleta-2026-12-16/matias-gonzalez.jpeg', root)),
     access(new URL('public/events/la-maleta-2026-12-16/iluminado-candelaria.jpg', root)),
   ]);
 });
