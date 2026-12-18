@@ -24,8 +24,8 @@ export default function WildfirePollinatorBanner() {
   const { locale } = useTranslation();
   const content = copy[locale] ?? copy.en;
   const message = locale === "es"
-    ? "Incendios y polinizadores en el mundo · Actualización de noviembre de 2026."
-    : "Wildfires and pollinators worldwide · November 2026 update.";
+    ? "Incendios y polinizadores en el mundo · Informe 2026."
+    : "Wildfires and pollinators worldwide · 2026 report.";
 
   return (
     <section className="wildfire-banner" lang={locale === "es" ? "es" : "en"} aria-label={message}>
