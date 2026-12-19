@@ -26,6 +26,8 @@ test('December radio and Schamann events are published with local assets', async
   assert.match(schamann, /UCAPOL/);
   assert.match(schamann, /Polvareda/);
   assert.match(schamann, /heroWave/);
+  assert.match(radio, /heroWave/);
+  assert.equal(radio.match(/<path d="[^"]+"/)?.[0], schamann.match(/<path d="[^"]+"/)?.[0]);
   assert.doesNotMatch(schamann, /waveField/);
 
   await Promise.all([

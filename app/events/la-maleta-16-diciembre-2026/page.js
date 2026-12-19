@@ -29,7 +29,9 @@ export const metadata = { title: 'La Maleta · 16 December 2026', description: '
 export default async function Page({ searchParams }) {
   const locale = await pageLocale(searchParams); const t = copy[locale] || copy.en; const link = (href) => withPageLocale(href, locale);
   return <main className={styles.page} lang={locale}>
-    <header className={styles.hero}><div className={styles.heroInner}><Link className={styles.back} href={link('/events')}>← {t.back}</Link><p className={styles.eyebrow}>{t.eyebrow}</p><h1>{t.title}</h1><p className={styles.lede}>{t.lede}</p><div className={styles.facts}><span>{t.date}</span><span>La Radio Canaria</span><span>Juan Carlos Saavedra</span></div></div></header>
+    <header className={`${styles.hero} ${styles.botanicalHero}`}><div className={styles.heroInner}><Link className={styles.back} href={link('/events')}>← {t.back}</Link><p className={styles.eyebrow}>{t.eyebrow}</p><h1>{t.title}</h1><p className={styles.lede}>{t.lede}</p><div className={styles.facts}><span>{t.date}</span><span>La Radio Canaria</span><span>Juan Carlos Saavedra</span></div></div>
+      <div className={styles.heroWave} aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0,28 C170,88 290,114 450,90 C620,64 706,8 880,20 C1088,34 1192,108 1440,72 L1440,120 L0,120 Z" /></svg></div>
+    </header>
     <div className={styles.main}>
       <section className={styles.section}><h2>{t.guide}</h2><p>{t.guideText}</p><div className={styles.programme}>{chapters.map(([time,name,text])=><article className={styles.chapter} key={time}><time>{time}</time><h3>{name}</h3><p>{text}</p></article>)}</div></section>
       <section className={styles.section}><h2>{t.listen}</h2><iframe className={styles.player} title="La Maleta — 16 December 2026" src="https://www.ivoox.com/player_ej_185452589_6_1.html?c1=1c1f2f" allow="autoplay" loading="lazy"/><p className={styles.note}>{t.legal}</p><a className={styles.source} href={source} target="_blank" rel="noreferrer">{t.source} ↗</a></section>
