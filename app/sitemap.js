@@ -22,6 +22,7 @@ export default function sitemap() {
     { path: '/evento-dibuja-flor', freq: 'monthly', priority: 0.8 },
     { path: '/dibuja-la-flor-de-tu-pais', freq: 'monthly', priority: 0.8 },
     { path: '/alianzas-academicas-e-institucionales', freq: 'monthly', priority: 0.7 },
+    { path: '/events/navidad-balos-2026', freq: 'weekly', priority: 0.9 },
     { path: '/events/circular-monday-2026', freq: 'monthly', priority: 0.8 },
     { path: '/events/la-maleta-16-diciembre-2026', freq: 'monthly', priority: 0.85 },
     { path: '/events/familias-peludos-schamann-2026', freq: 'weekly', priority: 0.9 },

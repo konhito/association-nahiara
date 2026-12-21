@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+import { balosPath, getBalosCopy } from "../../lib/balosChristmas.mjs";
 
 export const christmasPoster = "/events/flores-de-navidad/cartel-2026.webp";
 
@@ -16,6 +18,7 @@ export function ChristmasSchedule({ locale, copy }) {
         <h3 className="font-semibold"><time dateTime={day}>{date.format(new Date(day))}</time></h3>
         <p>{label}</p>
       </div>)}
+      <p><Link className="font-semibold underline underline-offset-4" href={`${balosPath}?lang=${locale}`}>{getBalosCopy(locale).title} →</Link></p>
     </div>
   );
 }

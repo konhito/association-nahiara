@@ -1,8 +1,10 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { communityEvents } from '../../lib/communityEvents.mjs';
 import { christmasPoster } from '../components/ChristmasFlowersAnnouncement';
 import { dictionaries, pageLocale, withPageLocale } from '../../lib/pageLocale';
 import styles from './events.module.css';
+import { balosPath, balosPoster, getBalosCopy } from '../../lib/balosChristmas.mjs';
 
 const dedicatedEventPages = [
   { href: '/events/familias-peludos-schamann-2026', image: '/events/familias-peludos-schamann-2026/poster.jpeg', poster: true, title: 'Las flores de Navidad llegan a Schamann', location: '20 December 2026 · Parque del Canódromo, Schamann' },
@@ -26,11 +28,23 @@ export async function generateMetadata({ searchParams }) {
 export default async function EventsPage({ searchParams }) {
   const locale = await pageLocale(searchParams);
   const copy = dictionaries[locale].eventsDirectory;
+  const balos = getBalosCopy(locale);
   const date = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const link = (href) => withPageLocale(href, locale);
   return <main className={styles.page} lang={locale}><div className={styles.wrap}>
     <nav className={styles.nav} aria-label={copy.events}><Link href={link('/')}>Nahiara · {copy.home}</Link><a href="#activities">{copy.view}</a></nav>
     <header className={styles.hero}><h1>{copy.title}</h1><p>{copy.description}</p></header>
+    <section aria-labelledby="balos-event-heading" className="mb-12">
+      <Link className={styles.card} href={link(balosPath)}>
+        <div className="grid gap-6 md:grid-cols-[minmax(0,320px)_1fr] md:items-center">
+          <Image className={`${styles.image} ${styles.poster}`} src={balosPoster} alt={balos.posterAlt} width={1600} height={1600} sizes="(min-width: 768px) 320px, calc(100vw - 48px)" priority />
+          <div><time dateTime="2026-12-23">{date.format(new Date('2026-12-23T18:00:00Z'))}</time>
+            <h2 id="balos-event-heading">{balos.title}</h2><p>{balos.location}</p><p>{balos.hours}</p><p>{balos.description}</p>
+            <span className={styles.cta}>{copy.open} →</span>
+          </div>
+        </div>
+      </Link>
+    </section>
     <div id="activities" className={styles.grid}>{communityEvents.toReversed().map((event) => {
       const entry = copy.community[event.slug];
       return <Link className={styles.card} key={event.slug} href={link(event.archive || `/events/${event.slug}`)}>
