@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { communityEvents } from '../../lib/communityEvents.mjs';
 import { christmasPoster } from '../components/ChristmasFlowersAnnouncement';
 import { dictionaries, pageLocale, withPageLocale } from '../../lib/pageLocale';
-import { natureMomentsAvailable, natureMomentsLabel, natureMomentsPath } from '../../lib/natureMoments.mjs';
+import { natureMomentsLabel, natureMomentsPath } from '../../lib/natureMoments.mjs';
 import styles from './events.module.css';
 import { balosPath, balosPoster, getBalosCopy } from '../../lib/balosChristmas.mjs';
 
@@ -43,11 +43,9 @@ export default async function EventsPage({ searchParams, review = false }) {
   return <main className={styles.page} lang={locale}><div className={styles.wrap}>
     <nav className={styles.nav} aria-label={copy.events}><Link href={link('/')}>Nahiara · {copy.home}</Link><a href="#activities">{copy.view}</a></nav>
     <header className={styles.hero}><h1>{copy.title}</h1><p>{copy.description}</p></header>
-    {natureMomentsAvailable() && (
-      <Link className={styles.natureLink} href={link(natureMomentsPath)}>
-        {natureMomentsLabel(locale)} <span aria-hidden="true">→</span>
-      </Link>
-    )}
+    <Link className={styles.natureLink} href={link(natureMomentsPath)}>
+      {natureMomentsLabel(locale)} <span aria-hidden="true">→</span>
+    </Link>
     <UpcomingEvents locale={locale} searchParams={searchParams} />
     {review && <h2 id="activities" className={styles.historyTitle}>{history[locale] || history.en}</h2>}
     {review && <h3 className={styles.historyYear}>2026</h3>}
