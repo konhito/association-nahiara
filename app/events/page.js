@@ -1,3 +1,4 @@
+import UpcomingEvents from './UpcomingEvents';
 import Link from 'next/link';
 import Image from 'next/image';
 import { communityEvents } from '../../lib/communityEvents.mjs';
@@ -34,6 +35,7 @@ export default async function EventsPage({ searchParams }) {
   return <main className={styles.page} lang={locale}><div className={styles.wrap}>
     <nav className={styles.nav} aria-label={copy.events}><Link href={link('/')}>Nahiara · {copy.home}</Link><a href="#activities">{copy.view}</a></nav>
     <header className={styles.hero}><h1>{copy.title}</h1><p>{copy.description}</p></header>
+    <UpcomingEvents locale={locale} searchParams={searchParams} />
     <section aria-labelledby="balos-event-heading" className="mb-12">
       <Link className={styles.card} href={link(balosPath)}>
         <div className="grid gap-6 md:grid-cols-[minmax(0,320px)_1fr] md:items-center">
