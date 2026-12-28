@@ -1,0 +1,25 @@
+.navigation { display:flex; flex-wrap:wrap; justify-content:center; gap:.75rem 1.5rem; padding:1rem; background:#15382c; color:#fff8e8; }
+.navigation a[aria-current] { text-decoration:underline; text-underline-offset:.3em; }
+.nature { background:#f5f1e8; color:#15382c; padding:clamp(1rem,4vw,3.5rem); min-height:calc(100svh - 56px); }
+.nature h1 { font: normal clamp(2rem,4.5vw,4.25rem)/1.03 Georgia,serif; text-wrap:balance; margin:0 0 1.35rem; }
+.nature h1 { text-align:center; }
+.moments { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(.55rem,2vw,1.1rem); max-width:1100px; margin:auto; }
+.moment { padding:clamp(.65rem,2.4vw,1.65rem); border:1px solid #a8b8a6; border-radius:1rem; background:#e9eee4; overflow-wrap:anywhere; }
+.moment:nth-child(2) { background:#f4ebcd; border-color:#cbb777; }
+.moment:nth-child(3) { background:#dce9d7; }
+.moment:nth-child(4) { background:#eee5dc; border-color:#c7b0a4; }
+.type { font-size:.78rem; font-weight:750; letter-spacing:.08em; margin:0 0 .45rem; }
+.moment h2 { font:normal clamp(1rem,2.4vw,2rem)/1.1 Georgia,serif; margin:0 0 .4rem; }
+.celebration, .instant, .proclamation, .ceremony { font-size:clamp(.7rem,1.3vw,.95rem); }
+.clock { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.35rem; margin:.85rem 0; text-align:center; font-size:clamp(.58rem,1.25vw,.85rem); }
+.clock > span { padding:.25rem .05rem; border-top:1px solid #829684; }
+.clock strong { display:block; font-size:clamp(1rem,3vw,2rem); font-variant-numeric:tabular-nums; }
+.instant { margin:0 0 .65rem; }
+.proclamation { font-weight:700; text-decoration:underline; text-underline-offset:.2em; }
+.ceremony { display:none; margin-top:.45rem; }
+.ceremony:target { display:block; }
+.unitShort { display:none; text-decoration:none; }
+@media (max-width:640px) {
+  .unitFull { display:none; }
+  .unitShort { display:inline; }
+}

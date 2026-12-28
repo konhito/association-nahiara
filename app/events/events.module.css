@@ -23,3 +23,20 @@
   margin: 1.25rem 0 .75rem;
 }
 .upcomingEvent p { margin: .75rem 0; line-height: 1.65; }
+
+.historyTitle { margin:2rem 0 1rem; }
+.historyYear { font: normal 1.65rem Georgia,serif; margin:1.5rem 0 1rem; }
+
+.natureLink {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  margin: 0 0 2rem;
+  padding: .85rem 1.2rem;
+  border: 1px solid #173b30;
+  border-radius: .6rem;
+  color: #173b30;
+  font-weight: 700;
+  text-decoration: none;
+}
+.natureLink:hover { background: #e8eee4; text-decoration: underline; }
