@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play, RotateCcw, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import DecemberSheets from "./DecemberSheets";
 import constellations from "./constellations.json";
 import { species } from "./species";
 import { downloadPostcard, flowerPetals } from "./postcard";
@@ -37,7 +38,7 @@ function PlateCoordinates({ item, locale, copy }) {
   );
 }
 
-export default function Exhibit({ locale, copy, readings }) {
+export default function Exhibit({ locale, copy, readings, decemberRings }) {
   const scene = useRef(null);
   const orbit = useRef(null);
   const skyDialog = useRef(null);
@@ -50,6 +51,13 @@ export default function Exhibit({ locale, copy, readings }) {
   const flight = useRef(null);
   const motion = useRef(null);
   const drag = useRef(null);
+  const decemberGallery = useRef(null);
+  const decemberViewer = useRef(null);
+  const decemberTrigger = useRef(null);
+  const [decemberGalleryOpen, setDecemberGalleryOpen] = useState(false);
+  const [decemberSheet, setDecemberSheet] = useState(null);
+  const [decemberAge, setDecemberAge] = useState(84);
+  const [decemberHover, setDecemberHover] = useState(null);
   const [paused, setPaused] = useState(false);
   const [entry, setEntry] = useState(null);
   const [discovered, setDiscovered] = useState([]);
@@ -65,7 +73,7 @@ export default function Exhibit({ locale, copy, readings }) {
     ? constellations.filter(({ en, es, name, nameEn, latin }) =>
         normalizeSearch([en, es, name, nameEn, latin].join(" ")).includes(search))
     : constellations;
-  const motionPaused = paused || Boolean(entry) || Boolean(skyEntry) || guideOpen;
+  const motionPaused = paused || Boolean(entry) || Boolean(skyEntry) || guideOpen || decemberGalleryOpen || Boolean(decemberSheet);
 
   useEffect(() => {
     const preference = matchMedia("(prefers-reduced-motion: reduce)");
@@ -91,7 +99,7 @@ export default function Exhibit({ locale, copy, readings }) {
     }, 8000);
     import("./treeScene").then(({ mountTree }) => {
       if (aborted || timedOut) return;
-      motion.current = mountTree(host, constellations, orbit.current);
+      motion.current = mountTree(host, constellations, orbit.current, decemberRings);
       host.querySelector("canvas").addEventListener("webglcontextlost", () => setSceneStatus("fallback"), { once: true });
       setSceneStatus("ready");
     }).catch(() => {
@@ -105,12 +113,25 @@ export default function Exhibit({ locale, copy, readings }) {
       motion.current?.dispose();
       motion.current = null;
     };
-  }, []);
+  }, [decemberRings]);
 
   useEffect(() => {
     scene.current.dataset.paused = String(motionPaused);
     motion.current?.setPaused(motionPaused);
   }, [motionPaused]);
+
+  function chooseDecemberRing(age) {
+    const index = decemberRings.findIndex((ring) => ring.ages.includes(age));
+    setDecemberAge(age);
+    motion.current?.highlightDecemberRing(index);
+  }
+
+  function openDecemberSheet(card) {
+    decemberGallery.current?.close();
+    setDecemberHover(null);
+    setDecemberSheet(card);
+    decemberViewer.current.showModal();
+  }
 
   function discover(code) {
     if (discovered.includes(code)) return;
@@ -230,7 +251,7 @@ export default function Exhibit({ locale, copy, readings }) {
   );
 
   return (
-    <main lang={locale} className="botanical-exhibit" data-scene={sceneStatus} data-paused={motionPaused}>
+    <main lang={locale} className="botanical-exhibit" data-scene={sceneStatus} data-paused={motionPaused} data-december={Boolean(decemberRings)}>
       <div className="botanical-loader" role="status" hidden={sceneStatus !== "loading"}>
         <span className="botanical-loader-mark" aria-hidden="true">✧</span>
         <span>{copy.loading}</span>
@@ -257,14 +278,36 @@ export default function Exhibit({ locale, copy, readings }) {
       {sceneStatus === "ready" && (
         <button type="button" className="botanical-grab" aria-label={copy.rotate}
           onPointerDown={(event) => {
-            drag.current = { x: event.clientX, y: event.clientY };
+            drag.current = { x: event.clientX, y: event.clientY, moved: false };
             event.currentTarget.setPointerCapture(event.pointerId);
           }}
           onPointerMove={(event) => {
-            if (drag.current === null) return;
-            motion.current?.turn((event.clientX - drag.current.x) / 28, event.pointerType === "touch" ? 0 : (event.clientY - drag.current.y) / 38);
-            drag.current = { x: event.clientX, y: event.clientY };
+            const active = drag.current;
+            if (!active) {
+              if (decemberRings && event.pointerType !== "touch") {
+                const hit = motion.current?.pickDecemberSheet(event.clientX, event.clientY);
+                setDecemberHover(hit?.card ?? null);
+              }
+              return;
+            }
+            const dx = event.clientX - active.x;
+            const dy = event.clientY - active.y;
+            if (!active.moved && Math.hypot(dx, dy) < 6) return;
+            motion.current?.turn(dx / 28, event.pointerType === "touch" ? 0 : dy / 38);
+            setDecemberHover(null);
+            drag.current = { x: event.clientX, y: event.clientY, moved: true };
           }}
+          onPointerUp={(event) => {
+            if (decemberRings && drag.current && !drag.current.moved) {
+              const hit = motion.current?.pickDecemberSheet(event.clientX, event.clientY);
+              if (hit) {
+                chooseDecemberRing(hit.card.age ?? decemberRings[hit.index].ages[0]);
+                openDecemberSheet(hit.card);
+              }
+            }
+            drag.current = null;
+          }}
+          onPointerLeave={() => setDecemberHover(null)}
           onPointerCancel={() => { drag.current = null; }}
           onLostPointerCapture={() => { drag.current = null; }}
           onKeyDown={(event) => {
@@ -276,6 +319,7 @@ export default function Exhibit({ locale, copy, readings }) {
           }}
         />
       )}
+      {decemberHover && <p className="december-hover" aria-hidden="true">{decemberHover.name}, {decemberHover.label}</p>}
       <header className="botanical-header">
         <Link href={`/?lang=${locale}`} className="botanical-back"><ArrowLeft size={16} /> Universo Nahiara</Link>
         <button className="botanical-control" onClick={() => setPaused(!paused)}>
@@ -324,6 +368,14 @@ export default function Exhibit({ locale, copy, readings }) {
           <span className="botanical-discovery-status" data-complete={flowerComplete} role="status">
             {flowerComplete ? copy.bloom : copy.progress.replace("{count}", discovered.length).replace("{total}", constellations.length)}
           </span>
+          {decemberRings && (
+            <button ref={decemberTrigger} type="button" className="botanical-control" aria-haspopup="dialog" onClick={() => {
+              decemberGallery.current.showModal();
+              setDecemberGalleryOpen(true);
+            }}>
+              {locale === "es" ? "Láminas de diciembre" : "December sheets"}
+            </button>
+          )}
           <button ref={guideTrigger} type="button" className="botanical-control" aria-haspopup="dialog"
             onClick={() => { guide.current.showModal(); setGuideOpen(true); }}>{copy.guide}</button>
           {sceneStatus === "ready" && (
@@ -348,6 +400,12 @@ export default function Exhibit({ locale, copy, readings }) {
           </button>)}
         </nav>
       </footer>
+      {decemberRings && <DecemberSheets locale={locale} rings={decemberRings} selectedAge={decemberAge}
+        chooseRing={chooseDecemberRing} gallery={decemberGallery} viewer={decemberViewer} sheet={decemberSheet}
+        openSheet={openDecemberSheet} closeGallery={() => setDecemberGalleryOpen(false)} closeSheet={() => {
+          setDecemberSheet(null);
+          decemberTrigger.current?.focus({ preventScroll: true });
+        }} />}
       <dialog ref={guide} className="botanical-dialog botanical-guide" aria-labelledby="botanical-guide-title" onClose={() => setGuideOpen(false)}>
         <header className="botanical-guide-header">
           <button type="button" className="botanical-control botanical-close" aria-label={copy.closeGuide} onClick={() => guide.current.close()}><X size={20} /></button>

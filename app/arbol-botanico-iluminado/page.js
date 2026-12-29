@@ -17,5 +17,9 @@ export async function generateMetadata({ searchParams }) {
 
 export default async function BotanicalTreePage({ searchParams }) {
   const locale = await pageLocale(searchParams);
-  return <Exhibit key={locale} locale={locale} copy={dictionaries[locale].botanicalTree} readings={readings} />;
+  const isTreePreview = process.env.VERCEL_ENV === "preview" && process.env.VERCEL_GIT_COMMIT_REF === "review/december-tree-2026";
+  const decemberRings = isTreePreview || process.env.BOTANICAL_DECEMBER_PREVIEW === "1"
+    ? (await import("./decemberRings.json")).default
+    : null;
+  return <Exhibit key={locale} locale={locale} copy={dictionaries[locale].botanicalTree} readings={readings} decemberRings={decemberRings} />;
 }

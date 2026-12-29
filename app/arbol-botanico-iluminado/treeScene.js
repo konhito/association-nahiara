@@ -1,3 +1,4 @@
+import { attachDecemberRings } from "./decemberScene";
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
@@ -99,7 +100,7 @@ function timberGrain(motif) {
   return texture;
 }
 
-export function mountTree(host, constellations, orbit) {
+export function mountTree(host, constellations, orbit, decemberRings) {
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "low-power" });
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.24;
@@ -323,7 +324,9 @@ export function mountTree(host, constellations, orbit) {
         y > top + viewHeight * .18 && y < top + viewHeight * .85;
       const overlapsIntro = x > intro.left - 43 && x < intro.right + 43 &&
         y > intro.top - 53 && y < intro.bottom + 53;
-      const visible = !nearTree && !overlapsIntro && x > left + 38 && x < left + width - 38 && y > top + 31 &&
+      const overlapsSheets = decemberRings && Math.abs(x - left - width / 2) < viewHeight * .155 + 40 &&
+        y > top + viewHeight * .23 && y < top + viewHeight * .83;
+      const visible = !overlapsSheets && !nearTree && !overlapsIntro && x > left + 38 && x < left + width - 38 && y > top + 31 &&
         y < top + viewHeight - 18 && !occupied.some(([a, b]) => Math.hypot(a - x, b - y) < separation + (entry.visible ? -5 : 5));
       if (visible) {
         occupied.push([x, y]);
@@ -352,6 +355,9 @@ export function mountTree(host, constellations, orbit) {
   let targetInclination = 0;
   let signalStart = -Infinity;
   let paused = host.dataset.paused === "true" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const december = decemberRings && attachDecemberRings(tree, decemberRings, () => {
+    if (paused && !lost) render(performance.now());
+  });
   function render(time) {
     const delta = lastTime === undefined ? 0 : Math.min(time - lastTime, 50);
     if (!paused) elapsed += delta;
@@ -371,6 +377,7 @@ export function mountTree(host, constellations, orbit) {
     }
     tree.position.y = .05 + Math.sin(elapsed / 2450) * .035;
     tree.rotation.y = .36 + elapsed / 11000 + rotation;
+    december?.update(elapsed);
     embers.rotation.y = -elapsed / 17500;
     embers.position.y = Math.sin(elapsed / 2300) * .14;
     crown.position.y = tree.position.y + height + .46;
@@ -433,6 +440,12 @@ export function mountTree(host, constellations, orbit) {
   host.dataset.webgl = "true";
 
   return {
+    pickDecemberSheet(x, y) {
+      if (!lost) return december?.pick(x, y, canvas, camera);
+    },
+    highlightDecemberRing(index) {
+      if (!lost) december?.highlight(index);
+    },
     setPaused(value) {
       if (!lost) setPaused(value);
     },
@@ -487,6 +500,7 @@ export function mountTree(host, constellations, orbit) {
         for (const material of [object.material].flat()) if (material) materials.add(material);
       });
       for (const material of materials) material.dispose();
+      december?.dispose();
       glow.dispose();
       grain.dispose();
       carvedGrain.dispose();
