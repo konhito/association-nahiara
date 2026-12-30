@@ -98,6 +98,7 @@ export function attachDecemberRings(tree, rings, { height, radius: baseRadius },
         material.needsUpdate = true;
         invalidate();
       });
+      texture.anisotropy = 4;
       texture.colorSpace = THREE.SRGBColorSpace;
       textures.add(texture);
     });

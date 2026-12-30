@@ -436,7 +436,9 @@ export function mountTree(host, constellations, orbit, decemberRings) {
     camera.updateMatrixWorld();
     camera.updateProjectionMatrix();
     const compact = frameBounds.width <= 760;
-    const pixelRatio = Math.min(devicePixelRatio, compact ? 1.15 : 1.6);
+    const pixelRatio = decemberRings
+      ? Math.min(Math.max(devicePixelRatio, 1.5), compact ? 1.8 : 2)
+      : Math.min(devicePixelRatio, compact ? 1.15 : 1.6);
     renderer.transmissionResolutionScale = compact ? .45 : .65;
     if (renderer.getPixelRatio() !== pixelRatio) renderer.setPixelRatio(pixelRatio);
     renderer.setSize(width, height, false);
