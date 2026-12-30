@@ -172,6 +172,7 @@ export function mountTree(host, constellations, orbit, decemberRings) {
   );
   tipCap.position.y = height - .08;
   tipCap.rotation.y = Math.PI / 8;
+  tipCap.visible = !decemberRings;
   tree.add(tipCap);
 
   const tubeRadius = .052;
@@ -219,6 +220,24 @@ export function mountTree(host, constellations, orbit, decemberRings) {
     return sprite;
   }
   halo(tree, 0, height / 2, 0, .48, height * 1.36, .28);
+  if (decemberRings) {
+    // A luminous inner lining is visible through the gaps between sheets.
+    const lining = new THREE.ConeGeometry(radius - .05, height - .2, 64, 1, true);
+    const tint = [];
+    const position = lining.attributes.position;
+    for (let i = 0; i < position.count; i++) {
+      const color = new THREE.Color(position.getY(i) > 0 ? 0xbb9170 : 0xfff5b8);
+      tint.push(color.r, color.g, color.b);
+    }
+    lining.setAttribute("color", new THREE.Float32BufferAttribute(tint, 3));
+    const diffuser = new THREE.Mesh(lining, new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false }));
+    diffuser.position.y = (height - .2) / 2;
+    tree.add(diffuser);
+    for (const fraction of [.18, .47, .76]) {
+      // Soft light spilling beyond the paper silhouette.
+      halo(tree, 0, height * fraction, 0, 5.8 * (1 - fraction), 3.6, 1.1);
+    }
+  }
   const crownHalo = halo(crown, 0, 0, -.15, 1.5, 1.5, .34);
   halo(crown, 0, 0, .04, .48, .48, .45);
   const pulse = halo(tree, 0, 0, .07, .56, .9, 0);
@@ -243,6 +262,11 @@ export function mountTree(host, constellations, orbit, decemberRings) {
     color: 0xffdbaa, transparent: true, opacity: .5, depthWrite: false,
   }));
   star.add(facets);
+  if (decemberRings) {
+    star.material.emissive.setHex(0xcceaff);
+    star.material.emissiveIntensity = 2.5;
+    crownHalo.material.color.setHex(0x80caff);
+  }
   crown.add(star);
 
   scene.add(new THREE.HemisphereLight(0xffead5, 0x20332b, .85));
@@ -253,9 +277,9 @@ export function mountTree(host, constellations, orbit, decemberRings) {
   rim.position.set(3, 4, -4);
   scene.add(rim);
   for (const y of [1, 2.6, 4.1]) {
-    const inner = new THREE.PointLight(warm, 7, 3);
+    const inner = new THREE.PointLight(warm, decemberRings ? 3.4 / (y + .35) : 7, 3, decemberRings ? 1 : 2);
     inner.position.set(0, y, 0);
-    scene.add(inner);
+    (decemberRings ? tree : scene).add(inner);
   }
 
   // Equatorial J2000 coordinates, in degrees, from d3-celestial.
@@ -355,7 +379,7 @@ export function mountTree(host, constellations, orbit, decemberRings) {
   let targetInclination = 0;
   let signalStart = -Infinity;
   let paused = host.dataset.paused === "true" || matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const december = decemberRings && attachDecemberRings(tree, decemberRings, () => {
+  const december = decemberRings && attachDecemberRings(tree, decemberRings, { height, radius }, () => {
     if (paused && !lost) render(performance.now());
   });
   function render(time) {
@@ -380,7 +404,7 @@ export function mountTree(host, constellations, orbit, decemberRings) {
     december?.update(elapsed);
     embers.rotation.y = -elapsed / 17500;
     embers.position.y = Math.sin(elapsed / 2300) * .14;
-    crown.position.y = tree.position.y + height + .46;
+    crown.position.y = tree.position.y + height + (decemberRings ? .445 : .46);
     star.rotation.y = .24 + Math.sin(elapsed / 3250) * .38;
     star.rotation.z = Math.sin(elapsed / 4200) * .045;
     const signalAge = elapsed - signalStart;

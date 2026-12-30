@@ -20,7 +20,7 @@ export default async function ReviewPage({ searchParams }) {
           <a key={code} href={`?view=events&lang=${code}`} aria-current={language === code ? 'page' : undefined}>{label}</a>
         )}
       </nav>
-      <EventsPage review searchParams={Promise.resolve({ lang: language })} />
+      <EventsPage searchParams={Promise.resolve({ lang: language })} />
     </>
       : <main lang="en"><NatureMoments /></main>}
   </>;

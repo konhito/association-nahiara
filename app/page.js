@@ -28,8 +28,7 @@ import {
   locales,
   changeLanguage,
 } from "../lib/useTranslation";
-import { communityEvents } from "../lib/communityEvents.mjs";
-import ChristmasFlowersAnnouncement from "./components/ChristmasFlowersAnnouncement";
+import EventShowcase from './events/EventShowcase';
 
 const GLSLHills = dynamic(() => import("./components/GLSLHills"), {
   ssr: false,
@@ -733,15 +732,6 @@ ${t("landing.visionText")}
                 {t("landing.contactUs")}
               </button>
             </div>
-            <a
-              href="https://www.scientix.eu/news-events/events/event?id=110402"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="pointer-events-auto mx-auto mt-4 inline-flex max-w-xl items-center justify-center text-center text-sm font-medium leading-6 text-[var(--muted-foreground)] underline decoration-[#d6b56d] underline-offset-4 transition hover:text-[var(--foreground)]"
-              style={entrance(5)}
-            >
-              {t("landing.scientixListingLink")}
-            </a>
           </div>
 
           {/* Scroll indicator */}
@@ -754,6 +744,17 @@ ${t("landing.visionText")}
         </header>
 
 
+
+        <div className="mx-auto max-w-7xl px-5 py-16 text-[#13352d]">
+          <EventShowcase locale={locale} />
+          <nav className="mb-8 flex flex-wrap justify-center gap-8 font-semibold underline underline-offset-4">
+            {[2026, 2025].map(year => <Link key={year} href={'/events?lang=' + locale + '#events-' + year}>{t("landing.navEvents")} {year} →</Link>)}
+          </nav>
+          <Link href={'/arbol-botanico-iluminado?lang=' + locale} className="flex items-center justify-between gap-6 rounded-2xl bg-[#112b32] bg-cover bg-center p-8 text-[#fff7dd] md:p-14" style={{ backgroundImage: 'linear-gradient(90deg,#08222bee,#08222b66),url(/botanical-tree/night-floating-mobile.webp)' }}>
+            <span className="max-w-3xl font-serif text-2xl md:text-4xl">{messages.christmasFlowers.title}</span>
+            <ArrowRight className="shrink-0" aria-hidden="true" />
+          </Link>
+        </div>
 
         <section
           id="story"
@@ -825,8 +826,6 @@ ${t("landing.visionText")}
             </div>
           </div>
         </section>
-
-        <ChristmasFlowersAnnouncement locale={locale} content={messages.christmasFlowers} schedule={messages.eventsDirectory.christmas} />
 
         <section
           id="reader-perspectives"
@@ -907,17 +906,6 @@ ${t("landing.visionText")}
               </h2>
             </header>
 
-        <section id="recent-events" aria-labelledby="community-events-title" className="mb-14 rounded-xl bg-[#10392d] px-6 py-8 text-white">
-          <div className="mx-auto max-w-7xl">
-            <div className="mb-8 flex flex-wrap items-end justify-between gap-6">
-              <div><p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-[#f4d485]">{homepage.recentEventsLabel}</p><h2 id="community-events-title" className="font-serif text-3xl md:text-4xl">{homepage.recentEventsTitle}</h2><p className="mt-3 max-w-2xl leading-7">{homepage.recentEventsDescription}</p></div>
-              <Link href="/events" className="rounded-lg bg-[#f4d485] px-5 py-3 font-semibold text-[#10392d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{homepage.recentEventsCta} →</Link>
-            </div>
-            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-6">
-              {communityEvents.slice(-3).reverse().map(event => <Link key={event.slug} href={event.archive || `/events/${event.slug}`} className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"><img src={event.cover} alt={locale === 'es' ? event.es : event.title} className="h-56 w-full bg-[#f5f1e8] object-contain" loading="lazy"/><p className="mt-4 text-sm text-[#f4d485]"><time dateTime={event.date}>{event.date.slice(8)} / {event.date.slice(5,7)} / 2026</time> · {event.poster ? (homepage.eventPosterLabel || homepage.eventLabel) : homepage.eventLabel}</p><h3 className="mt-2 font-serif text-2xl group-hover:underline">{locale === 'es' ? event.es : event.title}</h3><p className="mt-2 text-sm leading-6">{event.location}</p></Link>)}
-            </div>
-          </div>
-        </section>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
               {[
@@ -927,13 +915,6 @@ ${t("landing.visionText")}
                   description: t("landing.project3Description"),
                   cta: t("landing.project3Cta"),
                   href: "https://www.aquamundi.org/",
-                },
-                {
-                  label: t("landing.project5Label"),
-                  title: t("landing.project5Title"),
-                  description: t("landing.project5Description"),
-                  cta: t("landing.project5Cta"),
-                  href: "/evento-dibuja-flor",
                 },
                 {
                   label: t("landing.project1Label"),
@@ -948,20 +929,6 @@ ${t("landing.visionText")}
                   description: t("landing.project2Description"),
                   cta: t("landing.project2Cta"),
                   href: "https://aquamundi.org/game",
-                },
-                {
-                  label: t("landing.project4Label"),
-                  title: t("landing.project4Title"),
-                  description: t("landing.project4Description"),
-                  cta: t("landing.project4Cta"),
-                  href: "/galeria-dibujos",
-                },
-                {
-                  label: homepage.santJordiLabel,
-                  title: homepage.santJordiTitle,
-                  description: homepage.santJordiDescription,
-                  cta: homepage.santJordiCta,
-                  href: "/sant-jordi-2026",
                 },
               ].map((project) => (
                 <article
@@ -1027,50 +994,6 @@ ${t("landing.visionText")}
                 </h3>
                 <span className="inline-flex items-center text-xs uppercase tracking-widest font-bold text-[#3b5e4d] group-hover:text-[#1a3a2f]">
                   {homepage.openLabel}{" "}
-                  <ArrowRight className="ml-1 w-3 h-3 transition-transform group-hover:translate-x-1" />
-                </span>
-              </Link>
-
-              <Link
-                href="/eventos/frankfurt-buchmesse-2025"
-                className="block p-8 hover:bg-[#1a3a2f]/5 transition-colors group"
-              >
-                <span className="block text-xs uppercase tracking-widest text-[#9b7b3d] mb-4">
-                  {homepage.eventLabel}
-                </span>
-                <h3
-                  className="text-2xl text-[#1a3a2f] mb-6"
-                  style={{
-                    fontFamily:
-                      'Georgia, Cambria, "Times New Roman", Times, serif',
-                  }}
-                >
-                  {homepage.frankfurtTitle}
-                </h3>
-                <span className="inline-flex items-center text-xs uppercase tracking-widest font-bold text-[#3b5e4d] group-hover:text-[#1a3a2f]">
-                  {homepage.frankfurtDate}{" "}
-                  <ArrowRight className="ml-1 w-3 h-3 transition-transform group-hover:translate-x-1" />
-                </span>
-              </Link>
-
-              <Link
-                href="/eventos/estambul-istanbul-book-fair-2025"
-                className="block p-8 hover:bg-[#1a3a2f]/5 transition-colors group"
-              >
-                <span className="block text-xs uppercase tracking-widest text-[#9b7b3d] mb-4">
-                  {homepage.eventLabel}
-                </span>
-                <h3
-                  className="text-2xl text-[#1a3a2f] mb-6"
-                  style={{
-                    fontFamily:
-                      'Georgia, Cambria, "Times New Roman", Times, serif',
-                  }}
-                >
-                  {homepage.istanbulTitle}
-                </h3>
-                <span className="inline-flex items-center text-xs uppercase tracking-widest font-bold text-[#3b5e4d] group-hover:text-[#1a3a2f]">
-                  {homepage.istanbulDate}{" "}
                   <ArrowRight className="ml-1 w-3 h-3 transition-transform group-hover:translate-x-1" />
                 </span>
               </Link>

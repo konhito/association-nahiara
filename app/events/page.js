@@ -19,7 +19,7 @@ const dedicatedEventPages = [
   { href: '/eventos/estambul-istanbul-book-fair-2025', date: '2025-12', image: '/Estambul 2025/WhatsApp Image 2026-04-26 at 16.36.51 10.jpeg' },
   { href: '/eventos/leo-xiv-gran-canaria', image: '/leo-xiv-thumbnail.jpg' },
   { href: '/sant-jordi-2026', date: '2026-04-23', image: '/santjordi-pics/WhatsApp Image 2026-04-24 at 12.00.21 AM.jpeg' },
-  { href: '/galeria-dibujos', image: '/Dibujos Evento 11 de Abril, Drawings April 11/Dibujo 3.jpeg' },
+  { href: '/galeria-dibujos', date: '2026-04-11', image: '/Dibujos Evento 11 de Abril, Drawings April 11/Dibujo 3.jpeg' },
 ];
 
 export async function generateMetadata({ searchParams }) {
@@ -27,14 +27,12 @@ export async function generateMetadata({ searchParams }) {
   return { title: copy.title, description: copy.description, alternates: { canonical: 'https://asociacionnahiara.org/events' } };
 }
 
-export default async function EventsPage({ searchParams, review = false }) {
+export default async function EventsPage({ searchParams }) {
   const locale = await pageLocale(searchParams);
   const copy = dictionaries[locale].eventsDirectory;
   const balos = getBalosCopy(locale);
   const date = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const link = (href) => withPageLocale(href, locale);
-  const communityCards = communityEvents.toReversed().map(renderCommunity);
-  const dedicatedCards = dedicatedEventPages.map(renderDedicated);
   const historyCards = [
     ...communityEvents.map((event) => ({ date: event.date, card: renderCommunity(event) })),
     ...dedicatedEventPages.filter((event) => event.date).map((event) => ({ date: event.date, card: renderDedicated(event) })),
@@ -43,16 +41,16 @@ export default async function EventsPage({ searchParams, review = false }) {
   return <main className={styles.page} lang={locale}><div className={styles.wrap}>
     <nav className={styles.nav} aria-label={copy.events}><Link href={link('/')}>Nahiara · {copy.home}</Link><a href="#activities">{copy.view}</a></nav>
     <header className={styles.hero}><h1>{copy.title}</h1><p>{copy.description}</p></header>
+    <UpcomingEvents locale={locale} searchParams={searchParams} />
     <Link className={styles.natureLink} href={link(natureMomentsPath)}>
       {natureMomentsLabel(locale)} <span aria-hidden="true">→</span>
     </Link>
-    <UpcomingEvents locale={locale} searchParams={searchParams} />
-    {review && <h2 id="activities" className={styles.historyTitle}>{history[locale] || history.en}</h2>}
-    {review && <h3 className={styles.historyYear}>2026</h3>}
+    <h2 id="activities" className={styles.historyTitle}>{history[locale] || history.en}</h2>
+    <h3 id="events-2026" className={styles.historyYear}>{copy.events} 2026</h3>
     <section aria-labelledby="balos-event-heading" className="mb-12">
       <Link className={styles.card} href={link(balosPath)}>
         <div className="grid gap-6 md:grid-cols-[minmax(0,320px)_1fr] md:items-center">
-          <Image className={`${styles.image} ${styles.poster}`} src={balosPoster} alt={balos.posterAlt} width={1600} height={1600} sizes="(min-width: 768px) 320px, calc(100vw - 48px)" priority />
+          <Image className={`${styles.image} ${styles.poster}`} src={balosPoster} alt={balos.posterAlt} width={1600} height={1600} sizes="(min-width: 768px) 320px, calc(100vw - 48px)" />
           <div><time dateTime="2026-12-23">{date.format(new Date('2026-12-23T18:00:00Z'))}</time>
             <h2 id="balos-event-heading">{balos.title}</h2><p>{balos.location}</p><p>{balos.hours}</p><p>{balos.description}</p>
             <span className={styles.cta}>{copy.open} →</span>
@@ -60,11 +58,10 @@ export default async function EventsPage({ searchParams, review = false }) {
         </div>
       </Link>
     </section>
-    {review ? <>
       <div className={styles.grid}>
         {historyCards.filter(({ date }) => date.startsWith('2026')).map(({ card }) => card)}
       </div>
-      <h3 className={styles.historyYear}>2025</h3>
+      <h3 id="events-2025" className={styles.historyYear}>{copy.events} 2025</h3>
       <div className={styles.grid}>
         {historyCards.filter(({ date }) => date.startsWith('2025')).map(({ card }) => card)}
       </div>
@@ -72,13 +69,6 @@ export default async function EventsPage({ searchParams, review = false }) {
         <h2 id="review-features-heading">{copy.dedicated}</h2>
         <div className={styles.grid}>{dedicatedEventPages.filter((event) => !event.date).map(renderDedicated)}</div>
       </section>
-    </> : <>
-      <div id="activities" className={styles.grid}>{communityCards}</div>
-      <section className="mt-16" aria-labelledby="dedicated-events-heading">
-        <h2 id="dedicated-events-heading">{copy.dedicated}</h2>
-        <div className={styles.grid}>{dedicatedCards}</div>
-      </section>
-    </>}
   </div></main>;
 
   function renderCommunity(event) {
