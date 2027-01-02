@@ -47,7 +47,7 @@ export default function WildfirePollinatorBanner() {
             {content.groups.map((group) => (
               <section key={group.title}>
                 <h2>{group.title}</h2>
-                <ul>{group.items.map((item) => (
+                <ul>{group.items.filter((item) => item.id !== "indonesia-nusantara").map((item) => (
                   <li key={typeof item === "string" ? item : item.text}>
                     {typeof item === "string" ? item : (
                       <a className="wildfire-banner__source-link" href={item.href} target="_blank" rel="noreferrer">{item.text}</a>

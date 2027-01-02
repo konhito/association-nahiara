@@ -1,6 +1,6 @@
 {
   "en": {
-    "date": "20 November 2026",
+    "date": "1 January 2027",
     "details": "Report details",
     "close": "Close update",
     "groups": [
@@ -8,23 +8,23 @@
         "title": "Wildfires and pollinators",
         "items": [
           {
-            "text": "World · GWIS/Our World in Data, 11 November: approximately 201 million hectares burned in 2026.",
+            "text": "World · GWIS/Our World in Data, data updated 10 December (2026 series still incomplete): approximately 225 million hectares burned in 2026. Partial figure, not a final total.",
             "href": "https://ourworldindata.org/grapher/annual-area-burnt-by-wildfires",
             "id": "world-gwis"
           },
           {
-            "text": "Spain · MITECO provisional bulletin, through 31 October: 279,835.91 hectares of forest land affected.",
-            "href": "https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/temas/incendios-forestales/Avance%20informativo%2031%20de%20octubre%20de%202026.pdf",
+            "text": "Spain · MITECO provisional bulletin, 1 January to 30 November 2026: 284,827.73 hectares of forest land affected. Official full-year report pending.",
+            "href": "https://www.miteco.gob.es/es/biodiversidad/temas/incendios-forestales/estadisticas-avances.html",
             "id": "spain-miteco"
           },
           {
-            "text": "EU · EFFIS, through 4 November: 703,709 hectares burned.",
-            "href": "https://joint-research-centre.ec.europa.eu/scientific-activities/natural-and-man-made-hazards/forest-fires/current-wildfire-situation-europe_en",
+            "text": "EU · EFFIS, season closed 30 December 2026: 705,041 hectares burned.",
+            "href": "https://api2.effis.emergency.copernicus.eu/api/effis/seasonaltrend/pdf/EU/2026/CO2",
             "id": "eu-effis"
           },
           {
-            "text": "Indonesia · Nusantara Atlas, January–October: about 2.9 million hectares burned.",
-            "href": "https://nusantara-atlas.org/connecting-the-banks-and-investors-linked-to-indonesias-fires-and-haze-crisis/",
+            "text": "Indonesia · Nusantara Atlas, January to November 2026: 3,548,041 hectares burned.",
+            "href": "https://nusantara-atlas.org/indonesias-2026-fires-3-5-million-hectares-affected-by-fire-through-november/",
             "id": "indonesia-nusantara"
           }
         ]
@@ -33,7 +33,7 @@
     "sources": "Each figure links to its source. The monitoring methods and reporting periods differ."
   },
   "es": {
-    "date": "20 de noviembre de 2026",
+    "date": "1 de enero de 2027",
     "details": "Detalles del informe",
     "close": "Cerrar actualización",
     "groups": [
@@ -41,32 +41,32 @@
         "title": "Incendios y polinizadores",
         "items": [
           {
-            "text": "Mundo · GWIS/Our World in Data, 11 de noviembre: aproximadamente 201 millones de hectáreas quemadas en 2026.",
+            "text": "Mundo · GWIS/Our World in Data, datos actualizados el 10 de diciembre (serie de 2026 aún incompleta): aproximadamente 225 millones de hectáreas quemadas en 2026. Cifra parcial, no total final.",
             "href": "https://ourworldindata.org/grapher/annual-area-burnt-by-wildfires",
             "id": "world-gwis"
           },
           {
-            "text": "España · avance provisional de MITECO, hasta el 31 de octubre: 279.835,91 hectáreas de superficie forestal afectada.",
-            "href": "https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/temas/incendios-forestales/Avance%20informativo%2031%20de%20octubre%20de%202026.pdf",
+            "text": "España · MITECO, avance provisional del 1 de enero al 30 de noviembre de 2026: 284.827,73 hectáreas de superficie forestal afectada. Informe oficial de año completo, pendiente.",
+            "href": "https://www.miteco.gob.es/es/biodiversidad/temas/incendios-forestales/estadisticas-avances.html",
             "id": "spain-miteco"
           },
           {
-            "text": "UE · EFFIS, hasta el 4 de noviembre: 703.709 hectáreas quemadas.",
-            "href": "https://joint-research-centre.ec.europa.eu/scientific-activities/natural-and-man-made-hazards/forest-fires/current-wildfire-situation-europe_en",
+            "text": "UE · EFFIS, temporada cerrada el 30 de diciembre de 2026: 705.041 hectáreas quemadas.",
+            "href": "https://api2.effis.emergency.copernicus.eu/api/effis/seasonaltrend/pdf/EU/2026/CO2",
             "id": "eu-effis"
           },
           {
-            "text": "Indonesia · Nusantara Atlas, de enero a octubre: unos 2,9 millones de hectáreas quemadas.",
-            "href": "https://nusantara-atlas.org/connecting-the-banks-and-investors-linked-to-indonesias-fires-and-haze-crisis/",
+            "text": "Indonesia · Nusantara Atlas, de enero a noviembre de 2026: 3.548.041 hectáreas quemadas.",
+            "href": "https://nusantara-atlas.org/indonesias-2026-fires-3-5-million-hectares-affected-by-fire-through-november/",
             "id": "indonesia-nusantara"
           }
         ]
       }
     ],
-    "sources": "Cada cifra enlaza a su fuente. Los métodos de seguimiento y los periodos de referencia son distintos."
+    "sources": "Cada cifra enlaza con su fuente. Los métodos de seguimiento y los periodos difieren."
   },
   "fr": {
-    "date": "20 novembre 2026",
+    "date": "1er janvier 2027",
     "details": "Détails du rapport",
     "close": "Fermer",
     "groups": [
@@ -74,32 +74,32 @@
         "title": "Incendies et pollinisateurs",
         "items": [
           {
-            "text": "Monde · GWIS/Our World in Data, 11 novembre : environ 201 millions d’hectares brûlés en 2026.",
+            "text": "World · GWIS/Our World in Data, data updated 10 December (2026 series still incomplete): approximately 225 million hectares burned in 2026. Partial figure, not a final total.",
             "href": "https://ourworldindata.org/grapher/annual-area-burnt-by-wildfires",
             "id": "world-gwis"
           },
           {
-            "text": "Espagne · bilan provisoire du MITECO au 31 octobre : 279 835,91 hectares de terrains forestiers touchés.",
-            "href": "https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/temas/incendios-forestales/Avance%20informativo%2031%20de%20octubre%20de%202026.pdf",
+            "text": "Spain · MITECO provisional bulletin, 1 January to 30 November 2026: 284,827.73 hectares of forest land affected. Official full-year report pending.",
+            "href": "https://www.miteco.gob.es/es/biodiversidad/temas/incendios-forestales/estadisticas-avances.html",
             "id": "spain-miteco"
           },
           {
-            "text": "UE · EFFIS au 4 novembre : 703 709 hectares brûlés.",
-            "href": "https://joint-research-centre.ec.europa.eu/scientific-activities/natural-and-man-made-hazards/forest-fires/current-wildfire-situation-europe_en",
+            "text": "EU · EFFIS, season closed 30 December 2026: 705,041 hectares burned.",
+            "href": "https://api2.effis.emergency.copernicus.eu/api/effis/seasonaltrend/pdf/EU/2026/CO2",
             "id": "eu-effis"
           },
           {
-            "text": "Indonésie · Nusantara Atlas, de janvier à octobre : environ 2,9 millions d’hectares brûlés.",
-            "href": "https://nusantara-atlas.org/connecting-the-banks-and-investors-linked-to-indonesias-fires-and-haze-crisis/",
+            "text": "Indonesia · Nusantara Atlas, January to November 2026: 3,548,041 hectares burned.",
+            "href": "https://nusantara-atlas.org/indonesias-2026-fires-3-5-million-hectares-affected-by-fire-through-november/",
             "id": "indonesia-nusantara"
           }
         ]
       }
     ],
-    "sources": "Chaque chiffre renvoie à sa source. Les méthodes et les périodes de suivi diffèrent."
+    "sources": "Each figure links to its source. The monitoring methods and reporting periods differ."
   },
   "de": {
-    "date": "20. November 2026",
+    "date": "1. Januar 2027",
     "details": "Berichtsdetails",
     "close": "Update schließen",
     "groups": [
@@ -107,32 +107,32 @@
         "title": "Brände und Bestäuber",
         "items": [
           {
-            "text": "Weltweit · GWIS/Our World in Data, 11. November: rund 201 Millionen Hektar Brandfläche im Jahr 2026.",
+            "text": "World · GWIS/Our World in Data, data updated 10 December (2026 series still incomplete): approximately 225 million hectares burned in 2026. Partial figure, not a final total.",
             "href": "https://ourworldindata.org/grapher/annual-area-burnt-by-wildfires",
             "id": "world-gwis"
           },
           {
-            "text": "Spanien · vorläufiger MITECO-Bericht bis 31. Oktober: 279.835,91 Hektar betroffene Waldfläche.",
-            "href": "https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/temas/incendios-forestales/Avance%20informativo%2031%20de%20octubre%20de%202026.pdf",
+            "text": "Spain · MITECO provisional bulletin, 1 January to 30 November 2026: 284,827.73 hectares of forest land affected. Official full-year report pending.",
+            "href": "https://www.miteco.gob.es/es/biodiversidad/temas/incendios-forestales/estadisticas-avances.html",
             "id": "spain-miteco"
           },
           {
-            "text": "EU · EFFIS bis 4. November: 703.709 Hektar Brandfläche.",
-            "href": "https://joint-research-centre.ec.europa.eu/scientific-activities/natural-and-man-made-hazards/forest-fires/current-wildfire-situation-europe_en",
+            "text": "EU · EFFIS, season closed 30 December 2026: 705,041 hectares burned.",
+            "href": "https://api2.effis.emergency.copernicus.eu/api/effis/seasonaltrend/pdf/EU/2026/CO2",
             "id": "eu-effis"
           },
           {
-            "text": "Indonesien · Nusantara Atlas, Januar bis Oktober: rund 2,9 Millionen Hektar Brandfläche.",
-            "href": "https://nusantara-atlas.org/connecting-the-banks-and-investors-linked-to-indonesias-fires-and-haze-crisis/",
+            "text": "Indonesia · Nusantara Atlas, January to November 2026: 3,548,041 hectares burned.",
+            "href": "https://nusantara-atlas.org/indonesias-2026-fires-3-5-million-hectares-affected-by-fire-through-november/",
             "id": "indonesia-nusantara"
           }
         ]
       }
     ],
-    "sources": "Jede Angabe ist mit ihrer Quelle verlinkt. Methoden und Berichtszeiträume unterscheiden sich."
+    "sources": "Each figure links to its source. The monitoring methods and reporting periods differ."
   },
   "it": {
-    "date": "20 novembre 2026",
+    "date": "1 gennaio 2027",
     "details": "Dettagli del rapporto",
     "close": "Chiudi aggiornamento",
     "groups": [
@@ -140,32 +140,32 @@
         "title": "Incendi e impollinatori",
         "items": [
           {
-            "text": "Mondo · GWIS/Our World in Data, 11 novembre: circa 201 milioni di ettari bruciati nel 2026.",
+            "text": "World · GWIS/Our World in Data, data updated 10 December (2026 series still incomplete): approximately 225 million hectares burned in 2026. Partial figure, not a final total.",
             "href": "https://ourworldindata.org/grapher/annual-area-burnt-by-wildfires",
             "id": "world-gwis"
           },
           {
-            "text": "Spagna · bollettino provvisorio MITECO, fino al 31 ottobre: 279.835,91 ettari di superficie forestale interessata.",
-            "href": "https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/temas/incendios-forestales/Avance%20informativo%2031%20de%20octubre%20de%202026.pdf",
+            "text": "Spain · MITECO provisional bulletin, 1 January to 30 November 2026: 284,827.73 hectares of forest land affected. Official full-year report pending.",
+            "href": "https://www.miteco.gob.es/es/biodiversidad/temas/incendios-forestales/estadisticas-avances.html",
             "id": "spain-miteco"
           },
           {
-            "text": "UE · EFFIS, fino al 4 novembre: 703.709 ettari bruciati.",
-            "href": "https://joint-research-centre.ec.europa.eu/scientific-activities/natural-and-man-made-hazards/forest-fires/current-wildfire-situation-europe_en",
+            "text": "EU · EFFIS, season closed 30 December 2026: 705,041 hectares burned.",
+            "href": "https://api2.effis.emergency.copernicus.eu/api/effis/seasonaltrend/pdf/EU/2026/CO2",
             "id": "eu-effis"
           },
           {
-            "text": "Indonesia · Nusantara Atlas, da gennaio a ottobre: circa 2,9 milioni di ettari bruciati.",
-            "href": "https://nusantara-atlas.org/connecting-the-banks-and-investors-linked-to-indonesias-fires-and-haze-crisis/",
+            "text": "Indonesia · Nusantara Atlas, January to November 2026: 3,548,041 hectares burned.",
+            "href": "https://nusantara-atlas.org/indonesias-2026-fires-3-5-million-hectares-affected-by-fire-through-november/",
             "id": "indonesia-nusantara"
           }
         ]
       }
     ],
-    "sources": "Ogni dato rimanda alla fonte. I metodi e i periodi di rilevazione differiscono."
+    "sources": "Each figure links to its source. The monitoring methods and reporting periods differ."
   },
   "zh": {
-    "date": "2026年11月20日",
+    "date": "2027年1月1日",
     "details": "报告详情",
     "close": "关闭更新",
     "groups": [
@@ -173,28 +173,28 @@
         "title": "火灾与传粉动物",
         "items": [
           {
-            "text": "全球 · GWIS／Our World in Data，11月11日：2026年过火面积约2.01亿公顷。",
+            "text": "World · GWIS/Our World in Data, data updated 10 December (2026 series still incomplete): approximately 225 million hectares burned in 2026. Partial figure, not a final total.",
             "href": "https://ourworldindata.org/grapher/annual-area-burnt-by-wildfires",
             "id": "world-gwis"
           },
           {
-            "text": "西班牙 · MITECO临时公报，截至10月31日：受影响林地279,835.91公顷。",
-            "href": "https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/temas/incendios-forestales/Avance%20informativo%2031%20de%20octubre%20de%202026.pdf",
+            "text": "Spain · MITECO provisional bulletin, 1 January to 30 November 2026: 284,827.73 hectares of forest land affected. Official full-year report pending.",
+            "href": "https://www.miteco.gob.es/es/biodiversidad/temas/incendios-forestales/estadisticas-avances.html",
             "id": "spain-miteco"
           },
           {
-            "text": "欧盟 · EFFIS，截至11月4日：过火面积703,709公顷。",
-            "href": "https://joint-research-centre.ec.europa.eu/scientific-activities/natural-and-man-made-hazards/forest-fires/current-wildfire-situation-europe_en",
+            "text": "EU · EFFIS, season closed 30 December 2026: 705,041 hectares burned.",
+            "href": "https://api2.effis.emergency.copernicus.eu/api/effis/seasonaltrend/pdf/EU/2026/CO2",
             "id": "eu-effis"
           },
           {
-            "text": "印度尼西亚 · Nusantara Atlas，1月至10月：过火面积约290万公顷。",
-            "href": "https://nusantara-atlas.org/connecting-the-banks-and-investors-linked-to-indonesias-fires-and-haze-crisis/",
+            "text": "Indonesia · Nusantara Atlas, January to November 2026: 3,548,041 hectares burned.",
+            "href": "https://nusantara-atlas.org/indonesias-2026-fires-3-5-million-hectares-affected-by-fire-through-november/",
             "id": "indonesia-nusantara"
           }
         ]
       }
     ],
-    "sources": "每项数据均链接至原始来源。各来源的监测方法和统计时段不同。"
+    "sources": "Each figure links to its source. The monitoring methods and reporting periods differ."
   }
 }
